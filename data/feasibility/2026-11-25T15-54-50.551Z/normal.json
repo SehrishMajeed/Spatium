@@ -1,0 +1,16 @@
+{
+  "mode": "normal",
+  "request": {
+    "prompt": "<|im_start|>system\nYou design a single-storey residential floor plan. Output ONLY a grid of exactly 15 characters per row and exactly 9 rows. Allowed characters: ┌┐└┘─│├┤┬┴┼ BLKTD and newline. Spaces count as cells. B=bedroom, L=living room, K=kitchen, T=bathroom, D=door. Enclose rooms with walls and connect them with doors. Place one entrance on the outer wall. No markdown, commentary or extra lines.\nHere is one valid handcrafted example for this representation. Use its enclosure and door structure as guidance:\n┌──────┬──────┐\n│  B   │  T   │\n│      │      │\n│      │      │\n├───D──┼───D──┤\n│  L   │  K   │\n│      │      │\n│      │      │\n└───D──┴──────┘\n<|im_end|>\n<|im_start|>user\nDesign a home with one bedroom, one bathroom, one living room and one kitchen. The entrance opens into the living room.<|im_end|>\n<|im_start|>assistant\n",
+    "seed": 42,
+    "temperature": 0.2,
+    "top_k": 40,
+    "top_p": 0.95,
+    "n_predict": 512,
+    "cache_prompt": false,
+    "stream": false
+  },
+  "elapsedMs": 335.39239999999995,
+  "error": "TypeError: fetch failed",
+  "syntax": null
+}
