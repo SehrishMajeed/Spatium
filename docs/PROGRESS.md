@@ -23,6 +23,9 @@
 
 ### Known blockers and non-claims
 
+- Follow-up verification on 2026-11-25 used Node 26.4.0 and pnpm 11.17.0. In Chrome the production viewer opened the handcrafted SVG, switched to the raw grid, and blocked the invalid sample with an error at row 5, column 8. Removed hardcoded room and entrance findings from the syntax report.
+- [Milestone 1 Stitch design project](https://stitch.withgoogle.com/projects/13444924167310879886) explores the sample viewer and report before further implementation.
+
 - Teacher approval/rubric/course-source compliance has not been verified.
 - The primary paper has not yet been studied section by section in this repository.
 - Friend's renderer cannot be integrated or distributed until source, contract, permission, and license are supplied.

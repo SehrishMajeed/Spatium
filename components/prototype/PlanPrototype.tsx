@@ -50,7 +50,7 @@ export function PlanPrototype() {
             <div className="blocked-render" role="status">
               <span aria-hidden="true">!</span>
               <strong>Rendering blocked</strong>
-              <p>Invalid geometry is never shown as a successful result.</p>
+              <p>Check the parser report for the grid error.</p>
             </div>
           )}
         </div>
@@ -65,8 +65,6 @@ export function PlanPrototype() {
             <dl className="plan-facts">
               <div><dt>Grid</dt><dd>{result.plan.width} × {result.plan.height}</dd></div>
               <div><dt>Representation</dt><dd>Unicode cell grid</dd></div>
-              <div><dt>Rooms</dt><dd>4 labeled zones</dd></div>
-              <div><dt>Entrance</dt><dd>Boundary door</dd></div>
             </dl>
           ) : (
             <ul className="error-list">
