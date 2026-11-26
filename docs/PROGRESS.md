@@ -1,5 +1,7 @@
 # Progress log
 
+- Verified free-text generation through the local homepage with “make my home with two rooms and one kitchen”. The local model's original attempt is preserved. A separately labeled room-list concept passed spatial and count checks and appeared in both views. Generic “rooms” in a simple list are interpreted as bedrooms. Configure MONGODB_URI to store attempts in MongoDB. Without it, development attempts are written once under .local-ai/generations. The route runs in development only.
+
 - Studio opens in 3D and supports rotation, 2D and raw inspection. Added the licensed PaTeX source and upstream blueprint reference. Browser checks verified the default model, rotation control and visible reference. Updated the navigation mark and favicon. The local Rust linker remains pending for regeneration of pilot PNGs.
 
 - Homepage now accepts a residential design brief and carries it into Studio. The sample study offers a rotating isometric cutaway. Browser checks exercised rotation and submission of custom text. Unit tests passed (12, one opt-in inference test skipped).

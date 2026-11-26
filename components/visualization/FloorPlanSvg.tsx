@@ -44,10 +44,9 @@ export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
       aria-labelledby={id}
       aria-describedby={`${id}-description`}
     >
-      <title id={id}>Handcrafted Spatium pilot floor plan</title>
+      <title id={id}>Residential floor plan</title>
       <desc id={`${id}-description`}>
-        A four-room single-storey concept with a bedroom, bathroom, living room,
-        kitchen, internal doors, and one entrance.
+        Room names mark enclosed spaces. Door markers show passages.
       </desc>
       <rect className="plan-paper" x="0" y="0" width={width} height={height} rx="18" />
       <g transform={`translate(${PADDING} ${PADDING})`}>

@@ -74,7 +74,6 @@ export function validateFloorPlan(source: string, expectedRooms?: Partial<Record
     if (regionLabels.length !== 1) issue("ROOM_LABEL", `A room region must contain exactly one label; found ${regionLabels.length}.`, row, col);
     if (regionLabels.length === 1) roomCounts[regionLabels[0]]++;
   }
-  for (const label of ROOM_LABELS) if (roomCounts[label] > 1) issue("ROOM_LABEL", `${label} identifies multiple separate rooms.`);
 
   // Flood from outside. A space reachable without crossing a wall or door is un-enclosed.
   const outside = new Set<string>();

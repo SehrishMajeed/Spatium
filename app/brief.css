@@ -23,3 +23,15 @@ nav .brand svg { color: var(--blueprint); }
 }
 .studio-model { width: 100%; text-align: center; }
 .workbench .sheet .tools [role=group] { flex-wrap: wrap; }
+.design-desk { max-width: 1380px; margin: auto; display:grid; grid-template-columns: minmax(0,4fr) minmax(0,5fr); align-items:center; gap:clamp(24px,5vw,90px); padding-block:clamp(32px,7vw,110px); }
+.desk-input h1 { max-width:12ch; margin:0 0 24px; }
+.desk-input em { font:italic 1em Georgia,serif; color:var(--blueprint); }
+.desk-input .brief-form { padding:18px; }
+.brief-form button:disabled { opacity:.65; cursor:default; }
+.desk-figure { min-width:0; min-height:280px; padding:clamp(18px,3vw,40px); border:1px solid #40516a; border-radius:12px; background-color:#1c2838; background-image:linear-gradient(#b6cbee0b 1px,transparent 1px),linear-gradient(90deg,#b6cbee0b 1px,transparent 1px); background-size:32px 32px; }
+.desk-figure figcaption { font: .76rem var(--font-geist-mono),monospace; color:#c5d7ed; margin-bottom:14px; }
+.desk-figure .floor-plan-svg { background:var(--paper); }
+.desk-figure pre { overflow:auto; font-size:1rem; }
+.desk-figure button { margin-top:8px; }
+.draft-loading { width:64%; height:150px; margin:40px auto; border:2px dashed #a8c9ef; transform:skewY(-8deg); }
+@media(max-width:760px){.design-desk{grid-template-columns:1fr;}.desk-input h1{max-width:none;font-size:clamp(2.4rem,9vw,4rem);}}
