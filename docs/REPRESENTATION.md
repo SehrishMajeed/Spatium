@@ -29,3 +29,7 @@ Labels identify a region; simply counting label characters will not be accepted 
 The parser verifies only representation syntax: non-empty input, dimensions, line handling, and allowed symbols. It returns a canonical `FloorPlan { width, height, grid, source }` or evidence-bearing errors. A successful parse does not claim spatial validity, requirement satisfaction, code compliance, or architectural safety.
 
 The SVG renderer accepts only the canonical parsed model. Invalid source is blocked and displayed with parser evidence.
+
+## Spatial validation boundary
+
+The Milestone 3 validator additionally checks reciprocal wall sockets, straight-wall door placement, one boundary entrance, connected walkable regions with one label each, enclosure, and reachability from the entrance. Room-count expectations are evaluated separately and are unknown when none are supplied. Adjacency and open-plan rules remain to be defined. It does not repair raw grids or establish building-code compliance. The initial syntactically valid sample was found to seal the bathroom and kitchen behind the center wall; the current sample includes two internal doors. Earlier research outputs remain unchanged.

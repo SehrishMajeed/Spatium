@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { FloorPlan, FloorPlanCharacter } from "@/types/floor-plan";
 
 const CELL_SIZE = 48;
@@ -31,6 +32,7 @@ interface FloorPlanSvgProps {
 }
 
 export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
+  const id = useId();
   const width = plan.width * CELL_SIZE + PADDING * 2;
   const height = plan.height * CELL_SIZE + PADDING * 2;
 
@@ -39,10 +41,11 @@ export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
       className="floor-plan-svg"
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-labelledby="floor-plan-title floor-plan-description"
+      aria-labelledby={id}
+      aria-describedby={`${id}-description`}
     >
-      <title id="floor-plan-title">Handcrafted Spatium pilot floor plan</title>
-      <desc id="floor-plan-description">
+      <title id={id}>Handcrafted Spatium pilot floor plan</title>
+      <desc id={`${id}-description`}>
         A four-room single-storey concept with a bedroom, bathroom, living room,
         kitchen, internal doors, and one entrance.
       </desc>
@@ -98,9 +101,8 @@ export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
             if (roomName) {
               return (
                 <g key={`${rowIndex}-${columnIndex}-room`}>
-                  <circle className="room-marker" cx={centerX} cy={centerY} r="17" />
                   <text className="room-label" x={centerX} y={centerY + 5} textAnchor="middle">
-                    {cell}
+                    {roomName}
                   </text>
                   <title>{roomName}</title>
                 </g>

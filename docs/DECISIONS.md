@@ -41,3 +41,45 @@
 - Status: accepted for the current development environment
 - Decision: run `next build --webpack` through `pnpm build` while keeping Turbopack available for development.
 - Reason: Next.js 16.4.6 Turbopack crashed while spawning its CSS worker on this Windows/OneDrive workspace. The webpack production build completed successfully, including compilation, TypeScript checking, static-page generation, and trace collection.
+## Visual direction — graphite, drafting paper and blue
+
+The owner rejected the forest-green direction. Use a neutral graphite canvas, warm paper for plan geometry, and pale blue for primary actions and emphasis. The overview introduces the intended brief-to-grid-to-isometric product; the studio owns the working sample controls.
+
+## Local CPU feasibility candidate
+
+Begin with Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp b12359. The machine has six CPU cores and about 16 GB RAM. Keep the existing 15 × 9 contract and test both modes using the same prompt and settings. The owner authorized this milestone on 2026-11-25.
+
+## D-007 — Preserve evaluated generations; defer editing
+
+- Date: 2026-11-25
+- Status: accepted
+- Decision: generation outputs used for evaluation remain immutable. User editing is a separate product capability, considered only after generation feasibility and deterministic validation.
+- Reason: editing or automatic repair before primary evaluation would alter the model's raw output and compromise a fair comparison. Any later edits should create a derived version linked to the immutable generation.
+
+## D-008 — Research core first; workspace features later
+
+- Date: 2026-11-25
+- Status: accepted direction; details deferred
+- Decision: research preparation and controlled generation comparison remain the primary deliverable. CRM-like organization features (projects, saved designs, history, dashboard) may be added later if they support the design workflow and fit the remaining time. They do not expand the research scope or change benchmark records.
+- Reason: the user values a complete product experience, while keeping the research question and semester scope intact.
+
+## D-009 — Narrow topology grammar is development evidence only
+
+- Date: 2026-11-25
+- Status: accepted for Milestone 2 feasibility
+- Decision: use `pilot-topology-dev.gbnf` only to prove that the local model service can return a complete renderable plan. Keep `pilot.gbnf` as the broad dimension-and-character baseline and do not use the narrow grammar in the final benchmark.
+- Reason: the broad grammar guarantees syntax dimensions but cannot guarantee topology. The narrow grammar satisfies the feasibility gate while making its limited choice set explicit; using it as final research evidence would overstate generalization.
+
+## D-010 — Connect the handcrafted pilot rooms
+
+- Date: 2026-11-25
+- Status: accepted for the sample fixture
+- Decision: add a door in each segment of the pilot's center wall so the bathroom and kitchen are reachable from the boundary entrance. Keep the initial AI output records unchanged.
+- Reason: the first spatial validator exposed that the old sample passed syntax but sealed two rooms. A displayed example should satisfy the same access rules that generated plans will face.
+
+## D-011 — Shared reference and rendering eligibility
+
+- Date: 2026-11-26
+- Decision: retain the shared chat's describe/generate/validate/view/compare/save journey as product context; follow the current master specification and milestone boundaries. See `REFERENCE_ALIGNMENT.md`.
+- Decision: both 2D and optional isometric Studio views require syntax and spatial validity. Raw inspection/export remain available for failures. Room-count agreement alone cannot authorize rendering.
+- Reason: the original sample demonstrates that legal characters can still describe inaccessible rooms. The shared chat describes planned architecture, not verified backend implementation.

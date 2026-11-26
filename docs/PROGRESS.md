@@ -1,5 +1,9 @@
 # Progress log
 
+- Studio opens in 3D and supports rotation, 2D and raw inspection. Added the licensed PaTeX source and upstream blueprint reference. Browser checks verified the default model, rotation control and visible reference. Updated the navigation mark and favicon. The local Rust linker remains pending for regeneration of pilot PNGs.
+
+- Homepage now accepts a residential design brief and carries it into Studio. The sample study offers a rotating isometric cutaway. Browser checks exercised rotation and submission of custom text. Unit tests passed (12, one opt-in inference test skipped).
+
 ## 2026-11-25 — Project bootstrap and Milestone 1
 
 ### Completed
@@ -30,3 +34,72 @@
 - The primary paper has not yet been studied section by section in this repository.
 - Friend's renderer cannot be integrated or distributed until source, contract, permission, and license are supplied.
 - No AI generation, GBNF decoding, spatial validation, MongoDB, auth, n8n, deployment, or research results exist yet.
+
+### Pilot viewer design review
+
+- Refined the existing [Stitch viewer](https://stitch.withgoogle.com/projects/13444924167310879886?node-id=4a37216847044355b0dd4bbc106086db) using the handcrafted samples. Corrected the generated draft's eight-row grid and unsupported topology findings.
+- Visually inspected the revised design at 1280 and 390 pixels. The report sits beside the canvas on desktop and immediately below it on mobile. In Chrome, selecting the invalid sample exposed a blocked state with direct access to the raw grid and the highlighted X at row 5, column 8.
+- Design submitted for owner review. Applying the design to the Next.js frontend is pending approval.
+
+### Original homepage hero
+
+- The owner selected the original homepage direction. Replaced the decorative hero linework with the parsed four-room sample and shared SVG renderer. The hero drawing and interactive viewer have independent accessible labels.
+- Verified with `pnpm test` (6 passed), `pnpm lint`, `pnpm tsc --noEmit`, and `pnpm build`. Checked the prerendered homepage for the hero SVG, all four room titles, and sample caption.
+
+### Integrated homepage and explorer
+
+- Consolidated the hero and sample viewer into one interactive plan. Restored the outlined background boxes, labeled rooms in plain language, and moved grid checks and research context into disclosures.
+- Six tests, lint, typecheck, and production build passed. In Chrome, selected the invalid sample, opened the raw grid from the blocked state, confirmed the X, and returned to the valid 2D drawing. Desktop appearance inspected; mobile appearance and first-time user comprehension await review.
+
+### Plan studio and motion
+
+- Added a dedicated sample workspace at `/studio` with a library, shared viewer and grid inspector. The homepage links directly to the studio. Added a brief SVG wall trace, room-label reveal and error highlight.
+- Verified six parser tests, lint, typecheck and production build. In Chrome, switched to the invalid sample, inspected its raw grid, and restored the valid drawing. Chrome computed the compiled wall animation as `trace-wall` under standard motion and `none` under reduced motion.
+
+### Product identity and research walkthrough
+
+- Added shared navigation and a research page, removed repeating textures, and applied forest green and ivory across the overview, studio and research pages. The homepage walks through a brief, the canonical grid and the invalid fixture. Scroll-linked text fades are enabled only with browser support and standard motion preferences.
+- Checked the walkthrough in desktop Chrome. Primary text contrast is 14.15:1. Six parser tests, lint, typecheck and the three-route production build passed. First-time user comprehension still needs an observed user test.
+### Graphite and blueprint identity
+
+- Replaced the green palette and the homepage control panel with an architectural presentation sheet using the shared real sample. The two-bedroom brief is labeled as a future generation example.
+- Six tests, lint, typecheck and production build passed. Visually inspected the homepage in desktop Chrome.
+
+### Frontend baseline verification and local AI setup
+
+- Completed the pending production build and responsive checks at 390, 768 and 1440 pixels for Overview, Studio and Research. Verified no horizontal overflow, the invalid-grid flow, and reduced-motion behavior on the phone viewport.
+- Inspected hardware and downloaded the official llama.cpp CPU runtime. Added an opt-in paired inference test and the 15 × 9 GBNF grammar. Model download and inference evidence are tracked in the local AI feasibility log.
+
+- Model checksum verified. Ran two development prompt variants in both modes, with paired seed 42. All four inference calls completed. Both constrained attempts passed syntax and both normal attempts failed syntax. Manual inspection found unusable layouts in every attempt. Raw outputs are retained under data/feasibility; timings and limitations are documented in LOCAL_AI.md.
+- Friend clarified that PaTeX lacked the working renderer and offered a CLI run guide. That guide remains pending. Local inference testing proceeded independently.
+- Final verification: `pnpm test` passed six parser tests (the opt-in inference test is skipped during ordinary runs); `pnpm lint`, `pnpm tsc --noEmit`, and `git diff --check` passed. Both explicitly enabled paired inference runs passed their transport checks, which does not mean their generated plans were usable. Stopped the local inference server after collecting evidence.
+
+### PaTeX source and pilot adapter
+
+- Inspected PaTeX commit `8afd91ad764ca732df470b017d999da31b5feb1b`. The Rust CLI, 31 × 15 example, expected screenshots, golden tests, Apache-2.0 license and requested attribution are present. The CLI uses `.` for floor and doorway cells, while Spatium uses `D` and spaces. Documented a display-only adapter for the handcrafted fixture in `PATEX.md`.
+- Added a Studio isometric view guarded by the presence of an actually rendered sample PNG. The image is not yet present; the tab remains hidden. Rustup installation encountered a partial MSVC install, then an isolated GNU install was started using existing GCC. PaTeX tests and image generation remain to be verified. Ordinary tests, lint and typecheck passed. A sandboxed production build compiled but hit `EPERM` creating a Next.js cache directory; production build will be retried with filesystem access after rendering.
+- Final environment outcome: MSVC `rustc` installed, but `cargo test` failed because `link.exe` is absent. Two Rustup GNU attempts stalled while downloading the compiler; MSYS2's Rust package download failed across its mirrors. No PaTeX binary or PNG was generated. The Studio guards the tab accordingly. The production build passed with filesystem access. Ordinary tests (six passed, opt-in AI test skipped), lint, typecheck, and `git diff --check` passed. PaTeX golden tests and browser inspection of its rendered image remain pending.
+
+### Milestone 2 local generation acceptance
+
+- Added an explicitly development-only topology grammar with two complete 15 × 9 choices for the one-bedroom prompt. In the paired run, normal decoding returned a 22-column invalid plan in 4.728 seconds. Constrained decoding returned a parser-valid four-room plan with internal doors and a boundary entrance into the living room in 5.089 seconds.
+- Preserved the successful raw pair under `data/feasibility/2026-11-25T15-56-02.301Z/` and retained two preceding loopback connection failures. The result proves local callability and renderability only; it does not establish generalization or independent spatial validity. Milestone 2 acceptance is complete. Await owner approval before starting deterministic validation in Milestone 3.
+
+### Milestone 3 validation started
+
+### Task 1 draft and Studio clarity — 2026-11-26
+
+- Prepared `TASK_1_DRAFT.md` from the master specification using Prompt Engineering Architect. The original teacher instructions are unavailable; the owner confirmed they are not added yet. This is a draft, not a verified teacher-compliant submission or reconstructed prompt transcript.
+- Reviewed Material app-bar and desktop-component guidance. Added Studio context, explicit prototype status, clearer view controls, and a download action that exports the exact sample grid without trimming whitespace. Search was not added to the two-item sample library.
+- Verification: 12 tests passed (opt-in inference skipped), lint and typecheck passed. In the local browser, confirmed the new context and toolbar, switched to Raw grid, then returned to 2D plan. Download handler uses the unchanged source string; file download and responsive visual checks remain to be exercised.
+
+- Owner approved moving forward and requested a visible local preview. Started Next.js on `http://127.0.0.1:3160` and opened the Studio in the in-app browser. Chrome's extension could not reach the loopback port; the in-app browser could.
+- Implemented initial deterministic wall, door, entrance, enclosure, access, and room-count checks. The validator found the original sample's bathroom and kitchen inaccessible. Added two internal doors to the handcrafted fixture; retained all prior raw AI outputs unchanged. The Studio now reports syntax, spatial, and room-count results separately. Twelve unit tests passed; lint and TypeScript checks passed. Remaining Milestone 3 rules are tracked in the checklist.
+
+### Shared-chat alignment and rendering gate — 2026-11-26
+
+- Read the shared Research Project Plan in the browser and recorded its product journey, architecture, optional features, and current implementation gaps in `REFERENCE_ALIGNMENT.md`. Preserved the adopted Spatium identity and immutable evaluation outputs.
+- Added an inaccessible-room sample and required spatial validity before Studio 2D/isometric rendering. Failed samples retain raw inspection and export. Reused the new fixture in the existing validator regression test.
+- Corrected the checklist: the narrow topology run proves local constrained callability and syntax only; usable-plan generation is not complete. No raw experiment records were edited.
+- Verification: `pnpm test` passed 12 tests, with 1 opt-in inference test skipped; `pnpm lint`, `pnpm tsc --noEmit`, `pnpm build`, and `git diff --check` passed. Browser verified valid drawing, inaccessible-room block with two coordinate-bearing findings, raw inspection, X-character block, and recovery to valid drawing at http://127.0.0.1:3160/studio.
+- This completes the rendering-gate change, not the whole validation milestone. Remaining validator semantics, live generation UI, persistence/accounts, automation, and PaTeX execution remain tracked. No deployment or push performed in this change.

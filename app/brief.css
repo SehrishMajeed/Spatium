@@ -1,0 +1,25 @@
+.brief-home, .brief-summary { max-width: 1400px; margin-inline: auto; }
+.brief-home { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 100px); align-items: center; padding-block: clamp(40px, 6vw, 85px); }
+.brief-home h1 { max-width: 12ch; font-size: clamp(44px, 6vw, 88px); }
+.brief-home em { color: var(--blueprint); font-family: Georgia, serif; }
+.brief-home header > p:last-child { max-width: 40ch; color: var(--muted); line-height: 1.55; }
+.brief-form { display: grid; gap: 14px; padding: clamp(20px, 3vw, 38px); background: var(--architect-paper); color: #243247; border-radius: 12px; }
+.brief-form label { font-weight: 650; }
+.brief-form textarea { color-scheme: light; color: #243247; background: #fffefa; border: 1px solid #9098a2; border-radius: 6px; padding: 14px; font: inherit; resize: vertical; min-height: 7rem; }
+.brief-form textarea::placeholder { color: #586575; }
+.brief-form button { justify-self: start; background: #24436d; color: white; }
+.brief-summary { border-left: 2px solid var(--blueprint); padding: 4px 20px; margin-bottom: 24px; }
+.brief-summary p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: 8px; }
+.brief-summary small { color: var(--muted); }
+nav .brand { font-size: 1.25rem; letter-spacing: -.045em; gap: 8px; }
+nav .brand svg { color: var(--blueprint); }
+.nav-pages { gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; }
+.nav-pages a { padding: 10px 14px; border-radius: 8px; }
+.nav-pages a[aria-current=page] { background: #29394e; border: 0; }
+@media (max-width: 700px) {
+  .brief-home { grid-template-columns: 1fr; gap: 22px; }
+  .nav-pages a { padding: 9px 7px; }
+  nav .brand { gap: 4px; font-size: 1.05rem; }
+}
+.studio-model { width: 100%; text-align: center; }
+.workbench .sheet .tools [role=group] { flex-wrap: wrap; }

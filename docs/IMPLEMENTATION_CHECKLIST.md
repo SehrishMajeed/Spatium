@@ -9,8 +9,8 @@ Legend: `[x]` verified, `[~]` in progress or partially evidenced, `[ ]` not star
 - [?] Obtain teacher approval for a custom project and confirm IEEE/CVF paper acceptance.
 - [~] Primary paper and related-work links recorded; detailed section-by-section study remains.
 - [x] Local development toolchain recorded.
-- [?] Obtain friend's renderer source, working sample, character contract, dependencies, license/reuse/public-distribution permission, and credit wording.
-- [ ] Inventory local/VPS CPU, RAM, storage, and expected inference constraints before model testing.
+- [~] Friend's PaTeX renderer source, sample, character contract, Apache-2.0 license, and credit wording inspected. Local golden tests and the Spatium sample render await a working Rust compiler.
+- [x] Inventory local CPU, RAM, storage, and inference constraints; see `LOCAL_AI.md`.
 - [x] No spending or deployment initiated.
 
 ## Milestone 1 — representation, parser, and 2D prototype
@@ -26,24 +26,37 @@ Legend: `[x]` verified, `[~]` in progress or partially evidenced, `[ ]` not star
 
 ## Milestone 2 — local AI feasibility
 
-- [ ] Begin only after owner approval.
-- [ ] Inspect hardware and install/test llama.cpp.
-- [ ] Evaluate a license-compatible small GGUF candidate; Qwen2.5-3B-Instruct is only an untested starting point.
-- [ ] Generate the pilot grid without grammar and with GBNF at decoding time.
-- [ ] Record renderability, termination, raw output, and CPU latency for both modes.
+Prerequisite for the requested frontend refinement: owner review of the pilot viewer design, followed by implementation and verification of the approved UI.
+
+- [x] Owner authorized local AI feasibility.
+- [x] Inspect hardware and install/test llama.cpp b12359.
+- [x] Evaluate Qwen2.5-1.5B-Instruct Q4_K_M locally on CPU.
+- [x] Generate outputs without grammar and with GBNF at decoding time.
+- [x] Record syntax eligibility, termination, raw output, and wall-clock latency for both modes in four development attempts.
+- [~] Demonstrate a usable generated plan. The development-only topology grammar proved parser-valid output, but later spatial checks found inaccessible rooms; broad dimension-only grammar attempts remain unusable. See `LOCAL_AI.md` and `REFERENCE_ALIGNMENT.md`.
+- [x] Preserve raw generation outputs as immutable evaluation evidence; any future edits must create derived versions.
+
+Local callability is verified; usable-plan generation remains unresolved. The topology grammar is a development scaffold, not the final research grammar. The owner subsequently authorized Milestone 3 validation, which exposed this feasibility limitation.
 
 ## Milestone 3 — deterministic validation
 
-- [ ] Define reciprocal walls/junctions, enclosure, doors, entrance, region labels, accessibility, adjacency, and open-plan semantics.
-- [ ] Implement shared syntax/spatial/requirements statuses and rule-level evidence.
-- [ ] Test true/false fixtures including malformed intersections, disconnected rooms, duplicates, missing entrance, invalid doors, dimensions, and timeouts.
+- [x] Gate Studio rendering on syntax and spatial validity, with separate inaccessible-room sample and unchanged raw-grid inspection.
+
+- [~] Define reciprocal walls/junctions, enclosure, doors, entrance, region labels, accessibility, adjacency, and open-plan semantics. Core connections, door orientation, enclosure, region segmentation, entrance, and reachability are implemented; adjacency and open-plan semantics remain.
+- [~] Implement shared syntax/spatial/requirements statuses and rule-level evidence. Pilot room-count requirements are supported; richer expected requirements remain.
+- [~] Test true/false fixtures. Parser errors, broken walls, misplaced doors, missing entrance, inaccessible rooms, and room counts are covered; duplicate labels, full enclosure cases, adjacency, and timeout handling remain.
 
 ## Milestones 4–9
 
-- [ ] Shared design system, landing/workspace/required routes, responsiveness, and renderer adapter.
+- [~] Shared design system, landing/workspace/required routes, responsiveness, and renderer adapter. PaTeX sample adapter is implemented but image generation and browser verification remain.
 - [ ] MongoDB CRUD/history, then maintained authentication and owner-scoped accounts.
 - [ ] Protected n8n product and benchmark workflows with durable jobs where needed.
 - [ ] Frozen benchmark, controlled paired experiment, raw evidence, and measured analytics.
 - [ ] Accessibility, motion, browser/integration/security/performance testing, and final UX polish.
 - [ ] Approved Vercel/Atlas/VPS deployment and end-to-end verification.
 - [ ] Academic documents, research report, demo, sources, screenshots, configuration, and honest limitations.
+
+## Deferred product enhancement
+
+- [ ] After Milestones 2–3: decide whether project organization, saved designs, and history add enough user value for the semester scope.
+- [ ] If approved, keep editable designs as derived records linked to immutable generations and benchmark evidence.
