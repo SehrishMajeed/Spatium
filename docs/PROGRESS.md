@@ -1,5 +1,7 @@
 # Progress log
 
+- Overhaul audit recorded in OVERHAUL_AUDIT.md. Foundation source diagnostics now highlight arbitrary unsupported cells with one-based locations, allowed symbols and contextual guidance in both viewers. Browser verified the intentional X fixture. Fifteen tests, lint, typecheck and production build passed with one opt-in inference test skipped. Full responsive and backend-hardening audits remain pending.
+
 - Verified free-text generation through the local homepage with “make my home with two rooms and one kitchen”. The local model's original attempt is preserved. A separately labeled room-list concept passed spatial and count checks and appeared in both views. Generic “rooms” in a simple list are interpreted as bedrooms. Configure MONGODB_URI to store attempts in MongoDB. Without it, development attempts are written once under .local-ai/generations. The route runs in development only.
 
 - Studio opens in 3D and supports rotation, 2D and raw inspection. Added the licensed PaTeX source and upstream blueprint reference. Browser checks verified the default model, rotation control and visible reference. Updated the navigation mark and favicon. The local Rust linker remains pending for regeneration of pilot PNGs.
@@ -105,3 +107,10 @@
 - Corrected the checklist: the narrow topology run proves local constrained callability and syntax only; usable-plan generation is not complete. No raw experiment records were edited.
 - Verification: `pnpm test` passed 12 tests, with 1 opt-in inference test skipped; `pnpm lint`, `pnpm tsc --noEmit`, `pnpm build`, and `git diff --check` passed. Browser verified valid drawing, inaccessible-room block with two coordinate-bearing findings, raw inspection, X-character block, and recovery to valid drawing at http://127.0.0.1:3160/studio.
 - This completes the rendering-gate change, not the whole validation milestone. Remaining validator semantics, live generation UI, persistence/accounts, automation, and PaTeX execution remain tracked. No deployment or push performed in this change.
+
+### Product workspace and integration boundary — 2026-11-26
+
+- Replaced the fragmented prototype entry point with one responsive workspace: brief input and immutable attempt history on the left, paired generation evidence and 2D/isometric/raw views in the center, and validation findings on the right. Mobile collapses these sections into the same reading order.
+- Added cell-level selection and comparison highlights so a user can see the exact coordinate where a normal and constrained output diverge. Invalid syntax and spatial findings remain inspectable rather than being rendered as success.
+- Added `.env.example` and `docs/INTEGRATIONS.md`. Local llama.cpp requires no hosted API key; MongoDB is an optional mirror after local JSON capture; n8n secrets are reserved for the later protected workflow. `.env.local` remains ignored.
+- The 13forge proof portal was inspected as a visual reference. Adopted its proof-first hierarchy (one primary action, replay/evidence separation, explicit status) without copying its domain or presenting unsupported claims.

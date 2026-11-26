@@ -83,3 +83,10 @@ Begin with Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp b12359. The machine has six
 - Decision: retain the shared chat's describe/generate/validate/view/compare/save journey as product context; follow the current master specification and milestone boundaries. See `REFERENCE_ALIGNMENT.md`.
 - Decision: both 2D and optional isometric Studio views require syntax and spatial validity. Raw inspection/export remain available for failures. Room-count agreement alone cannot authorize rendering.
 - Reason: the original sample demonstrates that legal characters can still describe inaccessible rooms. The shared chat describes planned architecture, not verified backend implementation.
+
+## D-012 — Local-first generation with optional Mongo mirror
+
+- Date: 2026-11-26
+- Status: accepted for the current prototype
+- Decision: capture every generation attempt immutably to local JSON first. If `MONGODB_URI` is configured, mirror the same record to `MONGODB_DB.generations`; a mirror failure must not erase or rewrite local evidence.
+- Reason: the research evaluation needs deterministic raw outputs even when a network database is unavailable. This also avoids pretending that an API key or n8n workflow is required before those milestones are implemented.

@@ -29,9 +29,11 @@ const roomNames: Partial<Record<FloorPlanCharacter, string>> = {
 
 interface FloorPlanSvgProps {
   plan: FloorPlan;
+  selected?: string;
+  onSelect?: (cell: string) => void;
 }
 
-export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
+export function FloorPlanSvg({ plan, selected, onSelect }: FloorPlanSvgProps) {
   const id = useId();
   const width = plan.width * CELL_SIZE + PADDING * 2;
   const height = plan.height * CELL_SIZE + PADDING * 2;
@@ -111,6 +113,13 @@ export function FloorPlanSvg({ plan }: FloorPlanSvgProps) {
             return [];
           }),
         )}
+        {onSelect && plan.grid.flatMap((row, r) => row.map((cell, c) => {
+          const key = `${r},${c}`;
+          return <rect key={key} x={c*CELL_SIZE} y={r*CELL_SIZE} width={CELL_SIZE} height={CELL_SIZE}
+            className="cell-target" fill={selected === key ? "#377ae755" : "transparent"}
+            role="button" tabIndex={cell === " " ? -1 : 0} aria-label={`${roomNames[cell] ?? cell}, row ${r+1}, column ${c+1}`}
+            onClick={() => onSelect(key)} onKeyDown={e => {if(e.key === "Enter" || e.key === " ") {e.preventDefault(); onSelect(key);}}}/>;
+        }))}
       </g>
     </svg>
   );

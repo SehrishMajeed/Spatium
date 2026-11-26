@@ -3,6 +3,18 @@ import { invalidPilotPlan, validPilotPlan } from "@/data/sample-plans";
 import { parseFloorPlan } from "@/lib/spatial/parser";
 
 describe("parseFloorPlan", () => {
+  it("reports arbitrary unsupported symbols by Unicode cell without replacing source", () => {
+    const source = validPilotPlan.replace("B", "😀").replace("K", "?");
+    const result = parseFloorPlan(source);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toEqual(expect.arrayContaining([
+      expect.objectContaining({found:"😀",row:2,column:4}),
+      expect.objectContaining({found:"?",row:6,column:11}),
+    ]));
+    expect(result.errors.some(error => error.code === "WRONG_WIDTH")).toBe(false);
+    expect(source).toContain("😀");
+  });
   it("parses the 15 by 9 pilot fixture without changing meaningful spaces", () => {
     const result = parseFloorPlan(validPilotPlan);
 

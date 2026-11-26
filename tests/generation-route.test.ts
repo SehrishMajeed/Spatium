@@ -1,0 +1,31 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { validPilotPlan } from "@/data/sample-plans";
+vi.mock("node:fs/promises",()=>({mkdir:vi.fn(),readFile:vi.fn().mockResolvedValue("test grammar"),writeFile:vi.fn()}));
+import { POST } from "@/app/api/plan/route";
+import { writeFile } from "node:fs/promises";
+
+afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();vi.clearAllMocks();});
+function request(body:string, headers:Record<string,string>={}) {
+  return new Request("http://localhost/api/plan",{method:"POST",headers:{"x-spatium-client":"studio",...headers},body});
+}
+it("bounds streamed bodies without Content-Length and reports malformed JSON",async()=>{
+  vi.stubEnv("NODE_ENV","development");
+  expect((await POST(request("x".repeat(12001)))).status).toBe(413);
+  expect((await POST(request("{"))).status).toBe(400);
+  expect((await POST(request('{"brief":"a home","mode":"unknown"}'))).status).toBe(400);
+});
+it("pairs identical decoding settings with grammar as the only mode difference",async()=>{
+  vi.stubEnv("NODE_ENV","development");vi.stubEnv("MONGODB_URI","");
+  const fetcher=vi.fn().mockImplementation(async()=>Response.json({content:validPilotPlan}));
+  vi.stubGlobal("fetch",fetcher);
+  for(const mode of ["normal","constrained"]){
+    expect((await POST(request(JSON.stringify({brief:"one bedroom",mode})))).status).toBe(200);
+  }
+  const first=JSON.parse(fetcher.mock.calls[0][1].body);
+  const second=JSON.parse(fetcher.mock.calls[1][1].body);
+  expect(second).toEqual({...first,grammar:"test grammar"});
+  expect(writeFile).toHaveBeenCalledTimes(2);
+  const saved=JSON.parse(vi.mocked(writeFile).mock.calls[0][1] as string);
+  expect(saved.grid).toBe(validPilotPlan);
+  expect(saved.mode).toBe("normal");
+});

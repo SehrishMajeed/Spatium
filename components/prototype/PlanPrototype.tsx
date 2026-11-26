@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { RoomModel } from "@/components/visualization/RoomModel";
+import { GridDiagnostics } from "./GridDiagnostics";
 import patexExample from "@/vendor/patex/examples/two_bedroom_blueprint.png";
 import { disconnectedPilotPlan, invalidPilotPlan, validPilotPlan } from "@/data/sample-plans";
 import { parseFloorPlan } from "@/lib/spatial/parser";
@@ -49,7 +50,7 @@ export function PlanPrototype({ workspace = false, isometricAvailable = false }:
       <div className="sheet">
       <div className="sheet-heading"><span className="eyebrow">Handcrafted sample</span><h2 id="sample-title">{title}</h2></div>
       <div className="drawing" key={`${sampleId}-${raw}-${isometric}`}>
-        {raw ? <pre aria-label="Raw floor plan grid">{source.split(/(X)/).map((part, i) => part === "X" ? <mark key={i}>{part}</mark> : part)}</pre>
+        {raw || !result.ok ? <GridDiagnostics source={source} />
           : !renderable ? <div role="status"><h3>Drawing blocked</h3><p>{blockedReason}</p><p>{validation.syntaxValid ? "The grid uses valid characters, but its layout fails spatial checks." : "Fixing the character error is required before spatial checks can run."} The original grid is preserved.</p><button onClick={() => setRaw(true)}>Find it in the grid</button></div>
           : isometric && result.ok ? <div className="studio-model"><RoomModel plan={result.plan} /></div>
           : result.ok ? <FloorPlanSvg plan={result.plan} /> : null}

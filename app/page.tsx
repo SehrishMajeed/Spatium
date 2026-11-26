@@ -1,6 +1,6 @@
 import { SiteNav } from "@/components/SiteNav";
-import { DesignDesk } from "@/components/prototype/DesignDesk";
+import { Workspace } from "@/components/Workspace";
 
 export default function Home() {
-  return <main><SiteNav current="Overview"/><DesignDesk/></main>;
+  return <main className="product-workspace"><SiteNav current="Overview"/><Workspace/></main>;
 }

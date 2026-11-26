@@ -6,6 +6,7 @@ import { parseFloorPlan } from "@/lib/spatial/parser";
 import { validateFloorPlan } from "@/lib/spatial/validator";
 import { RoomModel } from "@/components/visualization/RoomModel";
 import { FloorPlanSvg } from "@/components/visualization/FloorPlanSvg";
+import { GridDiagnostics } from "./GridDiagnostics";
 
 export function DesignDesk() {
   const [brief,setBrief] = useState("");
@@ -41,7 +42,7 @@ export function DesignDesk() {
       {error ? <p role="alert">{error}</p> : pending ? <div className="draft-loading" aria-hidden="true"/> : parsed.ok && report.spatialValid ? <>
         {flat ? <FloorPlanSvg plan={parsed.plan}/> : <RoomModel plan={parsed.plan}/>}
         <button onClick={()=>setFlat(!flat)}>{flat ? "View in 3D" : "View in 2D"}</button>
-      </> : <><h2>This layout needs another attempt.</h2><p>{report.syntaxValid ? report.issues[0]?.message : report.syntaxErrors[0]?.message}</p><details><summary>Inspect drawing grid</summary><pre>{source}</pre></details></>}
+      </> : <><h2>This layout needs another attempt.</h2>{report.syntaxValid && <p>{report.issues[0]?.message}</p>}<GridDiagnostics source={source}/></>}
     </figure>
   </section>;
 }
