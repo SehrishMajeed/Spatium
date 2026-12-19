@@ -20,8 +20,10 @@ interface RoomModelProps {
 
 export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
   const [turn, setTurn] = useState(0);
-  const angle = Math.PI / 4 + (turn * Math.PI) / 2;
+  const [zoom, setZoom] = useState(1);
+  const [hovered, setHovered] = useState<string | null>(null);
 
+  const angle = Math.PI / 4 + (turn * Math.PI) / 2;
   const depth = (x: number, y: number) => x * Math.sin(angle) + y * Math.cos(angle);
 
   function projectPoint(x: number, y: number, height = 0): string {
@@ -29,6 +31,13 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
     const py = 152 + 9 * depth(x, y) - height;
     return `${px.toFixed(2)},${py.toFixed(2)}`;
   }
+
+  const baseW = 460;
+  const baseH = 295;
+  const viewW = baseW / zoom;
+  const viewH = baseH / zoom;
+  const viewX = (baseW - viewW) / 2;
+  const viewY = (baseH - viewH) / 2;
 
   const cells = plan.grid
     .flatMap((row, r) =>
@@ -45,7 +54,9 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
   return (
     <div className="room-model">
       <svg
-        viewBox="0 0 460 295"
+        key={turn}
+        className="iso-cutaway-svg"
+        viewBox={`${viewX.toFixed(1)} ${viewY.toFixed(1)} ${viewW.toFixed(1)} ${viewH.toFixed(1)}`}
         role="img"
         aria-label="Isometric cutaway with raised walls, doorway thresholds, and room markers"
       >
@@ -76,7 +87,7 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
           const labelName = isRoom ? ROOM_NAMES[cell as RoomLabel] : undefined;
 
           return (
-            <g key={`${row}-${col}`}>
+            <g key={`${row}-${col}`} className={isWall ? "iso-wall-column" : undefined}>
               {isWall &&
                 corners.map(([a, b], i) => {
                   const [c, d] = corners[(i + 1) % 4];
@@ -98,6 +109,10 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
                 role={onSelect ? "button" : undefined}
                 tabIndex={onSelect && cell !== " " ? 0 : undefined}
                 aria-label={`${labelName ?? (isDoor ? "Doorway" : cell)}, row ${row + 1}, column ${col + 1}`}
+                onMouseEnter={() => setHovered(`R${row + 1} · C${col + 1}`)}
+                onMouseLeave={() => setHovered(null)}
+                onFocus={() => setHovered(`R${row + 1} · C${col + 1}`)}
+                onBlur={() => setHovered(null)}
                 onClick={() => onSelect?.(`${row},${col}`)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -135,13 +150,41 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
           </button>
           <button
             type="button"
-            disabled={turn === 0}
-            onClick={() => setTurn(0)}
+            disabled={turn === 0 && zoom === 1}
+            onClick={() => {
+              setTurn(0);
+              setZoom(1);
+            }}
           >
             Reset
           </button>
+          <div className="cad-zoom-group" role="group" aria-label="Isometric zoom controls">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.2).toFixed(2))))}
+              disabled={zoom <= 0.8}
+              aria-label="Zoom out"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom(1)}
+              disabled={zoom === 1}
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.2).toFixed(2))))}
+              disabled={zoom >= 1.8}
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+          </div>
           <span className="iso-orientation" aria-live="polite">
-            View: {ORIENTATIONS[turn]}
+            {hovered ? hovered : `View: ${ORIENTATIONS[turn]}`}
           </span>
         </div>
         <div className="room-model-legend" aria-hidden="true">

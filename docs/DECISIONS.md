@@ -84,9 +84,23 @@ Begin with Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp b12359. The machine has six
 - Decision: both 2D and optional isometric Studio views require syntax and spatial validity. Raw inspection/export remain available for failures. Room-count agreement alone cannot authorize rendering.
 - Reason: the original sample demonstrates that legal characters can still describe inaccessible rooms. The shared chat describes planned architecture, not verified backend implementation.
 
+## D-013 — Keep MongoDB optional and defer n8n / hosted AI keys
+
+- Date: 2026-11-26
+- Status: accepted
+- Decision: keep MongoDB strictly as an optional evidence mirror (`MONGODB_URI`) alongside immutable local `.local-ai/generations/*.json` records, and do not introduce n8n or hosted AI API keys until the protected generation workflow is ready.
+- Reason: prevents compromising the local controlled research evaluation boundary and avoids premature infrastructure or external secrets before the protected workflow milestone.
+
 ## D-012 — Local-first generation with optional Mongo mirror
 
 - Date: 2026-11-26
 - Status: accepted for the current prototype
 - Decision: capture every generation attempt immutably to local JSON first. If `MONGODB_URI` is configured, mirror the same record to `MONGODB_DB.generations`; a mirror failure must not erase or rewrite local evidence.
 - Reason: the research evaluation needs deterministic raw outputs even when a network database is unavailable. This also avoids pretending that an API key or n8n workflow is required before those milestones are implemented.
+
+## D-013 — Separate account CRUD from immutable research evidence
+
+- Date: 2026-12-19
+- Status: accepted for the teacher CRUD milestone
+- Decision: user-owned projects and saved plans are editable through authenticated REST endpoints; generation attempts remain append-only evidence. Account sessions use hashed opaque tokens in an HttpOnly cookie, and passwords use Node scrypt hashing.
+- Reason: the teacher requires update/delete CRUD and protected access, while the research methodology requires raw generation outputs to remain unchanged for evaluation.

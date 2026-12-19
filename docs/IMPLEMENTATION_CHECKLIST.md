@@ -49,10 +49,10 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 ## Milestones 4–9
 
 - [~] Shared design system, landing/workspace/required routes, responsiveness, and renderer adapter. PaTeX sample adapter is implemented but image generation and browser verification remain.
-- [ ] MongoDB CRUD/history, then maintained authentication and owner-scoped accounts.
+- [~] MongoDB CRUD/history, then maintained authentication and owner-scoped accounts. Immutable attempts can be mirrored to MongoDB, indexed, read back with local fallback, and restored in the workspace. Registration, login/logout, protected dashboard, owner-scoped projects/plans CRUD, and REST tests are implemented; live Atlas verification, deployment, and broader 10+ route coverage remain.
 - [ ] Protected n8n product and benchmark workflows with durable jobs where needed.
 - [ ] Frozen benchmark, controlled paired experiment, raw evidence, and measured analytics.
-- [ ] Accessibility, motion, browser/integration/security/performance testing, and final UX polish.
+- [~] Accessibility, motion, browser/integration/security/performance testing, and final UX polish. Keyboard-accessible viewer controls, reduced-motion-safe transitions, and responsive layout are implemented; full browser, security, and performance audits remain.
 - [ ] Approved Vercel/Atlas/VPS deployment and end-to-end verification.
 - [ ] Academic documents, research report, demo, sources, screenshots, configuration, and honest limitations.
 

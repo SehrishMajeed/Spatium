@@ -20,6 +20,12 @@ MongoDB is an optional evidence mirror for the current local milestone. Copy
 first, then inserts it into `spatium.generations`. If MongoDB is unavailable,
 the response reports a warning while local capture remains usable.
 
+The development-only `/api/generations` route reads the latest immutable
+attempts from MongoDB when it is reachable and falls back to local JSON. The
+workspace restores and can resync those attempts. `/api/health` reports whether
+the local inference server and MongoDB mirror are actually reachable; merely
+setting a URI is not reported as a successful connection.
+
 Do not commit a URI, password, API key, or webhook secret. `.env.local` is
 ignored by Git.
 

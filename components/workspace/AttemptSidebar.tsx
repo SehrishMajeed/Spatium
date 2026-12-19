@@ -129,7 +129,7 @@ export function AttemptSidebar({
             Generate a paired run or load a canonical fixture above to inspect its layout and checks.
           </p>
         ) : (
-          <div className="variant-list" role="list">
+          <ul className="variant-list">
             {items.map((item) => {
               const checked = validateFloorPlan(
                 item.source,
@@ -142,22 +142,22 @@ export function AttemptSidebar({
                   : "dot-warn";
 
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="listitem"
-                  aria-pressed={activeId === item.id}
-                  onClick={() => onSelectAttempt(item)}
-                >
-                  <span className="attempt-title">
-                    <i className={`status-dot ${statusTone}`} aria-hidden="true" />
-                    <strong>{item.kind}</strong>
-                  </span>
-                  <small>{item.prompt}</small>
-                </button>
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-pressed={activeId === item.id}
+                    onClick={() => onSelectAttempt(item)}
+                  >
+                    <span className="attempt-title">
+                      <i className={`status-dot ${statusTone}`} aria-hidden="true" />
+                      <strong>{item.kind}</strong>
+                    </span>
+                    <small>{item.prompt}</small>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </div>
     </aside>

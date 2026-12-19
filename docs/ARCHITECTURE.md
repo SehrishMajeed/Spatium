@@ -12,7 +12,10 @@ Browser Workspace (components/Workspace.tsx)
   ├── lib/ai/llama-client.ts        ──→ local llama.cpp (:8087) with optional grammars/pilot.gbnf
   ├── lib/spatial/parser.ts         ──→ Unicode-safe 15 × 9 canonical FloorPlan parser
   ├── lib/spatial/validator.ts      ──→ reciprocal walls, doors, entrance, flood-fill enclosure & BFS access
-  └── lib/database/generation-store.ts ──→ write-exclusive .local-ai/generations/*.json (+ optional MongoDB)
+  └── lib/database/generation-store.ts ──→ write-exclusive .local-ai/generations/*.json (+ optional indexed MongoDB mirror)
+
+GET /api/generations ──→ development-only recent immutable evidence with local fallback
+GET /api/health      ──→ measured llama.cpp and MongoDB reachability; no credentials returned
 ```
 
 ### Key architectural boundaries

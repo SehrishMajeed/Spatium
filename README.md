@@ -19,6 +19,9 @@ POST /api/plan (development-only guard + bounded JSON body)
   ├── lib/ai/llama-client.ts ──→ local llama.cpp (:8087) + grammars/pilot.gbnf
   ├── lib/spatial/parser.ts & validator.ts (shared canonical checks)
   └── lib/database/generation-store.ts ──→ .local-ai/generations/*.json (+ optional MongoDB)
+
+GET /api/generations ──→ recent immutable attempts (MongoDB with local fallback)
+GET /api/health      ──→ measured local model and storage readiness
 ```
 
 ### Core engineering invariants

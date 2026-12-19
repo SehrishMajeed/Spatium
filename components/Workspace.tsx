@@ -21,6 +21,56 @@ import {
 const STORAGE_KEY = "spatium-workspace";
 const MAX_STORED_ATTEMPTS = 40;
 
+interface PersistedGeneration {
+  id: string;
+  mode: "normal" | "constrained";
+  brief: string;
+  grid: string;
+  concept: string | null;
+  error: string | null;
+  createdAt: string;
+}
+
+interface SystemHealth {
+  inference: "online" | "offline";
+  storage: "mongodb-online" | "mongodb-offline" | "local-only";
+}
+
+function attemptsFromGenerations(records: PersistedGeneration[]): Attempt[] {
+  return records.flatMap((record) => {
+    const attempts: Attempt[] = [{
+      id: record.id,
+      prompt: record.brief,
+      source: record.grid,
+      kind: record.mode === "normal" ? "Baseline" : "Constrained",
+      time: record.createdAt,
+      error: record.error ?? undefined,
+    }];
+    if (record.concept) {
+      attempts.push({
+        id: `${record.id}-concept`,
+        prompt: record.brief,
+        source: record.concept,
+        kind: "Room-list concept",
+        time: record.createdAt,
+      });
+    }
+    return attempts;
+  });
+}
+
+async function fetchPersistedAttempts(): Promise<Attempt[]> {
+  const response = await fetch("/api/generations", {
+    headers: { "x-spatium-client": "studio" },
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    throw new Error("Saved runs are available in local development mode.");
+  }
+  const payload = await response.json() as { generations?: PersistedGeneration[] };
+  return attemptsFromGenerations(payload.generations ?? []);
+}
+
 const CANONICAL_FIXTURES: Record<
   CanonicalFixtureId,
   { kind: string; prompt: string; source: string }
@@ -53,18 +103,19 @@ export function Workspace() {
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState("");
+  const [health, setHealth] = useState<SystemHealth | null>(null);
 
   useEffect(() => {
-    queueMicrotask(() => {
+    let cancelled = false;
+
+    async function restoreWorkspace() {
+      let restored: Attempt[] = [];
       try {
         const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
         if (saved && typeof saved === "object" && "items" in saved && Array.isArray(saved.items)) {
-          const restored = saved.items
+          restored = saved.items
             .filter(isValidAttemptRecord)
             .slice(0, MAX_STORED_ATTEMPTS);
-          setItems(restored);
-          setActive(restored[0]?.id ?? "");
-          setBrief(restored[0]?.prompt ?? "");
           if ("project" in saved && typeof saved.project === "string") {
             setProject(saved.project);
           }
@@ -72,8 +123,37 @@ export function Workspace() {
       } catch {
         setStatus("Local history could not be loaded.");
       }
-      setReady(true);
-    });
+
+      try {
+        const persisted = await fetchPersistedAttempts();
+        const merged = new Map<string, Attempt>();
+        for (const item of [...persisted, ...restored]) merged.set(item.id, item);
+        restored = Array.from(merged.values())
+          .sort((a, b) => b.time.localeCompare(a.time))
+          .slice(0, MAX_STORED_ATTEMPTS);
+      } catch {
+        // Browser-local history remains available when the development API is offline.
+      }
+
+      try {
+        const response = await fetch("/api/health", { cache: "no-store" });
+        if (response.ok) setHealth(await response.json() as SystemHealth);
+      } catch {
+        setHealth({ inference: "offline", storage: "local-only" });
+      }
+
+      if (!cancelled) {
+        setItems(restored);
+        setActive(restored[0]?.id ?? "");
+        setBrief(restored[0]?.prompt ?? "");
+        setReady(true);
+      }
+    }
+
+    void restoreWorkspace();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -174,6 +254,28 @@ export function Workspace() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  async function loadSavedGenerations() {
+    setStatus("Syncing saved generation evidence…");
+    try {
+      const persisted = await fetchPersistedAttempts();
+      if (persisted.length === 0) {
+        setStatus("No saved generation evidence found yet.");
+        return;
+      }
+      setItems((old) => {
+        const merged = new Map<string, Attempt>();
+        for (const item of [...persisted, ...old]) merged.set(item.id, item);
+        return Array.from(merged.values())
+          .sort((a, b) => b.time.localeCompare(a.time))
+          .slice(0, MAX_STORED_ATTEMPTS);
+      });
+      setActive(persisted[0].id);
+      setStatus(`Synced ${persisted.length} saved attempts.`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not sync saved runs.");
+    }
+  }
+
   function clearHistory() {
     setItems([]);
     setActive("");
@@ -195,6 +297,37 @@ export function Workspace() {
           />
         </div>
         <div className="project-bar-actions">
+          {health && (
+            <div className="system-readiness" aria-label="System readiness">
+              <span
+                className={`readiness-pill ${health.inference === "online" ? "pill-ok" : "pill-warn"}`}
+                title={
+                  health.inference === "online"
+                    ? "Local llama.cpp server is reachable on port 8087."
+                    : "Local llama.cpp server (:8087) is offline. Canonical fixtures work offline; start llama-server for AI generation."
+                }
+              >
+                <i className="readiness-dot" aria-hidden="true" />
+                Model: {health.inference === "online" ? "Online" : "Offline"}
+              </span>
+              <span
+                className={`readiness-pill ${health.storage === "mongodb-online" ? "pill-ok" : health.storage === "mongodb-offline" ? "pill-warn" : "pill-neutral"}`}
+                title={
+                  health.storage === "mongodb-online"
+                    ? "Attempts are saved locally and mirrored to MongoDB."
+                    : health.storage === "mongodb-offline"
+                      ? "MongoDB is configured but unreachable. Local JSON capture remains active."
+                      : "Attempts are saved to local JSON files. Set MONGODB_URI in .env.local to enable MongoDB mirroring."
+                }
+              >
+                <i className="readiness-dot" aria-hidden="true" />
+                Storage: {health.storage === "mongodb-online" ? "Local + MongoDB" : health.storage === "mongodb-offline" ? "MongoDB offline" : "Local JSON"}
+              </span>
+            </div>
+          )}
+          <button type="button" disabled={busy} onClick={() => void loadSavedGenerations()}>
+            Sync saved runs
+          </button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
             Export project ↓
           </button>

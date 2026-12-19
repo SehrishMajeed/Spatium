@@ -206,6 +206,44 @@ export function PlanCanvas({
 
       {current ? (
         <>
+          {(() => {
+            const activeReport = validateFloorPlan(
+              current.source,
+              roomListConcept(current.prompt)?.counts,
+            );
+            const totalRooms = activeReport.syntaxValid
+              ? Object.values(activeReport.roomCounts).reduce((a, b) => a + b, 0)
+              : 0;
+            const renderable = activeReport.syntaxValid && activeReport.spatialValid;
+            return (
+              <div className="proof-telemetry-bar" aria-label="Verification telemetry">
+                <span>GRID 15×9</span>
+                <span className={activeReport.syntaxValid ? "tele-pass" : "tele-error"}>
+                  SYNTAX {activeReport.syntaxValid ? "PASS" : "FAIL"}
+                </span>
+                <span
+                  className={
+                    !activeReport.syntaxValid
+                      ? "tele-muted"
+                      : activeReport.spatialValid
+                        ? "tele-pass"
+                        : "tele-warn"
+                  }
+                >
+                  SPATIAL{" "}
+                  {activeReport.syntaxValid
+                    ? activeReport.spatialValid
+                      ? "PASS"
+                      : "FAIL"
+                    : "SKIPPED"}
+                </span>
+                <span className="tele-muted">ROOMS {totalRooms}</span>
+                <span className={renderable ? "tele-pass" : "tele-warn"}>
+                  GATE {renderable ? "RENDERABLE" : "BLOCKED"}
+                </span>
+              </div>
+            );
+          })()}
           <div className={other ? "canvas-pair" : "canvas-single"}>
             {renderCard(current)}
             {other && renderCard(other)}
