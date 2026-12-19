@@ -4,7 +4,24 @@ import { MongoClient, ObjectId } from "mongodb";
 import { jwtVerify } from "jose";
 
 const origin = "http://127.0.0.1:3160";
-assert.match(process.env.MONGODB_URI, /^mongodb:\/\/127\.0\.0\.1:\d+\/?$/);
+// Never echo connection strings in assertion failures. Cloud checks require
+// explicit opt-in and a separate classroom database on the local app server.
+const uri = process.env.MONGODB_URI ?? "";
+const atlas = process.argv.includes("--atlas-demo");
+if (atlas) {
+  let valid = false;
+  try {
+    const target = new URL(uri);
+    valid = target.protocol === "mongodb+srv:" &&
+      target.hostname.endsWith(".mongodb.net") &&
+      process.env.MONGODB_DB === "spatium_demo";
+  } catch {
+    // Avoid printing credentials from malformed URLs.
+  }
+  assert.ok(valid, "Atlas verification requires the dedicated spatium_demo database.");
+} else {
+  assert.ok(/^mongodb:\/\/127\.0\.0\.1:\d+\/?$/.test(uri), "Expected local MongoDB.");
+}
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.MONGODB_DB);
 const names = ["projects", "plans", "briefs", "notes"];

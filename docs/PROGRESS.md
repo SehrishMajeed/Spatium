@@ -131,6 +131,9 @@
 
 ## 2026-12-19 — Live local accounts and four tables
 
+- Installed Compass 1.54.1 with WinGet and connected to loopback port 27019. Verified all four collections in Compass. Observed a disposable project created through the API, its updated title and the empty collection after DELETE. Removed the synthetic account.
+- Repeated the local two-account verification successfully. Added an explicit Atlas demo mode. Local URI rejected by the Atlas guard as expected. Scoped ESLint passed. Atlas authentication pending.
+
 - Verified the official Windows MongoDB Community 8.0.20 archive checksum. Configured ignored local settings and persistent data outside the repository. No automatic JSON migration.
 - Ran `node --env-file=.env.local scripts/verify-mongo.mjs`. Verified invalid registration, duplicate detection, hashed storage, password checks, signed receipt, account isolation, direct create/update/delete readback for projects, plans, briefs and notes, pagination and session revocation.
 - Computer Use verified registration to login to dashboard, project creation, edit and delete across reloads, zero count, logout and signed-out redirect. Checked mobile project controls at 390px and desktop layout. Resolved a CSS loader conflict and prerender warning. Continuous scrolling and studio copy saving still need dedicated interaction checks.

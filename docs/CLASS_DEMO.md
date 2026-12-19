@@ -30,4 +30,8 @@ node --env-file=.env.local scripts/verify-mongo.mjs
 
 The 11 routes are /, /login, /register, /research, /studio, /dashboard, /profile, /projects, /plans, /briefs and /notes. Studio generation requires the local inference service described in LOCAL_AI.md. Use Save plan copy for a separate personal record. Deleting a copy leaves generation evidence intact.
 
-This demonstration covers local account and REST functionality. Atlas, Compass installation, the exact external News API rubric, hosted generation, n8n, VPS and Vercel require separate verification.
+Compass 1.54.1 is installed on the demo laptop. Open spatium.projects and click Refresh documents after each change in Spatium. Show the same ObjectId before and after the update. Use Delete in Spatium, never the collection delete button in Compass.
+
+For Atlas verification use a dedicated spatium_demo database, a database user scoped to that database, and a separate local app configuration. Run the app on port 3160 with the same environment as the verifier. Use `node --env-file=.env.atlas.local scripts/verify-mongo.mjs --atlas-demo` only after setup. The default command remains loopback-only. No local account or generation data needs uploading.
+
+Atlas, the exact external News API rubric, hosted generation, n8n, VPS and Vercel require separate verification.

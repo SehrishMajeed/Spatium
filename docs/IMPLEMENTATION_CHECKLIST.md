@@ -51,7 +51,8 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 - [~] Shared design system, landing/workspace/required routes, responsiveness, and renderer adapter. PaTeX sample adapter is implemented but image generation and browser verification remain.
 - [x] Local MongoDB accounts, registration to login, protected dashboard, logout and four owner-scoped editable tables. Two-account REST checks passed. See CLASS_DEMO.md.
 - [x] Eleven page routes built with Next.js and TypeScript, Tailwind and external CSS.
-- [ ] Verify Compass, Atlas and the precise external REST assignment against the final rubric.
+- [x] Connect Compass locally and verify project creation, read, update and deletion.
+- [ ] Verify Atlas and the precise external REST assignment against the final rubric.
 - [ ] Protected n8n product and benchmark workflows with durable jobs where needed.
 - [ ] Frozen benchmark, controlled paired experiment, raw evidence, and measured analytics.
 - [~] Accessibility, motion, browser/integration/security/performance testing, and final UX polish. Keyboard-accessible viewer controls, reduced-motion-safe transitions, and responsive layout are implemented; full browser, security, and performance audits remain.
