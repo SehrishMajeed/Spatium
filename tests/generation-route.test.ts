@@ -1,3 +1,4 @@
+vi.mock("@/lib/auth/session", () => ({requireUser: async () => ({_id:"test-owner"})}));
 import { afterEach, expect, it, vi } from "vitest";
 import { validPilotPlan } from "@/data/sample-plans";
 vi.mock("node:fs/promises",()=>({mkdir:vi.fn(),readFile:vi.fn().mockResolvedValue("test grammar"),writeFile:vi.fn()}));

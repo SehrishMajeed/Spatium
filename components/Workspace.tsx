@@ -18,7 +18,7 @@ import {
   type WorkspaceViewMode,
 } from "@/types/workspace";
 
-const STORAGE_KEY = "spatium-workspace";
+
 const MAX_STORED_ATTEMPTS = 40;
 
 interface PersistedGeneration {
@@ -92,7 +92,8 @@ const CANONICAL_FIXTURES: Record<
   },
 };
 
-export function Workspace() {
+export function Workspace({ownerId}: {ownerId:string}) {
+  const STORAGE_KEY = "spatium-workspace:"+ownerId;
   const [items, setItems] = useState<Attempt[]>([]);
   const [project, setProject] = useState("My residence");
   const [active, setActive] = useState("");
@@ -154,7 +155,7 @@ export function Workspace() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [STORAGE_KEY]);
 
   useEffect(() => {
     if (!ready) return;
@@ -163,13 +164,24 @@ export function Workspace() {
     } catch {
       console.warn("Browser storage is unavailable; export the project to keep a copy.");
     }
-  }, [items, project, ready]);
+  }, [items, project, ready, STORAGE_KEY]);
 
   const current = items.find((v) => v.id === active);
   const other = items.find((v) => v.id === compare && v.id !== active);
   const report = current
     ? validateFloorPlan(current.source, roomListConcept(current.prompt)?.counts)
     : null;
+
+  async function saveCopy() {
+    if (!current) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/plans", {method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({title:project, prompt:current.prompt,grid:current.source})});
+      setStatus(res.ok ? "Copy saved in Plans." : (await res.json()).error);
+    } catch { setStatus("Could not save. Please retry."); }
+    finally { setBusy(false); }
+  }
 
   async function generate() {
     if (busy || !brief.trim()) return;
@@ -328,6 +340,7 @@ export function Workspace() {
           <button type="button" disabled={busy} onClick={() => void loadSavedGenerations()}>
             Sync saved runs
           </button>
+          <button type="button" disabled={busy || !current} onClick={saveCopy}>Save plan copy</button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
             Export project ↓
           </button>

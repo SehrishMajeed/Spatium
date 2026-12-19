@@ -14,15 +14,13 @@ export default function Home() {
       <SiteNav current="Overview" />
       <section className="studio" aria-labelledby="home-title">
         <div>
-          <p className="eyebrow">Spatial intelligence · research prototype</p>
-          <h1 id="home-title">From a brief to a plan you can inspect.</h1>
+          <p className="eyebrow">Single-storey homes</p>
+          <h1 id="home-title">Describe your home. See the plan.</h1>
           <p className="intro">
-            Spatium turns a natural-language home brief into a structured floor plan,
-            checks whether the layout is usable, and shows exactly what the model got
-            right or wrong.
+            Tell Spatium which rooms you need. Try a layout, check which rooms connect and spot missing doors.
           </p>
           <div className="home-actions mt-6 flex flex-wrap items-center gap-4">
-            <a className="action" href="#sample">Explore the pilot plan <span aria-hidden="true">↓</span></a>
+            <Link className="action" href="/studio">Open studio →</Link><Link href="/register">Create account</Link>
             <Link className="text-action text-sm text-[var(--muted)] no-underline hover:text-[var(--ink)]" href="/research">Read the method <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-proof mt-10 flex flex-wrap gap-5 text-xs text-[var(--muted)]" aria-label="Pilot status">
@@ -31,10 +29,10 @@ export default function Home() {
             <span><strong>Raw</strong> evidence preserved</span>
           </div>
         </div>
-        <div className="home-visual min-w-0" aria-label="Validated sample floor plan">
+        <div className="home-visual min-w-0" aria-label="Interactive sample floor plan">
           <div className="home-visual-head mb-3 flex items-center justify-between gap-3">
-            <span className="eyebrow">Live pilot fixture</span>
-            <span className="status-dot">Spatial checks passed</span>
+            <span className="eyebrow">Try a sample</span>
+            <span className="status-dot">Interactive preview</span>
           </div>
           <PlanPrototype />
         </div>

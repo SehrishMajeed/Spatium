@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/session";
 import { runLocalFloorPlanInference, type GenerationMode } from "@/lib/ai/llama-client";
 import { persistGenerationAttempt } from "@/lib/database/generation-store";
 import { roomListConcept } from "@/lib/spatial/room-brief";
@@ -86,6 +87,8 @@ export async function POST(request: Request) {
 
   activeGeneration = true;
   try {
+    const user = await requireUser();
+    if (!user) return Response.json({error:"Sign in to generate."},{status:401});
     const startedAt = Date.now();
     const { grid, error, settings } = await runLocalFloorPlanInference(brief, mode);
 
@@ -99,6 +102,7 @@ export async function POST(request: Request) {
     const concept = useConcept ? alternative.grid : null;
 
     const attempt = {
+      ownerId:user._id,
       id: crypto.randomUUID(),
       mode,
       settings,

@@ -2,15 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 
 const NAV_LINKS = [
-  { id: "Overview", label: "Workspace", href: "/" },
+  { id: "Overview", label: "Home", href: "/" },
+  { id: "Studio", label: "Studio", href: "/studio" },
+  { id: "Dashboard", label: "Dashboard", href: "/dashboard" },
   { id: "Research", label: "Research", href: "/research" },
 ] as const;
 
 export function SiteNav({ current }: { current: "Overview" | "Studio" | "Research" }) {
-  const activeId = current === "Studio" ? "Overview" : current;
+  const activeId = current;
 
   return (
-    <nav aria-label="Primary navigation">
+    <nav className="flex-wrap gap-2 py-3" aria-label="Primary navigation">
       <div className="nav-brand-group">
         <Link className="brand" href="/" aria-label="Spatium home">
           <Image src="/icon.svg" width={32} height={32} alt="" unoptimized />
@@ -20,7 +22,7 @@ export function SiteNav({ current }: { current: "Overview" | "Studio" | "Researc
           Pilot 15×9
         </span>
       </div>
-      <div className="nav-pages">
+      <div className="nav-pages flex-wrap">
         {NAV_LINKS.map((item) => (
           <Link
             key={item.href}

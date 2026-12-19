@@ -1,7 +1,13 @@
-import { createHash, randomBytes, scrypt as nodeScrypt, timingSafeEqual } from "node:crypto";
+import {
+  createHash,
+  randomBytes,
+  scrypt as nodeScrypt,
+  timingSafeEqual,
+} from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
-import { findOne, insertOne, deleteOne, publicRecord } from "@/lib/database/app-store";
+import { account, database } from "@/lib/database/app-store";
+import { SignJWT } from "jose";
 
 const scrypt = promisify(nodeScrypt);
 const COOKIE = "spatium_session";
@@ -13,48 +19,78 @@ export async function hashPassword(password: string): Promise<string> {
   return `${salt}:${derived.toString("hex")}`;
 }
 
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+export async function verifyPassword(
+  password: string,
+  stored: string,
+): Promise<boolean> {
   const [salt, expected] = stored.split(":");
   if (!salt || !expected) return false;
   const actual = (await scrypt(password, salt, 64)) as Buffer;
   const expectedBuffer = Buffer.from(expected, "hex");
-  return expectedBuffer.length === actual.length && timingSafeEqual(expectedBuffer, actual);
+  return (
+    expectedBuffer.length === actual.length &&
+    timingSafeEqual(expectedBuffer, actual)
+  );
 }
 
 function tokenHash(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
-export async function createSession(userId: string): Promise<string> {
+export async function createSession(userId: string) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32)
+    throw new Error("Configure SESSION_SECRET");
   const token = randomBytes(32).toString("base64url");
-  await insertOne("sessions", {
+  // The course JWT is a login receipt. Only the HttpOnly cookie authorizes requests.
+  const receipt = await new SignJWT({ scope: "login-receipt" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(userId)
+    .setIssuedAt()
+    .setExpirationTime("15m")
+    .setAudience("spatium-ui")
+    .sign(new TextEncoder().encode(secret));
+  await (await database()).collection("sessions").insertOne({
     userId,
     tokenHash: tokenHash(token),
-    expiresAt: new Date(Date.now() + SESSION_DAYS * 86_400_000).toISOString(),
+    expiresAt: new Date(Date.now() + SESSION_DAYS * 86_400_000),
   });
-  const store = await cookies();
-  store.set(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: SESSION_DAYS * 86_400 });
-  return token;
+  (await cookies()).set(COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: SESSION_DAYS * 86_400,
+  });
+  return receipt;
 }
 
-export async function getCurrentUser() {
+export async function requireUser() {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
-  const session = await findOne("sessions", { tokenHash: tokenHash(token) });
-  if (!session || typeof session.expiresAt !== "string" || Date.parse(session.expiresAt) <= Date.now()) return null;
-  return publicRecord(await findOne("users", { _id: session.userId }));
+  const session = await (await database()).collection("sessions").findOne({
+    tokenHash: tokenHash(token),
+    expiresAt: { $gt: new Date() },
+  });
+  const user = session && (await account(session.userId));
+  return (
+    user && {
+      _id: user._id.toHexString(),
+      name: String(user.name),
+      email: String(user.email),
+      contact: String(user.contact),
+    }
+  );
 }
 
 export async function destroySession() {
   const store = await cookies();
   const token = store.get(COOKIE)?.value;
-  const session = token ? await findOne("sessions", { tokenHash: tokenHash(token) }) : null;
-  if (session && typeof session.userId === "string") await deleteOne("sessions", String(session._id), session.userId);
+  if (token)
+    await (
+      await database()
+    )
+      .collection("sessions")
+      .deleteOne({ tokenHash: tokenHash(token) });
   store.delete(COOKIE);
-}
-
-export async function requireUser() {
-  const user = await getCurrentUser();
-  if (!user || typeof user._id !== "string") return null;
-  return user as { _id: string; name: string; email: string; role: string };
 }

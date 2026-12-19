@@ -1,27 +1,115 @@
 "use client";
-
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import styles from "./account.module.css";
 
 export function AuthPanel({ mode }: { mode: "login" | "register" }) {
-  const router = useRouter();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const registering = mode === "register";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  async function submit(event: FormEvent) {
-    event.preventDefault(); setBusy(true); setError("");
-    const response = await fetch(`/api/auth/${mode}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, password }) });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) { setError(data.error ?? "Something went wrong."); setBusy(false); return; }
-    router.push("/dashboard"); router.refresh();
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/auth/" + mode, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          Object.fromEntries(new FormData(event.currentTarget)),
+        ),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error);
+        return;
+      }
+      if (!registering) localStorage.setItem("spatium.jwt", data.token);
+      location.replace(registering ? "/login?registered=1" : "/dashboard");
+    } catch {
+      setError("Check your connection and browser storage, then try again.");
+    } finally {
+      setBusy(false);
+    }
   }
-  return <form onSubmit={submit} className="mx-auto grid max-w-md gap-4 rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-6">
-    {mode === "register" && <label className="grid gap-2 text-sm">Name<input required minLength={2} value={name} onChange={(e) => setName(e.target.value)} /></label>}
-    <label className="grid gap-2 text-sm">Email<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-    <label className="grid gap-2 text-sm">Password<input required minLength={8} type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-    {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-    <button className="action" disabled={busy}>{busy ? "Working…" : mode === "login" ? "Sign in" : "Create account"}</button>
-  </form>;
+  return (
+    <main className={styles.shell}>
+      <Link className="brand py-6" href="/">
+        <i /> Spatium
+      </Link>
+      <form className={styles.auth} onSubmit={submit}>
+        <p className="eyebrow">Private studio</p>
+        <h1>{registering ? "Create account" : "Welcome back"}</h1>
+        {registering && (
+          <>
+            <label>
+              Full name
+              <input
+                name="name"
+                required
+                minLength={2}
+                maxLength={80}
+                autoComplete="name"
+              />
+            </label>
+            <label>
+              Contact number
+              <input
+                type="tel"
+                name="contact"
+                required
+                maxLength={24}
+                autoComplete="tel"
+                placeholder="+92 300 1234567"
+              />
+            </label>
+          </>
+        )}
+        <label>
+          Email
+          <input
+            name="email"
+            type="email"
+            required
+            maxLength={254}
+            autoComplete="email"
+          />
+        </label>
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            required
+            minLength={8}
+            maxLength={128}
+            autoComplete={registering ? "new-password" : "current-password"}
+            placeholder="At least 8 characters"
+          />
+        </label>
+        {registering && (
+          <label>
+            Confirm password
+            <input
+              name="confirm"
+              type="password"
+              required
+              minLength={8}
+              maxLength={128}
+              autoComplete="new-password"
+            />
+          </label>
+        )}
+        {error && <p role="alert">{error}</p>}
+        <button className="action" disabled={busy}>
+          {busy ? "Please wait…" : registering ? "Register" : "Sign in"}
+        </button>
+        <Link href={registering ? "/login" : "/register"}>
+          {registering
+            ? "Already registered? Sign in"
+            : "New here? Create an account"}
+        </Link>
+      </form>
+    </main>
+  );
 }

@@ -49,7 +49,9 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 ## Milestones 4–9
 
 - [~] Shared design system, landing/workspace/required routes, responsiveness, and renderer adapter. PaTeX sample adapter is implemented but image generation and browser verification remain.
-- [~] MongoDB CRUD/history, then maintained authentication and owner-scoped accounts. Immutable attempts can be mirrored to MongoDB, indexed, read back with local fallback, and restored in the workspace. Registration, login/logout, protected dashboard, owner-scoped projects/plans CRUD, and REST tests are implemented; live Atlas verification, deployment, and broader 10+ route coverage remain.
+- [x] Local MongoDB accounts, registration to login, protected dashboard, logout and four owner-scoped editable tables. Two-account REST checks passed. See CLASS_DEMO.md.
+- [x] Eleven page routes built with Next.js and TypeScript, Tailwind and external CSS.
+- [ ] Verify Compass, Atlas and the precise external REST assignment against the final rubric.
 - [ ] Protected n8n product and benchmark workflows with durable jobs where needed.
 - [ ] Frozen benchmark, controlled paired experiment, raw evidence, and measured analytics.
 - [~] Accessibility, motion, browser/integration/security/performance testing, and final UX polish. Keyboard-accessible viewer controls, reduced-motion-safe transitions, and responsive layout are implemented; full browser, security, and performance audits remain.
@@ -58,5 +60,5 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 
 ## Deferred product enhancement
 
-- [ ] After Milestones 2–3: decide whether project organization, saved designs, and history add enough user value for the semester scope.
+- [x] Owner requested projects, saved designs and history for the coursework milestone.
 - [ ] If approved, keep editable designs as derived records linked to immutable generations and benchmark evidence.

@@ -128,3 +128,10 @@
 - Added four application collections/repositories: `users`, `sessions`, `projects`, and `plans`. MongoDB is used when `MONGODB_URI` is configured; a local JSON adapter keeps the development flow testable without a secret.
 - Browser verified registration redirect to `/dashboard` and project creation. Automated verification: 24 tests passed, 1 opt-in test skipped; lint, typecheck, build, and diff checks passed.
 - Live Atlas connectivity and deployment are not claimed because no MongoDB URI was supplied in this environment.
+
+## 2026-12-19 — Live local accounts and four tables
+
+- Verified the official Windows MongoDB Community 8.0.20 archive checksum. Configured ignored local settings and persistent data outside the repository. No automatic JSON migration.
+- Ran `node --env-file=.env.local scripts/verify-mongo.mjs`. Verified invalid registration, duplicate detection, hashed storage, password checks, signed receipt, account isolation, direct create/update/delete readback for projects, plans, briefs and notes, pagination and session revocation.
+- Computer Use verified registration to login to dashboard, project creation, edit and delete across reloads, zero count, logout and signed-out redirect. Checked mobile project controls at 390px and desktop layout. Resolved a CSS loader conflict and prerender warning. Continuous scrolling and studio copy saving still need dedicated interaction checks.
+- `pnpm test` passed 24 with one opt-in inference run skipped. `pnpm build` produced 11 pages. Typechecking during build raced generated files. Standalone `pnpm tsc --noEmit` and `pnpm lint` passed. See CLASS_DEMO.md for restart and evaluation steps.

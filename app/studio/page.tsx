@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { PrivatePage } from "@/components/auth/PrivatePage";
 
-export default function Studio() {
-  redirect("/");
+export default function Page() {
+  return <PrivatePage page="studio" />;
 }

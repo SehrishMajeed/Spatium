@@ -139,7 +139,7 @@ export async function persistGenerationAttempt(
  * Lists recent immutable generation summaries from MongoDB when configured,
  * falling back to the local evidence store if the mirror is unavailable.
  */
-export async function listRecentGenerations(limit = 20): Promise<GenerationSummary[]> {
+export async function listRecentGenerations(ownerId: string, limit = 20): Promise<GenerationSummary[]> {
   const boundedLimit = Math.min(Math.max(1, limit), 40);
   const mongoUri = process.env.MONGODB_URI?.trim();
 
@@ -149,7 +149,7 @@ export async function listRecentGenerations(limit = 20): Promise<GenerationSumma
       const documents = await client
         .db(getMongoDatabaseName())
         .collection("generations")
-        .find({}, { projection: { _id: 0 } })
+        .find({ownerId}, { projection: { _id: 0 } })
         .sort({ createdAt: -1 })
         .limit(boundedLimit)
         .toArray();
@@ -170,6 +170,7 @@ export async function listRecentGenerations(limit = 20): Promise<GenerationSumma
       try {
         const raw = await readFile(path.join(LOCAL_GENERATIONS_DIR, fileName), "utf8");
         const parsed = JSON.parse(raw) as Document;
+        if (parsed.ownerId !== ownerId) continue;
         const record = toGenerationSummary(parsed);
         if (record) records.push(record);
       } catch {

@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/session";
 import { listRecentGenerations } from "@/lib/database/generation-store";
 
 function isAuthorizedDevStudioRequest(request: Request): boolean {
@@ -16,7 +17,9 @@ export async function GET(request: Request) {
     );
   }
 
-  const generations = await listRecentGenerations(20);
+  const user = await requireUser();
+  if (!user) return Response.json({error:"Sign in to view runs."},{status:401});
+  const generations = await listRecentGenerations(user._id,20);
   return Response.json(
     { generations },
     { status: 200, headers: { "Cache-Control": "no-store" } },

@@ -1,3 +1,4 @@
+vi.mock("@/lib/auth/session", () => ({requireUser: async () => ({_id:"test-owner"})}));
 import { afterEach, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/database/generation-store", () => ({

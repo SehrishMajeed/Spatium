@@ -14,6 +14,6 @@ it("rejects weak registration input before touching persistence", async () => {
 });
 
 it("protects project and plan CRUD routes without a session", async () => {
-  expect((await projects()).status).toBe(401);
+  expect((await projects(new Request("http://localhost/api/projects"))).status).toBe(401);
   expect((await createPlan(new Request("http://localhost/api/plans", { method: "POST", body: "{}" }))).status).toBe(401);
 });

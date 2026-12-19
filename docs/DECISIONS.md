@@ -104,3 +104,7 @@ Begin with Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp b12359. The machine has six
 - Status: accepted for the teacher CRUD milestone
 - Decision: user-owned projects and saved plans are editable through authenticated REST endpoints; generation attempts remain append-only evidence. Account sessions use hashed opaque tokens in an HttpOnly cookie, and passwords use Node scrypt hashing.
 - Reason: the teacher requires update/delete CRUD and protected access, while the research methodology requires raw generation outputs to remain unchanged for evaluation.
+
+## D-014 — Local MongoDB account boundary (2026-12-19)
+
+Accounts now require MongoDB. Local JSON accounts remain untouched and are never an authentication fallback. A short-lived signed JWT in localStorage records login for the course. Only the revocable HttpOnly cookie grants access. Four editable collections are separate from immutable evidence. History filters by owner, including on local fallback. Legacy unowned results stay on disk and out of account views. MongoDB listens only on loopback for this local demo.
