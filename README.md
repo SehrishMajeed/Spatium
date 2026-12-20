@@ -1,102 +1,122 @@
 # Spatium
 
-**Imagine. Design. Transform.**
+**Describe your home. AI creates a floor plan you can explore.**
 
-Spatium is a research-based spatial intelligence platform that converts natural-language residential descriptions into structured 15 × 9 floor-plan grids, validates them deterministically, visualizes them in 2D and isometric 3D views, and compares **unconstrained LLM decoding** against **GBNF grammar-constrained decoding**.
+Spatium turns a plain-English description of a single-storey home into a structured floor plan, automatically checks whether walls, doors, and rooms actually connect, and lets you explore valid layouts in **2D** and **3D**.
 
-> **Current status (Milestones 0–3 active):** Implements the frozen 15 × 9 canonical grid contract, Unicode-safe parser, deterministic spatial/connectivity/room-count validator, 2D SVG and isometric 3D viewers with rendering gates, a paired comparison Workspace, and a development-only local `llama.cpp` inference route. Authentication, n8n orchestration, frozen benchmark execution, and external deployment remain upcoming milestones.
+It also lets you compare two AI modes side by side: **AI without drawing rules** vs. **AI with drawing rules**.
 
 ---
 
-## Architecture overview
+## How it works
 
 ```text
-Browser Workspace (/)
-  ├── Canonical Fixtures (Valid, Inaccessible, Invalid 'X')
-  └── Paired Generation Request (baseline vs. constrained)
-        ↓
-POST /api/plan (development-only guard + bounded JSON body)
-  ├── lib/ai/llama-client.ts ──→ local llama.cpp (:8087) + grammars/pilot.gbnf
-  ├── lib/spatial/parser.ts & validator.ts (shared canonical checks)
-  └── lib/database/generation-store.ts ──→ .local-ai/generations/*.json (+ optional MongoDB)
-
-GET /api/generations ──→ recent immutable attempts (MongoDB with local fallback)
-GET /api/health      ──→ measured local model and storage readiness
+1. Describe   →  "One bedroom, one bathroom and one hall."
+2. Generate   →  AI drafts a 15 × 9 floor-plan layout (with or without drawing rules)
+3. Check      →  Every wall, door, entrance, and room count is verified automatically
+4. Explore    →  Valid plans open in interactive 2D and 3D views; invalid ones show the exact issue
+5. Compare    →  View both AI attempts side by side with clear pass/fail badges
+6. Save       →  Keep your projects, briefs, notes, and verified plans in your private account
 ```
 
-### Core engineering invariants
-
-- **No silent repair:** Raw model outputs are never trimmed or auto-corrected before parsing and validation.
-- **Separated evaluation axes:** Syntax validity, spatial connectivity/accessibility, and room-count requirements are reported independently.
-- **Gated rendering:** 2D SVG (`FloorPlanSvg`) and isometric 3D (`RoomModel`) views are blocked whenever syntax or spatial checks fail; failed outputs fall back to coordinate-level `GridDiagnostics` and raw `.txt` export.
-- **Paired experiment parity:** Baseline (`normal`) and grammar-constrained (`constrained`) runs share identical prompts, seeds, temperatures, token budgets, and deterministic checks.
+> **Important honesty rule:** Spatium never hides or silently "fixes" broken AI outputs. If a room is unreachable or a wall is broken, the viewer blocks the 3D render and highlights the exact coordinate so anyone can see why.
 
 ---
 
-## Getting started
+## What's built right now
 
-### Prerequisites
+- **Homepage (`/`)**: Clear hero, clickable example briefs, and a live 2D/3D sample floor-plan preview.
+- **Studio (`/studio`)**: Write a brief, run **AI with drawing rules** vs. **AI without drawing rules**, inspect findings, retry, edit a copy, compare results visually, or load built-in example plans offline.
+- **Accounts & Workspace CRUD**: Sign up / sign in (`/register`, `/login`), private dashboard (`/dashboard`), and editable collections for **Projects**, **Saved Plans**, **Briefs**, and **Notes**.
+- **Research View (`/research`)**: Explains the methodology, evaluation axes (syntax, spatial validity, room counts), and rendering gate.
+- **Automation Transport (n8n-ready)**: Next.js `/api/plan` supports both direct local `llama.cpp` inference and protected n8n webhook transport (`SPATIUM_N8N_ENABLED=1`).
+- **Deterministic Validation Engine**: Framework-independent `15 × 9` Unicode parser, spatial/connectivity/door-junction validator, and natural-language room-brief extractor (`lib/spatial/`).
 
-- **Node.js** `20.9+`
-- **pnpm** `11.17.0`
-- *(Optional, for local AI generation)* A running `llama.cpp` server on `http://127.0.0.1:8087/completion`
-- *(Optional, for database mirroring)* A MongoDB connection string
+---
 
-### Local setup
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend & Full-Stack | **Next.js 16.4.6** (App Router), **React 19.3.0**, **TypeScript 5**, **Tailwind CSS 4.3.3** |
+| Visualization | Custom **SVG 2D architectural plan** & **Isometric 3D cutaway** renderers (`FloorPlanSvg`, `RoomModel`) |
+| AI Inference | Local **`llama.cpp`** server (`Qwen2.5-1.5B-Instruct` GGUF) + **GBNF** grammar constraints |
+| Workflow Automation | **n8n** protected webhook transport (optional, configured via env vars) |
+| Database & Auth | **MongoDB** (user accounts, sessions, projects, plans, briefs, notes) + local immutable JSON evidence mirror |
+| Testing & Tooling | **Vitest 4.1.12**, **ESLint**, **pnpm 11.17.0** |
+
+---
+
+## Quick start (local)
+
+### 1. Install dependencies
 
 ```powershell
 pnpm install
+```
+
+### 2. Optional environment variables
+
+Copy `.env.example` to `.env.local` if you want to connect MongoDB, a custom local AI server, or n8n:
+
+```env
+# Optional: local llama.cpp server (no paid API key required)
+LLAMA_CPP_URL=http://127.0.0.1:8087/completion
+
+# Optional: MongoDB connection for accounts & saved plans
+MONGODB_URI=mongodb://127.0.0.1:27017/spatium
+
+# Optional: protected n8n workflow transport
+SPATIUM_N8N_ENABLED=0
+SPATIUM_N8N_BASE_URL=http://127.0.0.1:5678
+SPATIUM_N8N_KEY=
+```
+
+### 3. Run the app
+
+```powershell
 pnpm dev
 ```
 
-Open `http://localhost:3000`:
-
-- Use **Canonical fixtures** in the left sidebar (`Valid 4-room`, `Inaccessible rooms`, `Invalid 'X' cell`) to inspect how syntax, spatial reachability, and rendering gates behave without needing a running LLM server.
-- Switch between **Isometric 3D**, **2D plan**, and **Source grid** in the canvas toolbar, or select **Compare with** to diff two grids character-by-character.
-- Click any coordinate finding in the **Plan checks** inspector to jump directly to the highlighted cell in the source grid.
-
-### Environment variables
-
-Copy `.env.example` to `.env.local` if you want to customize the local inference endpoint or enable MongoDB mirroring:
-
-```env
-LLAMA_CPP_URL=http://127.0.0.1:8087/completion
-# MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
-```
+Open `http://localhost:3000`. Even without a running AI server, you can explore the interactive 2D/3D sample on the homepage and test the built-in fixtures inside Studio.
 
 ---
 
-## Verification
+## Verification commands
 
 ```powershell
-pnpm test          # Vitest unit tests (parser, validator, room-brief, generation route)
-pnpm lint          # ESLint (Next.js + TypeScript rules)
+pnpm vitest run    # Run unit & route regression tests
 pnpm tsc --noEmit  # Full TypeScript typecheck
+pnpm eslint .      # Lint the codebase
 pnpm build         # Production build (webpack builder)
 ```
 
 ---
 
-## Project map
+## Project structure
 
-- `app/` — Next.js App Router pages (`/`, `/research`, `/api/plan`) and global/workspace CSS tokens.
-- `components/workspace/` — Modular workspace UI (`AttemptSidebar`, `PlanCanvas`, `PlanInspector`) orchestrated by `components/Workspace.tsx`.
-- `components/visualization/` — Canonical SVG renderers (`FloorPlanSvg` 2D plan and `RoomModel` isometric 3D cutaway).
-- `components/prototype/` — `GridDiagnostics` inline source error/diff viewer.
-- `lib/spatial/` — Framework-independent canonical `parser.ts`, deterministic `validator.ts`, and `room-brief.ts`.
-- `lib/ai/` — Local `llama.cpp` completion client (`llama-client.ts`).
-- `lib/database/` — Immutable attempt persistence (`generation-store.ts`).
-- `grammars/` — GBNF decoding grammars (`pilot.gbnf` and development fixtures).
-- `data/` — Handcrafted canonical fixtures (`sample-plans.ts`) and feasibility artifacts.
-- `types/` — Shared `FloorPlan`, `ValidationResult`, and `Attempt` TypeScript contracts.
-- `tests/` — Vitest unit test suites.
-- `vendor/patex/` — Vendored Apache-2.0 PaTeX Rust CLI reference.
-- `docs/` — Master specification, architecture, checklist, decisions, and progress logs.
+```text
+app/            Pages (/, /studio, /dashboard, /research, /login, /register) & API routes
+components/     BrandMark, HomeBrief, Workspace UI, and 2D/3D SVG renderers
+lib/spatial/    Canonical 15×9 parser, spatial validator, and room-brief extractor
+lib/ai/         Local llama.cpp & protected n8n inference client
+lib/auth/       Session cookies, password hashing, and auth helpers
+lib/database/   MongoDB & immutable local generation storage
+grammars/       GBNF decoding grammars (pilot.gbnf, pilot-topology-dev.gbnf)
+tests/          Vitest regression and integration test suites
+docs/           Master spec, architecture, decisions, and progress logs
+```
 
 ---
 
-## Research boundary & attribution
+## Scope & honest limitations
 
-- **Scope:** Single-storey conceptual residential floor plans only. Not CAD, structural engineering, or building-code certification.
-- **Academic inspiration:** Inspired by Kaede Shiohara and Toshihiko Yamasaki, *Unified Vector Floorplan Generation via Markup Representation* (IEEE/CVF CVPR 2026); this project is a simplified research adaptation, not a reproduction of their trained model or FML grammar.
-- **Documentation:** Read `AGENTS.md` and `docs/MASTER_SPEC.md` before substantial work, and check `docs/IMPLEMENTATION_CHECKLIST.md` for verified milestone status.
+- **Conceptual single-storey plans only** — not CAD, structural engineering, or building-code certification.
+- **No paid AI API key required** for local mode (`llama.cpp` runs on your own machine).
+- **Remaining deployment/research items**: external hosting (Vercel, MongoDB Atlas, VPS), running the frozen `30 × 3 × 2 = 180` paired benchmark, and checking final compliance against the teacher's original `AWD Projects.docx` rubric.
+
+---
+
+## Research inspiration
+
+Inspired by Kaede Shiohara and Toshihiko Yamasaki, *Unified Vector Floorplan Generation via Markup Representation* (IEEE/CVF CVPR 2026). Spatium is an independent educational adaptation, not a reproduction of their trained model or grammar.
