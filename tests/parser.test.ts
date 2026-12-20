@@ -70,10 +70,24 @@ describe("parseFloorPlan", () => {
     }
   });
 
-  it("rejects empty input explicitly", () => {
+  it("rejects empty and whitespace-only input explicitly", () => {
     expect(parseFloorPlan("")).toEqual({
       ok: false,
       errors: [{ code: "EMPTY_INPUT", message: "The floor plan is empty." }],
     });
+    expect(parseFloorPlan("\n")).toEqual({
+      ok: false,
+      errors: [{ code: "EMPTY_INPUT", message: "The floor plan is empty." }],
+    });
+    expect(parseFloorPlan("   \r\n  ")).toEqual({
+      ok: false,
+      errors: [{ code: "EMPTY_INPUT", message: "The floor plan is empty." }],
+    });
+  });
+
+  it("validates positive integer width and height options", () => {
+    expect(() => parseFloorPlan(validPilotPlan, { width: 0 })).toThrow(RangeError);
+    expect(() => parseFloorPlan(validPilotPlan, { height: -1 })).toThrow(RangeError);
+    expect(() => parseFloorPlan(validPilotPlan, { width: 15.5 })).toThrow(RangeError);
   });
 });

@@ -9,7 +9,7 @@ import {
 
 const allowedCharacters = new Set<string>(FLOOR_PLAN_CHARACTERS);
 
-interface ParseFloorPlanOptions {
+export interface ParseFloorPlanOptions {
   width?: number;
   height?: number;
 }
@@ -25,14 +25,21 @@ export function parseFloorPlan(
   const width = options.width ?? PILOT_GRID_WIDTH;
   const height = options.height ?? PILOT_GRID_HEIGHT;
 
-  if (input.length === 0) {
+  if (!Number.isInteger(width) || width <= 0) {
+    throw new RangeError(`Expected a positive integer width, received ${String(width)}.`);
+  }
+  if (!Number.isInteger(height) || height <= 0) {
+    throw new RangeError(`Expected a positive integer height, received ${String(height)}.`);
+  }
+
+  const normalized = input.replaceAll("\r\n", "\n").replaceAll("\r", "\n");
+  if (normalized.trim().length === 0) {
     return {
       ok: false,
       errors: [{ code: "EMPTY_INPUT", message: "The floor plan is empty." }],
     };
   }
 
-  const normalized = input.replaceAll("\r\n", "\n").replaceAll("\r", "\n");
   const source = normalized.endsWith("\n") ? normalized.slice(0, -1) : normalized;
   const rows = source.split("\n");
   const errors: ParseError[] = [];

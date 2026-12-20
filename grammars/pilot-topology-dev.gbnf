@@ -4,5 +4,5 @@
 # the representation grammar in pilot.gbnf.
 root ::= layout-a | layout-b
 
-layout-a ::= "┌──────┬──────┐\n│  B   │  T   │\n│      │      │\n│      │      │\n├───D──┼───D──┤\n│  L   │  K   │\n│      │      │\n│      │      │\n└───D──┴──────┘"
-layout-b ::= "┌──────┬──────┐\n│  B   │  K   │\n│      │      │\n│      │      │\n├───D──┼───D──┤\n│  L   │  T   │\n│      │      │\n│      │      │\n└───D──┴──────┘"
+layout-a ::= "┌──────┬──────┐\n│  B   │  T   │\n│      D      │\n│      │      │\n├───D──┼───D──┤\n│  L   │  K   │\n│      D      │\n│      │      │\n└───D──┴──────┘"
+layout-b ::= "┌──────┬──────┐\n│  B   │  K   │\n│      D      │\n│      │      │\n├───D──┼───D──┤\n│  L   │  T   │\n│      D      │\n│      │      │\n└───D──┴──────┘"
