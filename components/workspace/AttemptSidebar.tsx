@@ -23,7 +23,7 @@ const PRESET_BRIEFS = [
     brief: "Make my home with two rooms and one kitchen",
   },
   {
-    label: "4-room pilot",
+    label: "Four rooms",
     brief: "One bedroom, one kitchen, one bathroom, one living room",
   },
 ] as const;
@@ -86,14 +86,12 @@ export function AttemptSidebar({
           className="primary"
           disabled={!ready || busy || !brief.trim()}
         >
-          {busy ? "Generating paired runs…" : "Generate comparison →"}
+          {busy ? "Drawing…" : "Generate plans →"}
         </button>
       </form>
 
-      <div className="sidebar-section">
-        <div className="section-header">
-          <h2>Canonical fixtures</h2>
-        </div>
+      <details className="sidebar-section">
+        <summary>Example plans</summary>
         <div className="fixture-grid">
           {FIXTURE_BUTTONS.map((fixture) => (
             <button
@@ -107,11 +105,11 @@ export function AttemptSidebar({
             </button>
           ))}
         </div>
-      </div>
+      </details>
 
       <div className="sidebar-section">
         <div className="section-header">
-          <h2>Attempts · {items.length}</h2>
+          <h2>History · {items.length}</h2>
           {items.length > 0 && (
             <button
               type="button"
@@ -126,7 +124,7 @@ export function AttemptSidebar({
 
         {items.length === 0 ? (
           <p className="empty-hint">
-            Generate a paired run or load a canonical fixture above to inspect its layout and checks.
+            Your layouts will appear here.
           </p>
         ) : (
           <ul className="variant-list">
@@ -145,6 +143,7 @@ export function AttemptSidebar({
                 <li key={item.id}>
                   <button
                     type="button"
+                    disabled={busy}
                     aria-pressed={activeId === item.id}
                     onClick={() => onSelectAttempt(item)}
                   >

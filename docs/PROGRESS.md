@@ -155,3 +155,8 @@
 - For “make my home with two rooms and one kitchen”, MongoDB showed a failed request with no validation or concept, then normal 3064 ms (syntax failed) and constrained 5318 ms (syntax passed, spatial failed). The saved plan matched the separate draft and differed from the raw model grid. Development evidence only.
 - pnpm test passed 31 with two opt-in skips. pnpm lint, pnpm tsc --noEmit and pnpm build passed. Both live commands in AUTOMATION.md passed, including authenticated n8n completion, history isolation, four CRUD resources and the paired benchmark smoke check.
 - Next gate is usable model geometry. Atlas, hosted services and final evaluation remain unverified.
+
+## 2026-12-20 — Frontend quality pass
+- HomeBrief, Workspace, AuthPanel and viewer components now carry the description into Studio, show the sample in 3D or 2D and keep raw controls in the source view. Fixed wall seams, obscured labels and switch contrast.
+- Browser review at 1280 and 390 px. Compared homepage against ece7a49 (docs/screens). Tested signed-in transfer, two live requests, checked draft, rotation, zoom, reset, source, save and reload. Signed-out transfer and first-time user testing remain unverified.
+- pnpm test passed 31 with two opt-in skips. pnpm lint, pnpm tsc --noEmit and pnpm build passed. AI geometry remains unresolved.

@@ -1101,3 +1101,28 @@ nav .brand {
     padding: 10px;
   }
 }
+
+.iso-room-label {font:600 8px Arial,sans-serif;paint-order:stroke;stroke:#f8fafc;stroke-width:2px}
+.workspace .variant-canvas {background:#f6f5f0}
+.workspace .variant-canvas>p {font-size:13px;line-height:1.5;margin-top:10px}
+.workspace-input summary {cursor:pointer;font-size:14px;color:#bcd4f7;padding-block:8px}
+.workspace .workspace-status:empty {display:none}
+.workspace .project-bar {margin-bottom:16px}
+.workspace .workspace-main {scroll-margin-top:12px}
+.workspace [aria-busy=true] .workspace-main {opacity:.55}
+.workspace :focus-visible,.atelier button:focus-visible {outline:3px solid #568de0;outline-offset:3px}
+@media(max-width:720px){
+ .workspace .workspace-input {display:contents}
+ .workspace-input form {order:-1;padding:16px}
+ .workspace-input .sidebar-section {order:3;padding:16px}
+ .workspace .workspace-inspector {order:1}
+ .workspace .project-bar-actions {justify-content:start;gap:8px}
+ .workspace .system-readiness {width:100%}
+ .workspace textarea {font-size:16px;min-height:84px}
+ .workspace .variant-canvas {padding:12px}
+}
+.room-model-controls {flex-wrap:wrap}
+.room-model .iso-room-label {font:600 10px Arial,sans-serif;stroke-width:3px}
+.room-model-controls button {white-space:nowrap}
+.workspace .canvas-card-title {flex-wrap:wrap}
+.workspace .workspace-input .sidebar-section summary {list-style:revert}

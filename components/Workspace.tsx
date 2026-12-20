@@ -154,7 +154,13 @@ export function Workspace({ownerId}: {ownerId:string}) {
         setItems(restored);
         const previous = restored.find((item) => item.id === previousId) ?? restored[0];
         setActive(previous?.id ?? "");
-        setBrief(previous?.prompt ?? "");
+        let pending = "";
+        try {
+          pending = sessionStorage.getItem("spatium.pending") ?? "";
+          sessionStorage.removeItem("spatium.pending");
+        } catch { /* The studio can still accept a manual brief. */ }
+        if (pending) setActive("");
+        setBrief(pending || previous?.prompt || "");
         setReady(true);
       }
     }
@@ -200,7 +206,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
     try {
       for (const mode of ["normal", "constrained"] as const) {
-        setStatus(`Generating ${mode === "normal" ? "baseline" : "constrained"} layout…`);
+        setStatus(mode === "normal" ? "1 of 2 · Drawing the first layout…" : "2 of 2 · Drawing with grid rules…");
         const response = await fetch("/api/plan", {
           method: "POST",
           headers: {
@@ -249,6 +255,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
         setActive(result.active.id);
         setCompare("");
         setView("spatial");
+        requestAnimationFrame(() => document.querySelector(".workspace-main")?.scrollIntoView({ block: "nearest" }));
         setSelected("");
       }
       setBusy(false);
@@ -316,7 +323,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
     <section className="workspace">
       <header className="project-bar">
         <div className="project-title-field">
-          <label htmlFor="project">Project · saved locally in browser</label>
+          <label htmlFor="project">Project name</label>
           <input
             id="project"
             value={project}
@@ -354,11 +361,11 @@ export function Workspace({ownerId}: {ownerId:string}) {
             </div>
           )}
           <button type="button" disabled={busy} onClick={() => void loadSavedGenerations()}>
-            Sync saved runs
+            Refresh history
           </button>
-          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>Save plan copy</button>
+          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>Save plan</button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
-            Export project ↓
+            Export ↓
           </button>
         </div>
       </header>
@@ -367,7 +374,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
         {status}
       </p>
 
-      <div className="workspace-layout">
+      <div className="workspace-layout" aria-busy={busy}>
         <AttemptSidebar
           brief={brief}
           onBriefChange={setBrief}

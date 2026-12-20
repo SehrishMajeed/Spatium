@@ -99,7 +99,7 @@ export function PlanCanvas({
             <strong>{item.kind}</strong>
             <span className={`status-pill ${badgeClass}`}>{badgeLabel}</span>
           </div>
-          <div className="canvas-card-actions">
+          {view === "raw" && <div className="canvas-card-actions">
             <button
               type="button"
               className="mini-action"
@@ -116,16 +116,16 @@ export function PlanCanvas({
             >
               Raw .txt ↓
             </button>
-          </div>
+          </div>}
         </header>
 
         {item.kind === "Room-list concept" && (
-          <p>Illustrative draft from room counts only. Select Baseline or Constrained to inspect the original AI outputs.</p>
+          <p>Draft based on room counts only · AI originals in history</p>
         )}
 
         {view !== "raw" && geometryBlocked && (
           <p className="gate-notice" role="status">
-            2D and 3D rendering are gated until syntax and spatial checks pass. Inspecting raw source.
+            Drawing paused. Check the highlighted grid and plan findings.
           </p>
         )}
 
@@ -149,7 +149,7 @@ export function PlanCanvas({
           />
         )}
 
-        <p className="panel-checks">
+        {other && <p className="panel-checks">
           Syntax {checked.syntaxValid ? "passed" : "failed"} · Spatial{" "}
           {checked.syntaxValid ? (checked.spatialValid ? "passed" : "failed") : "skipped"} · Room
           counts{" "}
@@ -158,7 +158,7 @@ export function PlanCanvas({
             : checked.requirementsMet
               ? "match"
               : "mismatch"}
-        </p>
+        </p>}
 
         {checked.syntaxValid && checked.issues.length > 0 && (
           <details>
@@ -176,7 +176,7 @@ export function PlanCanvas({
 
   return (
     <div className="workspace-main">
-      <div className="canvas-toolbar">
+      {current && <div className="canvas-toolbar">
         <div role="group" aria-label="Representation">
           {VIEW_MODES.map((mode) => (
             <button
@@ -207,48 +207,11 @@ export function PlanCanvas({
               ))}
           </select>
         </label>
-      </div>
+      </div>}
 
       {current ? (
         <>
-          {!current.error && (() => {
-            const activeReport = validateFloorPlan(
-              current.source,
-              roomListConcept(current.prompt)?.counts,
-            );
-            const totalRooms = activeReport.syntaxValid
-              ? Object.values(activeReport.roomCounts).reduce((a, b) => a + b, 0)
-              : 0;
-            const renderable = activeReport.syntaxValid && activeReport.spatialValid;
-            return (
-              <div className="proof-telemetry-bar" aria-label="Verification telemetry">
-                <span>GRID 15×9</span>
-                <span className={activeReport.syntaxValid ? "tele-pass" : "tele-error"}>
-                  SYNTAX {activeReport.syntaxValid ? "PASS" : "FAIL"}
-                </span>
-                <span
-                  className={
-                    !activeReport.syntaxValid
-                      ? "tele-muted"
-                      : activeReport.spatialValid
-                        ? "tele-pass"
-                        : "tele-warn"
-                  }
-                >
-                  SPATIAL{" "}
-                  {activeReport.syntaxValid
-                    ? activeReport.spatialValid
-                      ? "PASS"
-                      : "FAIL"
-                    : "SKIPPED"}
-                </span>
-                <span className="tele-muted">ROOMS {totalRooms}</span>
-                <span className={renderable ? "tele-pass" : "tele-warn"}>
-                  GATE {renderable ? "RENDERABLE" : "BLOCKED"}
-                </span>
-              </div>
-            );
-          })()}
+
           <div className={other ? "canvas-pair" : "canvas-single"}>
             {renderCard(current)}
             {other && renderCard(other)}
@@ -263,11 +226,10 @@ export function PlanCanvas({
         </>
       ) : (
         <div className="workspace-empty">
-          <p className="eyebrow">15 × 9 canonical pilot</p>
-          <h1>Every space begins with an idea.</h1>
+          <p className="eyebrow">Floor plan studio</p>
+          <h1>Ready to draw?</h1>
           <p>
-            Describe a single-storey home to run baseline and grammar-constrained generation, or
-            load a canonical fixture to inspect validation rules.
+            Generate two layouts from your description or explore a sample.
           </p>
           <button type="button" className="primary" onClick={onLoadValidExample}>
             Load 4-room example →

@@ -64,3 +64,6 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 
 - [x] Owner requested projects, saved designs and history for the coursework milestone.
 - [ ] If approved, keep editable designs as derived records linked to immutable generations and benchmark evidence.
+
+## Frontend verification
+- [x] Signed-in homepage brief to Studio, live generation, checked draft inspection, save and reload.

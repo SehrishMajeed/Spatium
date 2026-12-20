@@ -34,8 +34,8 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
 
   const baseW = 460;
   const baseH = 295;
-  const viewW = baseW / zoom;
-  const viewH = baseH / zoom;
+  const viewW = 370 / zoom;
+  const viewH = 220 / zoom;
   const viewX = (baseW - viewW) / 2;
   const viewY = (baseH - viewH) / 2;
 
@@ -83,7 +83,6 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
                   ? "#dce4ee"
                   : "#e8e5dc";
 
-          const centerCoord = projectPoint(x + 0.5, y + 0.5, top).split(",");
           const labelName = isRoom ? ROOM_NAMES[cell as RoomLabel] : undefined;
 
           return (
@@ -91,6 +90,8 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
               {isWall &&
                 corners.map(([a, b], i) => {
                   const [c, d] = corners[(i + 1) % 4];
+                  // Draw only faces pointing toward the viewer at this rotation.
+                  if (depth(b - d, c - a) >= 0) return null;
                   return (
                     <polygon
                       key={i}
@@ -123,19 +124,18 @@ export function RoomModel({ plan, selected, onSelect }: RoomModelProps) {
                 points={corners.map(([a, b]) => projectPoint(a, b, top)).join(" ")}
                 fill={fill}
               />
-              {(isRoom || isDoor) && (
-                <text
-                  x={centerCoord[0]}
-                  y={Number(centerCoord[1]) + 3}
-                  textAnchor="middle"
-                  className={isDoor ? "iso-door-label" : "iso-room-label"}
-                  pointerEvents="none"
-                >
-                  {cell}
-                  {labelName ? <title>{labelName}</title> : <title>Doorway</title>}
-                </text>
-              )}
+
             </g>
+          );
+        })}
+        {cells.map(({ cell, x, y, row, col }) => {
+          if (!ROOM_LABELS.some((label) => label === cell)) return null;
+          const [cx, cy] = projectPoint(x + 0.5, y + 0.5, 4).split(",");
+          return (
+            <text key={`label-${row}-${col}`} x={cx} y={cy} textAnchor="middle"
+              className="iso-room-label" pointerEvents="none">
+              {ROOM_NAMES[cell as RoomLabel]}
+            </text>
           );
         })}
       </svg>

@@ -18,9 +18,7 @@ export function SiteNav({ current }: { current: "Overview" | "Studio" | "Researc
           <Image src="/icon.svg" width={32} height={32} alt="" unoptimized />
           <span>Spatium</span>
         </Link>
-        <span className="nav-badge" title="Frozen canonical pilot grid dimensions">
-          Pilot 15×9
-        </span>
+
       </div>
       <div className="nav-pages flex-wrap">
         {NAV_LINKS.map((item) => (

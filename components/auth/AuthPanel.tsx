@@ -25,7 +25,7 @@ export function AuthPanel({ mode }: { mode: "login" | "register" }) {
         return;
       }
       if (!registering) localStorage.setItem("spatium.jwt", data.token);
-      location.replace(registering ? "/login?registered=1" : "/dashboard");
+      location.replace(registering ? "/login?registered=1" : sessionStorage.getItem("spatium.pending") ? "/studio" : "/dashboard");
     } catch {
       setError("Check your connection and browser storage, then try again.");
     } finally {

@@ -116,3 +116,6 @@ The authenticated Next.js route owns the prompt, validation and persistence. n8n
 ## D-016 — Studio results and failed requests (2026-12-20)
 
 Prefer a spatially valid AI layout that passes available room-count checks. A separately labeled, checked room-list draft may open when completed layouts fail. Never create a draft for a failed request. Keep empty output verbatim as failed evidence and skip validation. Studio stops after a request failure and retains the brief. Benchmark pairing and evaluation remain independent of display selection.
+
+## D-017 — Brief handoff
+Keep the pending description in tab session storage until Studio consumes it. Generation requires a separate explicit action. Keep sample and AI results distinct.

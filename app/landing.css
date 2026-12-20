@@ -1,0 +1,25 @@
+.atelier,.sample-sheet {max-width:1360px;margin:auto}
+.atelier {display:grid;grid-template-columns: .86fr 1.14fr;align-items:center;gap:5%;padding:clamp(42px,6vw,96px) 0}
+.atelier h1 {font-size:clamp(58px,6.7vw,102px);line-height:.99;letter-spacing:-.067em;margin:22px 0;font-weight:500}
+.atelier h1+p {color:#bac7d6;max-width:42ch;line-height:1.6;font-size:17px}
+.atelier form {background:#151e2b;border:1px solid #3a4c62;padding:16px;border-radius:18px;margin-top:28px}
+.atelier form:focus-within {border-color:#aacaff}
+.atelier textarea {background:none;width:100%;resize:vertical;font:inherit;outline:none}
+.atelier form div,.atelier figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.atelier form button {border-radius:10px;background:#b1ceff;color:#102033;padding:12px 16px;font-weight:600}
+.atelier form button:hover {background:white}
+.atelier figure,.workspace .variant-canvas {background-color:#f6f5f0;background-image:radial-gradient(#41608624 .8px,transparent .9px);background-size:16px 16px;color:#24364c}
+.atelier figure {border-radius:20px;padding:20px;min-width:0;box-shadow:0 22px 64px #0003}
+.atelier figcaption {font-weight:600}
+.atelier figcaption button {border:1px solid #b8c2cb;padding:8px 14px;background:white;border-radius:8px}
+.atelier figure svg {width:100%;height:auto}
+.sample-sheet h2 {font-size:clamp(28px,3vw,44px);margin-bottom:24px}
+.sample-sheet {padding:48px 0;border-top:1px solid #293747}
+@media(max-width:850px){
+ .atelier {grid-template-columns:100%;gap:26px}
+ .atelier figure,.atelier form {padding:12px}
+ .atelier form div {font-size:12px}
+ .atelier form button {padding:12px 10px}
+ .atelier h1 {margin:15px 0}
+}
+.atelier figcaption button {color:#21354e}
