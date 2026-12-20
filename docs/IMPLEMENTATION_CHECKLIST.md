@@ -67,3 +67,4 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 
 ## Frontend verification
 - [x] Signed-in homepage brief to Studio, live generation, checked draft inspection, save and reload.
+- [x] Check the three-panel Studio, mobile layout and paired request against a live brief.

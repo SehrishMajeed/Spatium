@@ -8,6 +8,7 @@ export interface Attempt {
   source: string;
   kind: string;
   time: string;
+  duration?: number;
   error?: string;
 }
 

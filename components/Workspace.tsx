@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
+import { SignOut } from "./auth/Records";
+import "./studio.css";
 import { useEffect, useState } from "react";
 import { validateFloorPlan } from "@/lib/spatial/validator";
 import { roomListConcept } from "@/lib/spatial/room-brief";
@@ -111,6 +115,8 @@ export function Workspace({ownerId}: {ownerId:string}) {
   const [brief, setBrief] = useState("");
   const [view, setView] = useState<WorkspaceViewMode>("spatial");
   const [selected, setSelected] = useState("");
+  const [modeChoice, setModeChoice] = useState("both");
+  const [saved, setSaved] = useState("");
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState("");
@@ -192,6 +198,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
     try {
       const res = await fetch("/api/plans", {method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({title:project, prompt:current.prompt,grid:current.source})});
+      if (res.ok) setSaved(JSON.stringify([current.id, project]));
       setStatus(res.ok ? "Copy saved in Plans." : (await res.json()).error);
     } catch { setStatus("Could not save. Please retry."); }
     finally { setBusy(false); }
@@ -206,7 +213,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
     try {
       for (const mode of ["normal", "constrained"] as const) {
-        setStatus(mode === "normal" ? "1 of 2 · Drawing the first layout…" : "2 of 2 · Drawing with grid rules…");
+        if (modeChoice !== "both" && modeChoice !== mode) continue;
+        const started = performance.now();
+        setStatus(modeChoice !== "both" ? "Drawing layout…" : mode === "normal" ? "1 of 2 · Drawing the first layout…" : "2 of 2 · Drawing with grid rules…");
         const response = await fetch("/api/plan", {
           method: "POST",
           headers: {
@@ -224,6 +233,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
         if (result.storageWarning) warning = result.storageWarning;
         added.push({
           id: result.id,
+          duration: performance.now() - started,
           prompt: brief,
           source: result.grid ?? "",
           kind: mode === "normal" ? "Baseline" : "Constrained",
@@ -248,14 +258,14 @@ export function Workspace({ownerId}: {ownerId:string}) {
     } finally {
       const result = generationResult(added);
       void readHealth().then(setHealth);
-      const message = failure && added.length ? `Comparison incomplete. ${failure}` : failure || result.message;
+      const message = failure && added.length ? `Comparison incomplete. ${failure}` : failure || (added.length === 1 && !added[0].error && result.message.startsWith("Neither") ? "Review the plan checks before continuing." : result.message);
       setStatus([message, warning].filter(Boolean).join(" "));
       if (added.length > 0) {
         setItems((old) => [...added, ...old].slice(0, MAX_STORED_ATTEMPTS));
         setActive(result.active.id);
         setCompare("");
         setView("spatial");
-        requestAnimationFrame(() => document.querySelector(".workspace-main")?.scrollIntoView({ block: "nearest" }));
+        requestAnimationFrame(() => document.querySelector(".workspace-main")?.scrollIntoView({ block: "start" }));
         setSelected("");
       }
       setBusy(false);
@@ -322,8 +332,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
   return (
     <section className="workspace">
       <header className="project-bar">
+        <Link className="studio-logo" href="/"><Image src="/icon.svg" alt="" width={30} height={30} unoptimized />Spatium</Link>
         <div className="project-title-field">
-          <label htmlFor="project">Project name</label>
+          <label className="sr-only" htmlFor="project">Project name</label>
           <input
             id="project"
             value={project}
@@ -332,41 +343,20 @@ export function Workspace({ownerId}: {ownerId:string}) {
           />
         </div>
         <div className="project-bar-actions">
-          {health && (
-            <div className="system-readiness" aria-label="System readiness">
-              <span
-                className={`readiness-pill ${health.inference === "online" ? "pill-ok" : "pill-warn"}`}
-                title={
-                  health.inference === "online"
-                    ? "Local llama.cpp server is reachable on port 8087."
-                    : "Local llama.cpp server (:8087) is offline. Canonical fixtures work offline; start llama-server for AI generation."
-                }
-              >
-                <i className="readiness-dot" aria-hidden="true" />
-                Model: {health.inference === "online" ? "Online" : "Offline"}
-              </span>
-              <span
-                className={`readiness-pill ${health.storage === "mongodb-online" ? "pill-ok" : health.storage === "mongodb-offline" ? "pill-warn" : "pill-neutral"}`}
-                title={
-                  health.storage === "mongodb-online"
-                    ? "Attempts are saved locally and mirrored to MongoDB."
-                    : health.storage === "mongodb-offline"
-                      ? "MongoDB is configured but unreachable. Local JSON capture remains active."
-                      : "Attempts are saved to local JSON files. Set MONGODB_URI in .env.local to enable MongoDB mirroring."
-                }
-              >
-                <i className="readiness-dot" aria-hidden="true" />
-                Storage: {health.storage === "mongodb-online" ? "Local + MongoDB" : health.storage === "mongodb-offline" ? "MongoDB offline" : "Local JSON"}
-              </span>
-            </div>
-          )}
-          <button type="button" disabled={busy} onClick={() => void loadSavedGenerations()}>
-            Refresh history
-          </button>
-          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>Save plan</button>
+          <details className="studio-menu">
+            <summary>Project tools ▾</summary>
+            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/plans">Saved plans</Link>
+            <button disabled={busy} onClick={() => void loadSavedGenerations()}>Refresh history</button>
+            <small>Model · {health?.inference ?? "Checking"}</small>
+            <small>Storage · {health?.storage ?? "Checking"}</small>
+            <SignOut />
+          </details>
+          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>{current && saved === JSON.stringify([current.id,project]) ? "✓ Saved" : "Save plan"}</button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
-            Export ↓
+            ↓ Export
           </button>
+          <Link href="/profile">Profile</Link>
         </div>
       </header>
 
@@ -376,6 +366,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
       <div className="workspace-layout" aria-busy={busy}>
         <AttemptSidebar
+          mode={modeChoice} onMode={setModeChoice}
           brief={brief}
           onBriefChange={setBrief}
           onGenerate={() => void generate()}
@@ -418,6 +409,12 @@ export function Workspace({ownerId}: {ownerId:string}) {
           onClearSelection={() => setSelected("")}
         />
       </div>
+      <footer className="studio-strip">
+        <span>▦ Grid · 15 × 9</span>
+        <span>{current?.kind ?? "No plan selected"}</span>
+        <span>{current?.duration ? "Request · " + (current.duration / 1000).toFixed(1) + " s" : current?.kind === "Room-list concept" ? "Local draft" : ""}</span>
+        <strong>{current?.error ? "Generation failed" : !report ? "Awaiting plan" : !report.spatialValid ? "Drawing blocked" : report.requirementsMet === false ? "Room mismatch" : "✓ Spatial checks passed"}</strong>
+      </footer>
     </section>
   );
 }

@@ -119,3 +119,5 @@ Prefer a spatially valid AI layout that passes available room-count checks. A se
 
 ## D-017 — Brief handoff
 Keep the pending description in tab session storage until Studio consumes it. Generation requires a separate explicit action. Keep sample and AI results distinct.
+
+Studio defaults to paired generation. Single-mode exploration does not change benchmark orchestration. Request times measure browser round trips. Zoom stays beside each drawing for independent comparison.

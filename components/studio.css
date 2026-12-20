@@ -1,0 +1,93 @@
+main.product-workspace {
+  --line:#e0e4ea; --ink:#192335; --muted:#58657a; --surface:white;
+  --blueprint:#345bca; --positive:#08765c; --amber:#975219;
+  background:white; color:var(--ink);padding:0;min-height:100dvh;
+}
+.product-workspace .workspace {padding:0;max-width:none;font-size:14px}
+.workspace .project-bar,.studio-strip,.studio-logo,.requirements,.mode-field {display:flex;align-items:center;gap:12px}
+.workspace .project-bar {margin:0;padding:12px 22px;justify-content:flex-start}
+.studio-logo {font-size:20px;font-weight:650;letter-spacing:-.05em;padding-right:18px;border-right:1px solid var(--line)}
+.workspace .project-bar input {font-size:15px;color:var(--ink);border:none}
+.workspace .project-bar-actions {margin-left:auto;align-items:center;font-size:13px}
+.workspace .project-bar-actions>a {padding:8px}
+.studio-menu {position:relative}
+.studio-menu[open] {z-index:5}
+.studio-menu summary {cursor:pointer;padding:9px;list-style:none}
+.studio-menu[open]::before {content:"";position:absolute;inset:0 -8px -10px;background:white;box-shadow:0 8px 24px #18293420;border-radius:12px;z-index:-1}
+.studio-menu[open]>:not(summary) {display:block;padding:8px}
+.workspace .workspace-layout {box-shadow:none;border-radius:0;border-inline:none;background:white;min-height:calc(100dvh - 107px)}
+.workspace .workspace-input,.workspace .workspace-inspector {background:white;padding:22px 18px}
+.workspace .workspace-main {background:radial-gradient(#cfd4dc .75px,transparent 1px) 0 0/18px 18px,#f5f6f8}
+.workspace h2,.workspace .workspace-input h2,.workspace .workspace-inspector h2 {color:#172238;font-size:17px;letter-spacing:-.03em;font-weight:620;margin:0 0 18px;text-transform:none}
+.workspace :is(label,small,summary,dt,h3,.empty-hint,.findings-count,.comparison-note,.brief-disclosure p,.workspace-input summary,.compare-control span,.tone-muted) {color:#56647a}
+.workspace :is(button,select,textarea,.room-chip,.variant-list button,.canvas-toolbar button,.canvas-toolbar select,.project-bar-actions button,.workspace-input textarea,.workspace-input .chip-button) {
+  background:#fff;color:#29374c;border:1px solid #dce1e8;border-radius:9px;
+}
+.workspace :is(button,select,summary) {cursor:pointer;transition:background .16s,box-shadow .16s,transform .16s}
+.workspace button:disabled {cursor:default;opacity:.54}
+.workspace button:hover:not(:disabled),.workspace summary:hover {background:#edf2ff;color:#1d47aa}
+.workspace button:active:not(:disabled){transform:scale(.96)}
+.workspace .workspace-input textarea {background:#f8f9fc;padding:12px;font-size:14px;line-height:1.55}
+.workspace .workspace-input textarea::placeholder {color:#67778e}
+.workspace .requirements {flex-wrap:wrap;gap:5px;margin:12px 0}
+.requirements span {padding:5px 9px;border-radius:6px;background:#eaf1ff;color:#3055af;font-size:12px}
+.mode-field {justify-content:space-between;margin:16px 0;font-size:13px}
+.mode-field select {padding:8px}
+.workspace .workspace-input button.primary,.workspace .workspace-empty button.primary,.workspace .project-bar-actions>button:first-of-type {background:#2856ce;color:white;border-color:#2856ce;box-shadow:0 3px 6px #2856ce24}
+.workspace .workspace-input button.primary:hover:not(:disabled),.workspace .project-bar-actions>button:first-of-type:hover:not(:disabled){background:#193fa1;color:white}
+.workspace .variant-list button[aria-pressed=true],.workspace .room-chip {background:#f0f4fc;border-color:#dce5f8;color:#243658}
+.workspace .room-chip strong,.workspace .attempt-title strong,.workspace .workspace-empty h1 {color:#1c3049}
+.workspace .canvas-toolbar {background:transparent;border:0;padding:16px;gap:10px}
+.workspace .canvas-toolbar [role=group] {background:white;padding:4px;border:1px solid var(--line);box-shadow:0 2px 6px #26374c0c;border-radius:12px}
+.workspace .canvas-toolbar button {border:none;padding:9px 13px}
+.workspace .canvas-toolbar button[aria-pressed=true] {background:#202d41;color:white}
+.workspace .variant-canvas {background:transparent;padding:8px;overflow:visible}
+.workspace .variant-canvas header {border:0;padding:0}
+.workspace .variant-canvas>p {color:#536177}
+.workspace .room-model svg {filter:drop-shadow(0 18px 10px #44372624)}
+.workspace .room-model-bar {background:white;padding:8px;border-radius:12px;box-shadow:0 4px 18px #24344810;border:1px solid var(--line)}
+.workspace .room-model-controls button {color:#1a2f4e;background:white;border-color:var(--line)}
+.workspace .tone-pass {color:#08765c}
+.workspace .tone-error {color:#b82a40}
+.workspace .tone-warn {color:#93500a}
+.workspace .workspace-status {padding:10px 22px;background:#eff4ff;margin:0}
+.studio-strip {justify-content:space-between;flex-wrap:wrap;color:#58657a;padding:11px 22px;font-size:12px}
+@media(min-width:1050px){
+ .workspace .workspace-layout {grid-template-columns:260px minmax(0,1fr) 242px}
+ .workspace .workspace-inspector {grid-column:auto;border-left:1px solid var(--line);border-top:none}
+ .workspace .variant-list {max-height:175px}
+}
+@media(max-width:800px){
+ .workspace .project-bar {flex-wrap:wrap;flex-direction:row;padding:10px;gap:6px}
+ .workspace .project-bar-actions {width:100%;margin:0;gap:4px;justify-content:space-between}
+ .workspace .project-bar-actions>button,.studio-menu summary,.workspace .project-bar-actions>a {font-size:12px;padding:7px}
+ .workspace .workspace-input {padding:0}
+ .workspace .canvas-toolbar {flex-wrap:wrap}
+ .workspace .workspace-inspector {padding:16px}
+ .studio-strip {padding:12px}
+}
+.workspace .workspace-input form {gap:9px}
+.workspace .workspace-input .requirements,.workspace .mode-field {margin:4px 0}
+.workspace .workspace-input h2 {margin-bottom:6px}
+.workspace .workspace-input {gap:12px}
+.workspace .workspace-input .sidebar-section {padding-top:10px}
+.workspace .workspace-input .chip-button {padding:5px 7px;font-size:11px}
+.workspace .studio-menu {border:0;padding:0}
+.workspace .studio-menu[open] {position:relative}
+.workspace .workspace-main .room-model-controls button {color:#263956;background:#fff}
+.workspace .workspace-main .room-model-controls button:hover:not(:disabled){background:#e2ebff}
+.workspace .workspace-main .room-model-controls button:disabled {opacity:.62}
+.workspace .workspace-main .room-model-bar {color:#30415b}
+@media(min-width:1050px){
+ .product-workspace .workspace {height:100dvh;display:flex;flex-direction:column}
+ .workspace .workspace-layout {flex:1;min-height:0}
+ .workspace .workspace-layout>*,.workspace .workspace-input {min-height:0;overflow:auto}
+ .workspace .workspace-input>* {flex-shrink:0}
+ .workspace .workspace-main .room-model svg {max-height:48vh}
+ .workspace .studio-strip {flex:none}
+}
+@media(max-width:720px){
+ .workspace .workspace-input textarea {height:80px;font-size:16px}
+ .workspace .workspace-input form {gap:6px}
+ .workspace .canvas-toolbar {padding:10px}
+}

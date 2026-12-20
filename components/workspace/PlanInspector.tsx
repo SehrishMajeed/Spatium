@@ -35,7 +35,7 @@ export function PlanInspector({
 
   return (
     <aside className="workspace-inspector" aria-label="Plan checks and diagnostics">
-      <h2>Plan checks</h2>
+      <h2>Plan inspector</h2>
 
       {report ? (
         <>
@@ -80,7 +80,7 @@ export function PlanInspector({
 
           {report.syntaxValid && (
             <div className="room-breakdown">
-              <h3>Detected rooms</h3>
+              <h3>Room summary</h3>
               <div className="room-chips">
                 {(Object.keys(ROOM_DISPLAY_NAMES) as RoomLabel[]).map((label) => (
                   <span key={label} className="room-chip">
@@ -95,7 +95,7 @@ export function PlanInspector({
           <p className="findings-count">
             {issues.length
               ? `${issues.length} ${issues.length === 1 ? "finding" : "findings"}`
-              : "No structural findings."}
+              : "No layout issues found."}
           </p>
 
           {issues.length > 0 && (
@@ -137,7 +137,8 @@ export function PlanInspector({
           )}
 
           <details className="brief-disclosure">
-            <summary>Original brief</summary>
+            <summary>Generation info</summary>
+            <p>{current?.kind} · {current && new Date(current.time).toLocaleString()}</p>
             <p>{current?.prompt}</p>
           </details>
         </>

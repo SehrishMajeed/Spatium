@@ -5,6 +5,8 @@ import { roomListConcept } from "@/lib/spatial/room-brief";
 import type { Attempt, CanonicalFixtureId } from "@/types/workspace";
 
 interface AttemptSidebarProps {
+  mode: string;
+  onMode: (value: string) => void;
   brief: string;
   onBriefChange: (value: string) => void;
   onGenerate: () => void;
@@ -35,7 +37,7 @@ const FIXTURE_BUTTONS: { id: CanonicalFixtureId; label: string }[] = [
 ];
 
 export function AttemptSidebar({
-  brief,
+  mode, onMode, brief,
   onBriefChange,
   onGenerate,
   onLoadFixture,
@@ -46,6 +48,7 @@ export function AttemptSidebar({
   busy,
   ready,
 }: AttemptSidebarProps) {
+  const counts = roomListConcept(brief)?.counts;
   return (
     <aside className="workspace-input" aria-label="Design brief and attempts">
       <form
@@ -54,6 +57,7 @@ export function AttemptSidebar({
           onGenerate();
         }}
       >
+        <h2>Design brief</h2>
         <div className="field-header">
           <label htmlFor="brief">Describe your home</label>
           <small>{brief.length} / 2,000</small>
@@ -81,12 +85,25 @@ export function AttemptSidebar({
             </button>
           ))}
         </div>
+        {counts && <div className="requirements" aria-live="polite">
+          {Object.entries({B:"Bed",K:"Kitchen",L:"Living",T:"Bath"} as const).map(([key,name]) => {
+            const count = counts[key as keyof typeof counts];
+            return count ? <span key={key}>{count} × {name}</span> : null;
+          })}
+        </div>}
+        <label className="mode-field">AI mode
+          <select disabled={busy} value={mode} onChange={event => onMode(event.target.value)}>
+            <option value="both">Compare both</option>
+            <option value="normal">Baseline only</option>
+            <option value="constrained">Grid rules only</option>
+          </select>
+        </label>
         <button
           type="submit"
           className="primary"
           disabled={!ready || busy || !brief.trim()}
         >
-          {busy ? "Drawing…" : "Generate plans →"}
+          {busy ? "Drawing…" : mode === "both" ? "✦ Generate plans" : "✦ Generate plan"}
         </button>
       </form>
 
@@ -151,7 +168,7 @@ export function AttemptSidebar({
                       <i className={`status-dot ${statusTone}`} aria-hidden="true" />
                       <strong>{item.kind}</strong>
                     </span>
-                    <small>{item.prompt}</small>
+                    <small>{new Date(item.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} · {item.prompt}</small>
                   </button>
                 </li>
               );

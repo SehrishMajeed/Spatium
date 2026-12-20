@@ -160,3 +160,6 @@
 - HomeBrief, Workspace, AuthPanel and viewer components now carry the description into Studio, show the sample in 3D or 2D and keep raw controls in the source view. Fixed wall seams, obscured labels and switch contrast.
 - Browser review at 1280 and 390 px. Compared homepage against ece7a49 (docs/screens). Tested signed-in transfer, two live requests, checked draft, rotation, zoom, reset, source, save and reload. Signed-out transfer and first-time user testing remain unverified.
 - pnpm test passed 31 with two opt-in skips. pnpm lint, pnpm tsc --noEmit and pnpm build passed. AI geometry remains unresolved.
+
+## Studio workspace review
+Verified paired generation, room-count draft, 2D, isometric and raw controls at desktop and phone widths. See docs/screens/studio-*.jpg. pnpm test passed 31 with two skipped. Lint, typecheck and build passed. Single-mode UI runs remain unverified.

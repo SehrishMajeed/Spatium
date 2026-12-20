@@ -27,9 +27,9 @@ interface PlanCanvasProps {
 }
 
 const VIEW_MODES: { id: WorkspaceViewMode; label: string }[] = [
-  { id: "spatial", label: "Isometric 3D" },
-  { id: "2d", label: "2D plan" },
-  { id: "raw", label: "Source grid" },
+  { id: "spatial", label: "◇ Isometric" },
+  { id: "2d", label: "▤ 2D" },
+  { id: "raw", label: "Raw" },
 ];
 
 export function PlanCanvas({
@@ -120,7 +120,7 @@ export function PlanCanvas({
         </header>
 
         {item.kind === "Room-list concept" && (
-          <p>Draft based on room counts only · AI originals in history</p>
+          <p>Room counts only · See history for AI output</p>
         )}
 
         {view !== "raw" && geometryBlocked && (
@@ -191,7 +191,7 @@ export function PlanCanvas({
         </div>
 
         <label className="compare-control">
-          <span>Compare with</span>
+          <span>Compare</span>
           <select
             value={compareId}
             onChange={(e) => onCompareChange(e.target.value)}
@@ -227,9 +227,9 @@ export function PlanCanvas({
       ) : (
         <div className="workspace-empty">
           <p className="eyebrow">Floor plan studio</p>
-          <h1>Ready to draw?</h1>
+          <h1>Start with a room list</h1>
           <p>
-            Generate two layouts from your description or explore a sample.
+            Describe your home or try the sample.
           </p>
           <button type="button" className="primary" onClick={onLoadValidExample}>
             Load 4-room example →

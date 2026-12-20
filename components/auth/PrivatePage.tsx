@@ -36,7 +36,7 @@ async function Content({ page }: Props) {
       : [];
   return (
     <main className={page === "studio" ? "product-workspace" : styles.shell}>
-      <nav className="flex-wrap gap-4 py-4">
+      {page !== "studio" && <nav className="flex-wrap gap-4 py-4">
         <Link className="brand" href="/">
           <i />
           Spatium
@@ -47,7 +47,7 @@ async function Content({ page }: Props) {
           <Link href="/profile">Profile</Link>
           <SignOut />
         </div>
-      </nav>
+      </nav>}
       {page === "studio" ? (
         <Workspace key={user._id} ownerId={user._id} />
       ) : page === "profile" ? (
