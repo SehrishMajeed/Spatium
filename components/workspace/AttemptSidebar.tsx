@@ -1,7 +1,8 @@
 "use client";
 
 import { validateFloorPlan } from "@/lib/spatial/validator";
-import { roomListConcept } from "@/lib/spatial/room-brief";
+import { extractRoomBrief, roomListConcept } from "@/lib/spatial/room-brief";
+import { formatAttemptKindLabel } from "@/components/workspace/generation-result";
 import type { Attempt, CanonicalFixtureId } from "@/types/workspace";
 
 interface AttemptSidebarProps {
@@ -21,8 +22,16 @@ interface AttemptSidebarProps {
 
 const PRESET_BRIEFS = [
   {
-    label: "2 bedrooms + kitchen",
-    brief: "Make my home with two rooms and one kitchen",
+    label: "1 bed + bath + hall",
+    brief: "One bedroom, one bathroom and one hall.",
+  },
+  {
+    label: "Open kitchen layout",
+    brief: "A small home with one bedroom, an open kitchen and a living area.",
+  },
+  {
+    label: "5 rooms (pilot limit)",
+    brief: "Two bedrooms, a kitchen, a bathroom and a living room.",
   },
   {
     label: "Four rooms",
@@ -48,7 +57,8 @@ export function AttemptSidebar({
   busy,
   ready,
 }: AttemptSidebarProps) {
-  const counts = roomListConcept(brief)?.counts;
+  const extracted = brief.trim() ? extractRoomBrief(brief) : null;
+  const counts = extracted && extracted.status === "supported" ? extracted.counts : undefined;
   return (
     <aside className="workspace-input" aria-label="Design brief and attempts">
       <form
@@ -90,12 +100,18 @@ export function AttemptSidebar({
             const count = counts[key as keyof typeof counts];
             return count ? <span key={key}>{count} × {name}</span> : null;
           })}
+          {extracted?.openPlan && <span>Open plan</span>}
         </div>}
+        {extracted?.status === "unsupported_count" && (
+          <p className="requirements-note" role="status">
+            {extracted.totalRooms} rooms requested. The pilot draft supports up to {extracted.maxRooms}; AI generation will still run with your full brief.
+          </p>
+        )}
         <label className="mode-field">AI mode
           <select disabled={busy} value={mode} onChange={event => onMode(event.target.value)}>
             <option value="both">Compare both</option>
-            <option value="normal">Baseline only</option>
-            <option value="constrained">Grid rules only</option>
+            <option value="normal">AI without drawing rules</option>
+            <option value="constrained">AI with drawing rules</option>
           </select>
         </label>
         <button
@@ -166,7 +182,7 @@ export function AttemptSidebar({
                   >
                     <span className="attempt-title">
                       <i className={`status-dot ${statusTone}`} aria-hidden="true" />
-                      <strong>{item.kind}</strong>
+                      <strong>{formatAttemptKindLabel(item.kind)}</strong>
                     </span>
                     <small>{new Date(item.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} · {item.prompt}</small>
                   </button>

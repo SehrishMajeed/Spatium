@@ -1,13 +1,19 @@
 .atelier,.sample-sheet {max-width:1360px;margin:auto}
 .atelier {display:grid;grid-template-columns: .86fr 1.14fr;align-items:center;gap:5%;padding:clamp(42px,6vw,96px) 0}
-.atelier h1 {font-size:clamp(58px,6.7vw,102px);line-height:.99;letter-spacing:-.067em;margin:22px 0;font-weight:500}
-.atelier h1+p {color:#bac7d6;max-width:42ch;line-height:1.6;font-size:17px}
-.atelier form {background:#151e2b;border:1px solid #3a4c62;padding:16px;border-radius:18px;margin-top:28px}
+.atelier h1 {font-size:clamp(36px,4.4vw,62px);line-height:1.06;letter-spacing:-.04em;margin:18px 0;font-weight:500;max-width:18ch}
+.atelier h1+p {color:#bac7d6;max-width:44ch;line-height:1.6;font-size:17px}
+.atelier form {background:#151e2b;border:1px solid #3a4c62;padding:16px;border-radius:18px;margin-top:24px}
 .atelier form:focus-within {border-color:#aacaff}
 .atelier textarea {background:none;width:100%;resize:vertical;font:inherit;outline:none}
 .atelier form div,.atelier figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
-.atelier form button {border-radius:10px;background:#b1ceff;color:#102033;padding:12px 16px;font-weight:600}
-.atelier form button:hover {background:white}
+.atelier .example-brief-row {justify-content:flex-start;gap:6px;margin:10px 0 12px}
+.atelier .example-chip {border:1px solid #3a4c62;background:#101824;color:#d6e2f1;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:500;cursor:pointer}
+.atelier .example-chip:hover {border-color:#aacaff;background:#1b293b;color:#fff}
+.atelier .atelier-actions button {border-radius:10px;background:#b1ceff;color:#102033;padding:12px 16px;font-weight:600;cursor:pointer}
+.atelier .atelier-actions button:hover {background:white}
+@media (prefers-reduced-motion: reduce) {
+  .atelier *,.sample-sheet * {transition:none !important;animation:none !important}
+}
 .atelier figure,.workspace .variant-canvas {background-color:#f6f5f0;background-image:radial-gradient(#41608624 .8px,transparent .9px);background-size:16px 16px;color:#24364c}
 .atelier figure {border-radius:20px;padding:20px;min-width:0;box-shadow:0 22px 64px #0003}
 .atelier figcaption {font-weight:600}

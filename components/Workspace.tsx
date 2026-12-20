@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { BrandMark } from "@/components/BrandMark";
 import { SignOut } from "./auth/Records";
 import "./studio.css";
 import { useEffect, useState } from "react";
@@ -23,7 +23,6 @@ import {
   type WorkspaceViewMode,
 } from "@/types/workspace";
 
-
 const MAX_STORED_ATTEMPTS = 40;
 
 interface PersistedGeneration {
@@ -44,7 +43,7 @@ interface SystemHealth {
 async function readHealth(): Promise<SystemHealth | null> {
   try {
     const response = await fetch("/api/health", { cache: "no-store" });
-    return response.ok ? await response.json() : null;
+    return response.ok ? ((await response.json()) as SystemHealth) : null;
   } catch {
     return null;
   }
@@ -52,14 +51,16 @@ async function readHealth(): Promise<SystemHealth | null> {
 
 function attemptsFromGenerations(records: PersistedGeneration[]): Attempt[] {
   return records.flatMap((record) => {
-    const attempts: Attempt[] = [{
-      id: record.id,
-      prompt: record.brief,
-      source: record.grid,
-      kind: record.mode === "normal" ? "Baseline" : "Constrained",
-      time: record.createdAt,
-      error: record.error ?? undefined,
-    }];
+    const attempts: Attempt[] = [
+      {
+        id: record.id,
+        prompt: record.brief,
+        source: record.grid,
+        kind: record.mode === "normal" ? "Baseline" : "Constrained",
+        time: record.createdAt,
+        error: record.error ?? undefined,
+      },
+    ];
     if (record.concept) {
       attempts.push({
         id: `${record.id}-concept`,
@@ -81,7 +82,9 @@ async function fetchPersistedAttempts(): Promise<Attempt[]> {
   if (!response.ok) {
     throw new Error("Saved runs are available in local development mode.");
   }
-  const payload = await response.json() as { generations?: PersistedGeneration[] };
+  const payload = (await response.json()) as {
+    generations?: PersistedGeneration[];
+  };
   return attemptsFromGenerations(payload.generations ?? []);
 }
 
@@ -106,8 +109,8 @@ const CANONICAL_FIXTURES: Record<
   },
 };
 
-export function Workspace({ownerId}: {ownerId:string}) {
-  const STORAGE_KEY = "spatium-workspace:"+ownerId;
+export function Workspace({ ownerId }: { ownerId: string }) {
+  const STORAGE_KEY = "spatium-workspace:" + ownerId;
   const [items, setItems] = useState<Attempt[]>([]);
   const [project, setProject] = useState("My residence");
   const [active, setActive] = useState("");
@@ -129,14 +132,23 @@ export function Workspace({ownerId}: {ownerId:string}) {
       let restored: Attempt[] = [];
       let previousId = "";
       try {
-        const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-        if (saved && typeof saved === "object" && "items" in saved && Array.isArray(saved.items)) {
-          if ("active" in saved && typeof saved.active === "string") previousId = saved.active;
-          restored = saved.items
+        const stored: unknown = JSON.parse(
+          localStorage.getItem(STORAGE_KEY) ?? "null",
+        );
+        if (
+          stored &&
+          typeof stored === "object" &&
+          "items" in stored &&
+          Array.isArray(stored.items)
+        ) {
+          if ("active" in stored && typeof stored.active === "string") {
+            previousId = stored.active;
+          }
+          restored = stored.items
             .filter(isValidAttemptRecord)
             .slice(0, MAX_STORED_ATTEMPTS);
-          if ("project" in saved && typeof saved.project === "string") {
-            setProject(saved.project);
+          if ("project" in stored && typeof stored.project === "string") {
+            setProject(stored.project);
           }
         }
       } catch {
@@ -146,7 +158,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
       try {
         const persisted = await fetchPersistedAttempts();
         const merged = new Map<string, Attempt>();
-        for (const item of [...persisted, ...restored]) merged.set(item.id, item);
+        for (const item of [...persisted, ...restored]) {
+          merged.set(item.id, item);
+        }
         restored = Array.from(merged.values())
           .sort((a, b) => b.time.localeCompare(a.time))
           .slice(0, MAX_STORED_ATTEMPTS);
@@ -158,13 +172,16 @@ export function Workspace({ownerId}: {ownerId:string}) {
       if (!cancelled) {
         setHealth(readiness);
         setItems(restored);
-        const previous = restored.find((item) => item.id === previousId) ?? restored[0];
+        const previous =
+          restored.find((item) => item.id === previousId) ?? restored[0];
         setActive(previous?.id ?? "");
         let pending = "";
         try {
           pending = sessionStorage.getItem("spatium.pending") ?? "";
           sessionStorage.removeItem("spatium.pending");
-        } catch { /* The studio can still accept a manual brief. */ }
+        } catch {
+          // The studio can still accept a manual brief.
+        }
         if (pending) setActive("");
         setBrief(pending || previous?.prompt || "");
         setReady(true);
@@ -180,28 +197,46 @@ export function Workspace({ownerId}: {ownerId:string}) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ project, items, active }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ project, items, active }),
+      );
     } catch {
-      console.warn("Browser storage is unavailable; export the project to keep a copy.");
+      console.warn(
+        "Browser storage is unavailable; export the project to keep a copy.",
+      );
     }
   }, [items, project, active, ready, STORAGE_KEY]);
 
   const current = items.find((v) => v.id === active);
   const other = items.find((v) => v.id === compare && v.id !== active);
-  const report = current && !current.error
-    ? validateFloorPlan(current.source, roomListConcept(current.prompt)?.counts)
-    : null;
+  const report =
+    current && !current.error
+      ? validateFloorPlan(current.source, roomListConcept(current.prompt)?.counts)
+      : null;
 
   async function saveCopy() {
     if (!current || !report?.spatialValid) return;
     setBusy(true);
     try {
-      const res = await fetch("/api/plans", {method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({title:project, prompt:current.prompt,grid:current.source})});
+      const res = await fetch("/api/plans", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: project,
+          prompt: current.prompt,
+          grid: current.source,
+        }),
+      });
       if (res.ok) setSaved(JSON.stringify([current.id, project]));
-      setStatus(res.ok ? "Copy saved in Plans." : (await res.json()).error);
-    } catch { setStatus("Could not save. Please retry."); }
-    finally { setBusy(false); }
+      setStatus(
+        res.ok ? "Copy saved in Plans." : ((await res.json()) as { error?: string }).error ?? "Could not save.",
+      );
+    } catch {
+      setStatus("Could not save. Please retry.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function generate() {
@@ -215,7 +250,13 @@ export function Workspace({ownerId}: {ownerId:string}) {
       for (const mode of ["normal", "constrained"] as const) {
         if (modeChoice !== "both" && modeChoice !== mode) continue;
         const started = performance.now();
-        setStatus(modeChoice !== "both" ? "Drawing layout…" : mode === "normal" ? "1 of 2 · Drawing the first layout…" : "2 of 2 · Drawing with grid rules…");
+        setStatus(
+          modeChoice !== "both"
+            ? "Drawing layout…"
+            : mode === "normal"
+              ? "1 of 2 · Drawing without rules…"
+              : "2 of 2 · Drawing with drawing rules…",
+        );
         const response = await fetch("/api/plan", {
           method: "POST",
           headers: {
@@ -225,14 +266,20 @@ export function Workspace({ownerId}: {ownerId:string}) {
           body: JSON.stringify({ brief, mode }),
           signal: AbortSignal.timeout(100_000),
         });
-        const result = await response.json();
+        const result = (await response.json()) as {
+          id?: string;
+          grid?: string;
+          concept?: string | null;
+          error?: string | null;
+          storageWarning?: string;
+        };
         if (!response.ok && !result.id) {
           throw new Error(result.error ?? "Generation failed.");
         }
 
         if (result.storageWarning) warning = result.storageWarning;
         added.push({
-          id: result.id,
+          id: result.id ?? crypto.randomUUID(),
           duration: performance.now() - started,
           prompt: brief,
           source: result.grid ?? "",
@@ -252,20 +299,29 @@ export function Workspace({ownerId}: {ownerId:string}) {
           });
         }
       }
-
     } catch (error) {
       failure = error instanceof Error ? error.message : "Generation failed.";
     } finally {
-      const result = generationResult(added);
+      const outcome = generationResult(added);
       void readHealth().then(setHealth);
-      const message = failure && added.length ? `Comparison incomplete. ${failure}` : failure || (added.length === 1 && !added[0].error && result.message.startsWith("Neither") ? "Review the plan checks before continuing." : result.message);
+      const message =
+        failure && added.length
+          ? `Comparison incomplete. ${failure}`
+          : failure ||
+            (added.length === 1 &&
+            !added[0].error &&
+            outcome.message.startsWith("Neither")
+              ? "Review the plan checks before continuing."
+              : outcome.message);
       setStatus([message, warning].filter(Boolean).join(" "));
       if (added.length > 0) {
         setItems((old) => [...added, ...old].slice(0, MAX_STORED_ATTEMPTS));
-        setActive(result.active.id);
+        if (outcome.active) setActive(outcome.active.id);
         setCompare("");
         setView("spatial");
-        requestAnimationFrame(() => document.querySelector(".workspace-main")?.scrollIntoView({ block: "start" }));
+        requestAnimationFrame(() =>
+          document.querySelector(".workspace-main")?.scrollIntoView({ block: "start" }),
+        );
         setSelected("");
       }
       setBusy(false);
@@ -290,7 +346,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
   function exportProject() {
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify({ project, items }, null, 2)], { type: "application/json" }),
+      new Blob([JSON.stringify({ project, items }, null, 2)], {
+        type: "application/json",
+      }),
     );
     const link = document.createElement("a");
     link.href = url;
@@ -309,7 +367,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
       }
       setItems((old) => {
         const merged = new Map<string, Attempt>();
-        for (const item of [...persisted, ...old]) merged.set(item.id, item);
+        for (const item of [...persisted, ...old]) {
+          merged.set(item.id, item);
+        }
         return Array.from(merged.values())
           .sort((a, b) => b.time.localeCompare(a.time))
           .slice(0, MAX_STORED_ATTEMPTS);
@@ -317,7 +377,9 @@ export function Workspace({ownerId}: {ownerId:string}) {
       if (!active) setActive(persisted[0].id);
       setStatus(`Synced ${persisted.length} saved attempts.`);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Could not sync saved runs.");
+      setStatus(
+        error instanceof Error ? error.message : "Could not sync saved runs.",
+      );
     }
   }
 
@@ -332,9 +394,14 @@ export function Workspace({ownerId}: {ownerId:string}) {
   return (
     <section className="workspace">
       <header className="project-bar">
-        <Link className="studio-logo" href="/"><Image src="/icon.svg" alt="" width={30} height={30} unoptimized />Spatium</Link>
+        <Link className="studio-logo" href="/">
+          <BrandMark size={26} />
+          Spatium
+        </Link>
         <div className="project-title-field">
-          <label className="sr-only" htmlFor="project">Project name</label>
+          <label className="sr-only" htmlFor="project">
+            Project name
+          </label>
           <input
             id="project"
             value={project}
@@ -347,12 +414,22 @@ export function Workspace({ownerId}: {ownerId:string}) {
             <summary>Project tools ▾</summary>
             <Link href="/dashboard">Dashboard</Link>
             <Link href="/plans">Saved plans</Link>
-            <button disabled={busy} onClick={() => void loadSavedGenerations()}>Refresh history</button>
+            <button disabled={busy} onClick={() => void loadSavedGenerations()}>
+              Refresh history
+            </button>
             <small>Model · {health?.inference ?? "Checking"}</small>
             <small>Storage · {health?.storage ?? "Checking"}</small>
             <SignOut />
           </details>
-          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>{current && saved === JSON.stringify([current.id,project]) ? "✓ Saved" : "Save plan"}</button>
+          <button
+            type="button"
+            disabled={busy || !report?.spatialValid}
+            onClick={() => void saveCopy()}
+          >
+            {current && saved === JSON.stringify([current.id, project])
+              ? "✓ Saved"
+              : "Save plan"}
+          </button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
             ↓ Export
           </button>
@@ -366,7 +443,8 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
       <div className="workspace-layout" aria-busy={busy}>
         <AttemptSidebar
-          mode={modeChoice} onMode={setModeChoice}
+          mode={modeChoice}
+          onMode={setModeChoice}
           brief={brief}
           onBriefChange={setBrief}
           onGenerate={() => void generate()}
@@ -396,6 +474,16 @@ export function Workspace({ownerId}: {ownerId:string}) {
           selectedCell={selected}
           onSelectCell={setSelected}
           onLoadValidExample={() => loadFixture("valid")}
+          onRetryGeneration={() => void generate()}
+          onEditCopy={(item) => {
+            setBrief(item.prompt);
+            setStatus(
+              "Brief copied into the editor. Adjust it and generate a new layout.",
+            );
+            document.getElementById("brief")?.focus();
+          }}
+          onSavePlan={() => void saveCopy()}
+          busy={busy}
         />
 
         <PlanInspector
@@ -412,8 +500,24 @@ export function Workspace({ownerId}: {ownerId:string}) {
       <footer className="studio-strip">
         <span>▦ Grid · 15 × 9</span>
         <span>{current?.kind ?? "No plan selected"}</span>
-        <span>{current?.duration ? "Request · " + (current.duration / 1000).toFixed(1) + " s" : current?.kind === "Room-list concept" ? "Local draft" : ""}</span>
-        <strong>{current?.error ? "Generation failed" : !report ? "Awaiting plan" : !report.spatialValid ? "Drawing blocked" : report.requirementsMet === false ? "Room mismatch" : "✓ Spatial checks passed"}</strong>
+        <span>
+          {current?.duration
+            ? "Request · " + (current.duration / 1000).toFixed(1) + " s"
+            : current?.kind === "Room-list concept"
+              ? "Local draft"
+              : ""}
+        </span>
+        <strong>
+          {current?.error
+            ? "Generation failed"
+            : !report
+              ? "Awaiting plan"
+              : !report.spatialValid
+                ? "Drawing blocked"
+                : report.requirementsMet === false
+                  ? "Room mismatch"
+                  : "✓ Spatial checks passed"}
+        </strong>
       </footer>
     </section>
   );

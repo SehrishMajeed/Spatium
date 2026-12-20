@@ -1,6 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import styles from "./account.module.css";
 
 export function AuthPanel({ mode }: { mode: "login" | "register" }) {
@@ -35,7 +36,7 @@ export function AuthPanel({ mode }: { mode: "login" | "register" }) {
   return (
     <main className={styles.shell}>
       <Link className="brand py-6" href="/">
-        <i /> Spatium
+        <BrandMark size={26} /> Spatium
       </Link>
       <form className={styles.auth} onSubmit={submit}>
         <p className="eyebrow">Private studio</p>

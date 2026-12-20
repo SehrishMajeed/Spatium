@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandMark } from "@/components/BrandMark";
 
 const NAV_LINKS = [
   { id: "Overview", label: "Home", href: "/" },
@@ -15,7 +15,7 @@ export function SiteNav({ current }: { current: "Overview" | "Studio" | "Researc
     <nav className="flex-wrap gap-2 py-3" aria-label="Primary navigation">
       <div className="nav-brand-group">
         <Link className="brand" href="/" aria-label="Spatium home">
-          <Image src="/icon.svg" width={32} height={32} alt="" unoptimized />
+          <BrandMark size={28} />
           <span>Spatium</span>
         </Link>
 
