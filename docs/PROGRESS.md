@@ -147,3 +147,11 @@
 - `pnpm test` passed 26 with two opt-in checks skipped. The live workflow check passed separately. Lint, TypeScript and production build passed. Generated and reopened the two-page Task 1 planning PDF. See AWD_ASSIGNMENTS.md for the distinction between reported completion and verified evidence.
 - Follow-up smoke testing found a live n8n response issue. The protected webhook returned 403 without its header and 400 for malformed authenticated input, but the valid production response body was empty. Keep n8n marked partial until the Respond to Webhook node is corrected and a raw completion is read back.
 - Atlas free-cluster creation reached deployment, but the browser session expired before a connection string, database user or IP rule could be verified. No Atlas URI or credential was written.
+
+## 2026-12-20 — Studio generation and recovery
+
+- Baseline showed two rejected grids before a usable draft. Workspace, PlanCanvas, PlanInspector and generation-result now separate failed requests, rejected layouts and checked drafts. The plan route and llama client preserve failed evidence. Added a model launcher, regression tests and a mobile preview label fix.
+- Browser check at 1280 and 390 px included registration, keyboard login and generation, a deliberate model outage, restart, retry, 3D and 2D review, saving and reload. A development hot-reload hook warning did not recur after refresh. Homepage sample label now fits. Heuristic review only, no first-time user study.
+- For “make my home with two rooms and one kitchen”, MongoDB showed a failed request with no validation or concept, then normal 3064 ms (syntax failed) and constrained 5318 ms (syntax passed, spatial failed). The saved plan matched the separate draft and differed from the raw model grid. Development evidence only.
+- pnpm test passed 31 with two opt-in skips. pnpm lint, pnpm tsc --noEmit and pnpm build passed. Both live commands in AUTOMATION.md passed, including authenticated n8n completion, history isolation, four CRUD resources and the paired benchmark smoke check.
+- Next gate is usable model geometry. Atlas, hosted services and final evaluation remain unverified.

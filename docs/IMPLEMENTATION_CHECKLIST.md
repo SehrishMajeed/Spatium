@@ -53,7 +53,7 @@ Local callability is verified; usable-plan generation remains unresolved. The to
 - [x] Eleven page routes built with Next.js and TypeScript, Tailwind and external CSS.
 - [x] Connect Compass locally and verify project creation, read, update and deletion.
 - [ ] Verify Atlas and the precise external REST assignment against the final rubric.
-- [~] Local n8n studio and benchmark inference webhooks are imported, protected and reject invalid requests. The valid production response still needs correction.
+- [x] Local protected n8n studio and benchmark webhooks returned completions. Verified offline failure capture, restart and retry in Studio.
 - [~] Final frozen benchmark orchestration, durable hosted jobs and live timeout drills remain.
 - [ ] Frozen benchmark, controlled paired experiment, raw evidence, and measured analytics.
 - [~] Accessibility, motion, browser/integration/security/performance testing, and final UX polish. Keyboard-accessible viewer controls, reduced-motion-safe transitions, and responsive layout are implemented; full browser, security, and performance audits remain.

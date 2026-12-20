@@ -34,4 +34,4 @@ Compass 1.54.1 is installed on the demo laptop. Open spatium.projects and click 
 
 For Atlas verification use a dedicated spatium_demo database, a database user scoped to that database, and a separate local app configuration. Run the app on port 3160 with the same environment as the verifier. Use `node --env-file=.env.atlas.local scripts/verify-mongo.mjs --atlas-demo` only after setup. The default command remains loopback-only. No local account or generation data needs uploading.
 
-Atlas, the exact external News API rubric, hosted generation, n8n, VPS and Vercel require separate verification.
+Local n8n startup and verification are in AUTOMATION.md. Atlas, the exact external News API rubric, hosted generation, VPS and Vercel require separate verification.

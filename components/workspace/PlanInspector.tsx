@@ -142,7 +142,7 @@ export function PlanInspector({
           </details>
         </>
       ) : (
-        <p className="empty-hint">Load a plan or fixture to inspect syntax, connectivity, and room counts.</p>
+        <p className="empty-hint">{current?.error ? "Checks skipped because generation failed." : "Load a plan to check room counts and connections."}</p>
       )}
     </aside>
   );

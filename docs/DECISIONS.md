@@ -112,3 +112,7 @@ Accounts now require MongoDB. Local JSON accounts remain untouched and are never
 ## D-015 — Local n8n transport (2026-12-19)
 
 The authenticated Next.js route owns the prompt, validation and persistence. n8n checks its separate server credential and dispatches fixed, bounded inference requests. The benchmark runner uses the same code through a separate protected webhook. Disable execution payload retention and retries to keep one immutable source of evidence. Keep hosted access separate from local classroom checks.
+
+## D-016 — Studio results and failed requests (2026-12-20)
+
+Prefer a spatially valid AI layout that passes available room-count checks. A separately labeled, checked room-list draft may open when completed layouts fail. Never create a draft for a failed request. Keep empty output verbatim as failed evidence and skip validation. Studio stops after a request failure and retains the brief. Benchmark pairing and evaluation remain independent of display selection.

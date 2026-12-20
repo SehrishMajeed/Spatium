@@ -31,3 +31,18 @@ it("pairs identical decoding settings with grammar as the only mode difference",
   expect(saved.grid).toBe(validPilotPlan);
   expect(saved.mode).toBe("normal");
 });
+
+it.each(["", "  \n "])("retains empty output %j as a failure without a substitute", async (grid) => {
+  vi.stubEnv("NODE_ENV", "development");
+  vi.stubEnv("MONGODB_URI", "");
+  vi.stubEnv("SPATIUM_N8N_ENABLED", "1");
+  vi.stubEnv("SPATIUM_N8N_KEY", "test-only");
+  vi.stubGlobal("fetch", async () => Response.json({ content: grid }));
+  const brief = "make my home with two rooms and one kitchen";
+  const response = await POST(request(JSON.stringify({ brief, mode: "constrained" })));
+  expect(response.status).toBe(503);
+  const body = await response.json();
+  expect(body).toMatchObject({ grid, concept: null, error: expect.any(String) });
+  const saved = JSON.parse(vi.mocked(writeFile).mock.calls[0][1] as string);
+  expect(saved).toMatchObject({ id: body.id, grid, brief, validation: null, concept: null });
+});

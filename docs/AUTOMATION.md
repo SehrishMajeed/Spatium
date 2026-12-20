@@ -1,6 +1,8 @@
 # Local generation workflows
 
-The Windows classroom instance uses Node 22.14 and n8n 2.8.4. Start it once per reboot with `powershell -File scripts/start-n8n.ps1` in a dedicated terminal if port 5678 is idle. Keep the database, llama.cpp on 8087 and Spatium on 3160 running. The editor at http://127.0.0.1:5678 uses the existing owner's sign-in. The two workflows are imported and protected locally. The latest smoke test found that a valid production URL currently returns an empty response body.
+The Windows classroom instance uses Node 22.14 and n8n 2.8.4. Start it once per reboot with `powershell -File scripts/start-n8n.ps1` in a dedicated terminal if port 5678 is idle. Run `powershell -File scripts/start-model.ps1` in another terminal. It checks for a running server before loading the existing local Qwen file. Keep MongoDB and Spatium on 3160 running. The editor at http://127.0.0.1:5678 uses the existing owner's sign-in.
+
+Check http://127.0.0.1:3160/api/health for inference online and storage mongodb-online. This does not probe the webhooks. Use the two checks below to verify them. If a response is empty, check the model first. On 20 December both workflows returned real completions after starting llama.cpp, without changing either workflow.
 
 ## Request path
 

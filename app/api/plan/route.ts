@@ -117,6 +117,7 @@ export async function POST(request: Request) {
       ? null
       : validateFloorPlan(grid, alternative?.counts);
     const useConcept =
+      !error &&
       mode === "constrained" &&
       alternative !== null &&
       (!validation?.spatialValid || validation.requirementsMet === false) &&
@@ -142,7 +143,7 @@ export async function POST(request: Request) {
 
     return Response.json(
       { grid, concept, error, storageWarning, id: attempt.id },
-      { status: error && !concept ? 503 : 200 },
+      { status: error ? 503 : 200 },
     );
   } catch {
     return Response.json(

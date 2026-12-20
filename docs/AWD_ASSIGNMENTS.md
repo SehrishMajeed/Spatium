@@ -10,7 +10,7 @@ The student reported Assignments 1–4 marked done. The following checks describ
 | 3. Accounts | Name, contact, email, password, validation, login redirect, JWT receipt, protected dashboard and logout | Passed locally |
 | 4. Four tables | Projects, plans, briefs and notes. Update and delete by owner | Four API checks passed. Projects also demonstrated in Compass and browser |
 
-The labels after Assignment 1 are provisional until the teacher's original rubric confirms their exact mapping. The n8n workflow is scaffolded and protected, but its valid production response still needs fixing.
+The labels after Assignment 1 are provisional until the teacher's original rubric confirms their exact mapping. Both protected local n8n webhooks returned real model output on 20 December. See AUTOMATION.md for live checks.
 
 ## Demonstration order
 

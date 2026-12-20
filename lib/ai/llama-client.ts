@@ -104,6 +104,7 @@ export async function runLocalFloorPlanInference(
     }
 
     grid = payload.content;
+    if (!grid.trim()) error = "The model returned no plan. Try generating again.";
   } catch (cause) {
     error =
       cause instanceof Error && cause.name === "TimeoutError"

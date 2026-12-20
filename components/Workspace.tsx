@@ -11,6 +11,7 @@ import {
 import { AttemptSidebar } from "@/components/workspace/AttemptSidebar";
 import { PlanCanvas } from "@/components/workspace/PlanCanvas";
 import { PlanInspector } from "@/components/workspace/PlanInspector";
+import { generationResult } from "@/components/workspace/generation-result";
 import {
   isValidAttemptRecord,
   type Attempt,
@@ -34,6 +35,15 @@ interface PersistedGeneration {
 interface SystemHealth {
   inference: "online" | "offline";
   storage: "mongodb-online" | "mongodb-offline" | "local-only";
+}
+
+async function readHealth(): Promise<SystemHealth | null> {
+  try {
+    const response = await fetch("/api/health", { cache: "no-store" });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 function attemptsFromGenerations(records: PersistedGeneration[]): Attempt[] {
@@ -111,9 +121,11 @@ export function Workspace({ownerId}: {ownerId:string}) {
 
     async function restoreWorkspace() {
       let restored: Attempt[] = [];
+      let previousId = "";
       try {
         const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
         if (saved && typeof saved === "object" && "items" in saved && Array.isArray(saved.items)) {
+          if ("active" in saved && typeof saved.active === "string") previousId = saved.active;
           restored = saved.items
             .filter(isValidAttemptRecord)
             .slice(0, MAX_STORED_ATTEMPTS);
@@ -136,17 +148,13 @@ export function Workspace({ownerId}: {ownerId:string}) {
         // Browser-local history remains available when the development API is offline.
       }
 
-      try {
-        const response = await fetch("/api/health", { cache: "no-store" });
-        if (response.ok) setHealth(await response.json() as SystemHealth);
-      } catch {
-        setHealth({ inference: "offline", storage: "local-only" });
-      }
-
+      const readiness = await readHealth();
       if (!cancelled) {
+        setHealth(readiness);
         setItems(restored);
-        setActive(restored[0]?.id ?? "");
-        setBrief(restored[0]?.prompt ?? "");
+        const previous = restored.find((item) => item.id === previousId) ?? restored[0];
+        setActive(previous?.id ?? "");
+        setBrief(previous?.prompt ?? "");
         setReady(true);
       }
     }
@@ -160,20 +168,20 @@ export function Workspace({ownerId}: {ownerId:string}) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ project, items }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ project, items, active }));
     } catch {
       console.warn("Browser storage is unavailable; export the project to keep a copy.");
     }
-  }, [items, project, ready, STORAGE_KEY]);
+  }, [items, project, active, ready, STORAGE_KEY]);
 
   const current = items.find((v) => v.id === active);
   const other = items.find((v) => v.id === compare && v.id !== active);
-  const report = current
+  const report = current && !current.error
     ? validateFloorPlan(current.source, roomListConcept(current.prompt)?.counts)
     : null;
 
   async function saveCopy() {
-    if (!current) return;
+    if (!current || !report?.spatialValid) return;
     setBusy(true);
     try {
       const res = await fetch("/api/plans", {method:"POST",headers:{"Content-Type":"application/json"},
@@ -187,6 +195,8 @@ export function Workspace({ownerId}: {ownerId:string}) {
     if (busy || !brief.trim()) return;
     setBusy(true);
     const added: Attempt[] = [];
+    let warning = "";
+    let failure = "";
 
     try {
       for (const mode of ["normal", "constrained"] as const) {
@@ -205,6 +215,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
           throw new Error(result.error ?? "Generation failed.");
         }
 
+        if (result.storageWarning) warning = result.storageWarning;
         added.push({
           id: result.id,
           prompt: brief,
@@ -214,6 +225,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
           error: result.error ?? undefined,
         });
 
+        if (result.error) break;
         if (result.concept) {
           added.push({
             id: `${result.id}-concept`,
@@ -225,14 +237,18 @@ export function Workspace({ownerId}: {ownerId:string}) {
         }
       }
 
-      setStatus("Attempts saved. Inspect each result and its checks.");
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Generation failed.");
+      failure = error instanceof Error ? error.message : "Generation failed.";
     } finally {
+      const result = generationResult(added);
+      void readHealth().then(setHealth);
+      const message = failure && added.length ? `Comparison incomplete. ${failure}` : failure || result.message;
+      setStatus([message, warning].filter(Boolean).join(" "));
       if (added.length > 0) {
         setItems((old) => [...added, ...old].slice(0, MAX_STORED_ATTEMPTS));
-        setActive(added[0].id);
-        setCompare(added.find((v) => v.kind === "Constrained")?.id ?? "");
+        setActive(result.active.id);
+        setCompare("");
+        setView("spatial");
         setSelected("");
       }
       setBusy(false);
@@ -281,7 +297,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
           .sort((a, b) => b.time.localeCompare(a.time))
           .slice(0, MAX_STORED_ATTEMPTS);
       });
-      setActive(persisted[0].id);
+      if (!active) setActive(persisted[0].id);
       setStatus(`Synced ${persisted.length} saved attempts.`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not sync saved runs.");
@@ -340,7 +356,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
           <button type="button" disabled={busy} onClick={() => void loadSavedGenerations()}>
             Sync saved runs
           </button>
-          <button type="button" disabled={busy || !current} onClick={saveCopy}>Save plan copy</button>
+          <button type="button" disabled={busy || !report?.spatialValid} onClick={saveCopy}>Save plan copy</button>
           <button type="button" disabled={!items.length} onClick={exportProject}>
             Export project ↓
           </button>
@@ -358,6 +374,7 @@ export function Workspace({ownerId}: {ownerId:string}) {
           onGenerate={() => void generate()}
           onLoadFixture={loadFixture}
           onSelectAttempt={(item) => {
+            setStatus("");
             setActive(item.id);
             setBrief(item.prompt);
             setSelected("");

@@ -66,6 +66,13 @@ export function PlanCanvas({
   }
 
   function renderCard(item: Attempt) {
+    if (item.error) return (
+      <article className="variant-canvas" key={item.id}>
+        <strong>{item.kind} · Generation failed</strong>
+        <p className="inline-alert">{item.error}</p>
+        <p>No layout was evaluated. Retry with the same brief or load an example.</p>
+      </article>
+    );
     const parsed = parseFloorPlan(item.source);
     const checked = validateFloorPlan(item.source, roomListConcept(item.prompt)?.counts);
     const counterpart = other
@@ -112,10 +119,8 @@ export function PlanCanvas({
           </div>
         </header>
 
-        {item.error && (
-          <p className="inline-alert" role="status">
-            {item.error}
-          </p>
+        {item.kind === "Room-list concept" && (
+          <p>Illustrative draft from room counts only. Select Baseline or Constrained to inspect the original AI outputs.</p>
         )}
 
         {view !== "raw" && geometryBlocked && (
@@ -206,7 +211,7 @@ export function PlanCanvas({
 
       {current ? (
         <>
-          {(() => {
+          {!current.error && (() => {
             const activeReport = validateFloorPlan(
               current.source,
               roomListConcept(current.prompt)?.counts,
@@ -248,7 +253,7 @@ export function PlanCanvas({
             {renderCard(current)}
             {other && renderCard(other)}
           </div>
-          {other && (
+          {other && !current.error && !other.error && (
             <p className="comparison-note">
               {current.prompt === other.prompt ? "Same brief" : "Different briefs"} ·{" "}
               {computeSourceDiffCount(current.source, other.source)} differing source characters ·
