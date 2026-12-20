@@ -48,20 +48,43 @@ async function readBoundedJsonBody(request: Request): Promise<BodyReadResult> {
   }
 }
 
-function isAuthorizedDevStudioRequest(request: Request): boolean {
+function isProductionGenerationConfigured(): boolean {
   return (
-    process.env.NODE_ENV === "development" &&
-    request.headers.get("x-spatium-client") === "studio" &&
-    request.headers.get("sec-fetch-site") !== "cross-site"
+    process.env.SPATIUM_ALLOW_PROD_GENERATION === "1" &&
+    Boolean(process.env.SPATIUM_N8N_BASE_URL?.trim()) &&
+    Boolean(process.env.SPATIUM_N8N_KEY?.trim())
   );
 }
 
+function isAuthorizedStudioRequest(request: Request): boolean {
+  const hasStudioHeaders =
+    request.headers.get("x-spatium-client") === "studio" &&
+    request.headers.get("sec-fetch-site") !== "cross-site";
+  if (!hasStudioHeaders) return false;
+  if (process.env.NODE_ENV === "development") return true;
+  return isProductionGenerationConfigured();
+}
+
 export async function POST(request: Request) {
-  if (!isAuthorizedDevStudioRequest(request)) {
+  if (!isAuthorizedStudioRequest(request)) {
     return Response.json(
-      { error: "Generation is available in the local studio." },
+      { error: "Generation is not enabled in this environment." },
       { status: 403 },
     );
+  }
+
+  let user: Awaited<ReturnType<typeof requireUser>>;
+  try {
+    user = await requireUser();
+  } catch {
+    return Response.json(
+      { error: "Authentication check failed. Sign in again and retry." },
+      { status: 500 },
+    );
+  }
+
+  if (!user) {
+    return Response.json({ error: "Sign in to generate." }, { status: 401 });
   }
 
   const bodyResult = await readBoundedJsonBody(request);
@@ -102,10 +125,8 @@ export async function POST(request: Request) {
   }
 
   activeGeneration = true;
+  let stage: "inference" | "storage" = "inference";
   try {
-    const user = await requireUser();
-    if (!user)
-      return Response.json({ error: "Sign in to generate." }, { status: 401 });
     const startedAt = Date.now();
     const { grid, error, settings } = await runLocalFloorPlanInference(
       brief,
@@ -139,6 +160,7 @@ export async function POST(request: Request) {
       validation,
     };
 
+    stage = "storage";
     const { storageWarning } = await persistGenerationAttempt(attempt);
 
     return Response.json(
@@ -148,7 +170,10 @@ export async function POST(request: Request) {
   } catch {
     return Response.json(
       {
-        error: "Could not save this attempt. Check the local storage settings.",
+        error:
+          stage === "storage"
+            ? "Could not save this attempt. Check the storage configuration."
+            : "Could not complete floor plan generation. Check the model server or workflow configuration.",
       },
       { status: 500 },
     );
