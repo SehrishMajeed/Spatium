@@ -108,3 +108,7 @@ Begin with Qwen2.5-1.5B-Instruct Q4_K_M on llama.cpp b12359. The machine has six
 ## D-014 — Local MongoDB account boundary (2026-12-19)
 
 Accounts now require MongoDB. Local JSON accounts remain untouched and are never an authentication fallback. A short-lived signed JWT in localStorage records login for the course. Only the revocable HttpOnly cookie grants access. Four editable collections are separate from immutable evidence. History filters by owner, including on local fallback. Legacy unowned results stay on disk and out of account views. MongoDB listens only on loopback for this local demo.
+
+## D-015 — Local n8n transport (2026-12-19)
+
+The authenticated Next.js route owns the prompt, validation and persistence. n8n checks its separate server credential and dispatches fixed, bounded inference requests. The benchmark runner uses the same code through a separate protected webhook. Disable execution payload retention and retries to keep one immutable source of evidence. Keep hosted access separate from local classroom checks.

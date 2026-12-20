@@ -12,15 +12,22 @@ if (atlas) {
   let valid = false;
   try {
     const target = new URL(uri);
-    valid = target.protocol === "mongodb+srv:" &&
+    valid =
+      target.protocol === "mongodb+srv:" &&
       target.hostname.endsWith(".mongodb.net") &&
       process.env.MONGODB_DB === "spatium_demo";
   } catch {
     // Avoid printing credentials from malformed URLs.
   }
-  assert.ok(valid, "Atlas verification requires the dedicated spatium_demo database.");
+  assert.ok(
+    valid,
+    "Atlas verification requires the dedicated spatium_demo database.",
+  );
 } else {
-  assert.ok(/^mongodb:\/\/127\.0\.0\.1:\d+\/?$/.test(uri), "Expected local MongoDB.");
+  assert.ok(
+    /^mongodb:\/\/127\.0\.0\.1:\d+\/?$/.test(uri),
+    "Expected local MongoDB.",
+  );
 }
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db(process.env.MONGODB_DB);
@@ -29,7 +36,14 @@ const emails = [];
 async function call(path, method, expected, cookie = "", body) {
   const res = await fetch(origin + "/api/" + path, {
     method,
-    headers: { cookie, origin, "Content-Type": "application/json" },
+    headers: {
+      cookie,
+      origin,
+      "Content-Type": "application/json",
+      ...(path === "plan" || path === "generations"
+        ? { "x-spatium-client": "studio" }
+        : {}),
+    },
     body: JSON.stringify(body),
   });
   assert.equal(
@@ -83,6 +97,37 @@ try {
   const a = await signup(),
     b = await signup();
   console.log("Registration, duplicate email, login, JWT and session passed");
+  if (process.argv.includes("--studio-smoke")) {
+    assert.ok(!atlas && process.env.SPATIUM_N8N_ENABLED === "1");
+    const { data } = await call("plan", "POST", 200, a, {
+      brief: "A home with two bedrooms and one kitchen.",
+      mode: "constrained",
+    });
+    const saved = await db.collection("generations").findOne({ id: data.id });
+    assert.ok(
+      saved && saved.transport === "n8n" && saved.validation && !saved.error,
+    );
+    assert.equal(saved.grid, data.grid);
+    assert.ok(
+      (await call("generations", "GET", 200, a)).data.generations.some(
+        (row) => row.id === data.id,
+      ),
+    );
+    assert.ok(
+      !(await call("generations", "GET", 200, b)).data.generations.some(
+        (row) => row.id === data.id,
+      ),
+    );
+    console.log(
+      "Studio workflow and private history passed",
+      saved.elapsedMs,
+      "ms",
+      {
+        syntax: saved.validation.syntaxValid,
+        spatial: saved.validation.spatialValid,
+      },
+    );
+  }
   for (const name of names) {
     await call(name, "GET", 401);
     const row = (await call(name, "POST", 201, a, { title: "Home" })).data[

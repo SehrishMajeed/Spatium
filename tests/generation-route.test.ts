@@ -16,6 +16,7 @@ it("bounds streamed bodies without Content-Length and reports malformed JSON",as
   expect((await POST(request('{"brief":"a home","mode":"unknown"}'))).status).toBe(400);
 });
 it("pairs identical decoding settings with grammar as the only mode difference",async()=>{
+  vi.stubEnv("SPATIUM_N8N_ENABLED","0");
   vi.stubEnv("NODE_ENV","development");vi.stubEnv("MONGODB_URI","");
   const fetcher=vi.fn().mockImplementation(async()=>Response.json({content:validPilotPlan}));
   vi.stubGlobal("fetch",fetcher);

@@ -138,3 +138,12 @@
 - Ran `node --env-file=.env.local scripts/verify-mongo.mjs`. Verified invalid registration, duplicate detection, hashed storage, password checks, signed receipt, account isolation, direct create/update/delete readback for projects, plans, briefs and notes, pagination and session revocation.
 - Computer Use verified registration to login to dashboard, project creation, edit and delete across reloads, zero count, logout and signed-out redirect. Checked mobile project controls at 390px and desktop layout. Resolved a CSS loader conflict and prerender warning. Continuous scrolling and studio copy saving still need dedicated interaction checks.
 - `pnpm test` passed 24 with one opt-in inference run skipped. `pnpm build` produced 11 pages. Typechecking during build raced generated files. Standalone `pnpm tsc --noEmit` and `pnpm lint` passed. See CLASS_DEMO.md for restart and evaluation steps.
+
+## 2026-12-19 — Local automation and assignment evidence
+
+- Published two protected loopback n8n workflows. Missing key returned 403 and invalid authenticated input returned 400 on both. See AUTOMATION.md for restart and verification commands.
+- The signed-in Studio smoke check preserved a constrained result in MongoDB and verified private history. It took 6361 ms and passed syntax but failed spatial checks. The same run verified all four CRUD resources and revocation.
+- Paired development check at seed 42 recorded normal 4239 ms (invalid syntax) and constrained 5161 ms (valid syntax, requested counts matched). Neither passed spatial checks. These observations are excluded from final results.
+- `pnpm test` passed 26 with two opt-in checks skipped. The live workflow check passed separately. Lint, TypeScript and production build passed. Generated and reopened the two-page Task 1 planning PDF. See AWD_ASSIGNMENTS.md for the distinction between reported completion and verified evidence.
+- Follow-up smoke testing found a live n8n response issue. The protected webhook returned 403 without its header and 400 for malformed authenticated input, but the valid production response body was empty. Keep n8n marked partial until the Respond to Webhook node is corrected and a raw completion is read back.
+- Atlas free-cluster creation reached deployment, but the browser session expired before a connection string, database user or IP rule could be verified. No Atlas URI or credential was written.

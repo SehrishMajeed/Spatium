@@ -48,12 +48,14 @@ export function buildFloorPlanPrompt(brief: string): string {
 export async function runLocalFloorPlanInference(
   brief: string,
   mode: GenerationMode,
+  channel: "studio" | "benchmark" = "studio",
+  seed = 42,
 ): Promise<LlamaInferenceResult> {
   const grammar = await readFile("grammars/pilot.gbnf", "utf8");
   const prompt = buildFloorPlanPrompt(brief);
   const settings: LlamaCompletionSettings = {
     prompt,
-    seed: 42,
+    seed,
     temperature: 0.2,
     top_k: 40,
     top_p: 0.95,
@@ -63,15 +65,27 @@ export async function runLocalFloorPlanInference(
     ...(mode === "constrained" ? { grammar } : {}),
   };
 
-  const endpoint = process.env.LLAMA_CPP_URL?.trim() || DEFAULT_LLAMA_URL;
+  const workflow = process.env.SPATIUM_N8N_ENABLED === "1";
+  const endpoint = workflow
+    ? "http://127.0.0.1:5678/webhook/spatium-" + channel
+    : process.env.LLAMA_CPP_URL?.trim() || DEFAULT_LLAMA_URL;
   let grid = "";
   let error: string | null = null;
 
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (workflow) {
+      const key = process.env.SPATIUM_N8N_KEY;
+      if (!key) throw new Error("Workflow credentials missing");
+      headers["X-Spatium-Key"] = key;
+    }
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(settings),
+      headers,
+      redirect: "error",
+      body: JSON.stringify(workflow ? { ...settings, mode } : settings),
       signal: AbortSignal.timeout(INFERENCE_TIMEOUT_MS),
     });
 
@@ -90,8 +104,13 @@ export async function runLocalFloorPlanInference(
     }
 
     grid = payload.content;
-  } catch {
-    error = "The local model could not finish. Try again after checking the model server.";
+  } catch (cause) {
+    error =
+      cause instanceof Error && cause.name === "TimeoutError"
+        ? "Inference timed out."
+        : workflow
+          ? "The n8n workflow could not finish. Check n8n and the local model."
+          : "The local model could not finish. Try again after checking the model server.";
   }
 
   return { grid, error, settings };
