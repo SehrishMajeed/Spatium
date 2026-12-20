@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-label="Spatium workflow: Describe, Generate, Check, Explore, Compare, Save">
+  <rect width="1200" height="180" rx="16" fill="#0f1723" stroke="#263850" stroke-width="1.5"/>
+
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <!-- Step 1 -->
+    <g transform="translate(28, 30)">
+      <rect width="164" height="120" rx="12" fill="#162235" stroke="#2d4361"/>
+      <text x="16" y="28" fill="#8fb8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01</text>
+      <text x="16" y="56" fill="#f4f1ea" font-size="16" font-weight="600">Describe</text>
+      <text x="16" y="78" fill="#9fb2ca" font-size="11">Write your home in</text>
+      <text x="16" y="94" fill="#9fb2ca" font-size="11">plain English.</text>
+    </g>
+    <path d="M 200 90 L 216 90" stroke="#5b7aa3" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(224, 30)">
+      <rect width="164" height="120" rx="12" fill="#162235" stroke="#2d4361"/>
+      <text x="16" y="28" fill="#8fb8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02</text>
+      <text x="16" y="56" fill="#f4f1ea" font-size="16" font-weight="600">Generate</text>
+      <text x="16" y="78" fill="#9fb2ca" font-size="11">AI creates 15 × 9 plans</text>
+      <text x="16" y="94" fill="#9fb2ca" font-size="11">with / without rules.</text>
+    </g>
+    <path d="M 396 90 L 412 90" stroke="#5b7aa3" stroke-width="2"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(420, 30)">
+      <rect width="164" height="120" rx="12" fill="#162235" stroke="#2d4361"/>
+      <text x="16" y="28" fill="#8fb8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03</text>
+      <text x="16" y="56" fill="#f4f1ea" font-size="16" font-weight="600">Check</text>
+      <text x="16" y="78" fill="#9fb2ca" font-size="11">Verify walls, doors,</text>
+      <text x="16" y="94" fill="#9fb2ca" font-size="11">access &amp; room counts.</text>
+    </g>
+    <path d="M 592 90 L 608 90" stroke="#5b7aa3" stroke-width="2"/>
+
+    <!-- Step 4 -->
+    <g transform="translate(616, 30)">
+      <rect width="164" height="120" rx="12" fill="#162235" stroke="#2d4361"/>
+      <text x="16" y="28" fill="#8fb8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04</text>
+      <text x="16" y="56" fill="#f4f1ea" font-size="16" font-weight="600">Explore</text>
+      <text x="16" y="78" fill="#9fb2ca" font-size="11">Open valid plans in</text>
+      <text x="16" y="94" fill="#9fb2ca" font-size="11">2D &amp; isometric 3D.</text>
+    </g>
+    <path d="M 788 90 L 804 90" stroke="#5b7aa3" stroke-width="2"/>
+
+    <!-- Step 5 -->
+    <g transform="translate(812, 30)">
+      <rect width="164" height="120" rx="12" fill="#162235" stroke="#2d4361"/>
+      <text x="16" y="28" fill="#8fb8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05</text>
+      <text x="16" y="56" fill="#f4f1ea" font-size="16" font-weight="600">Compare</text>
+      <text x="16" y="78" fill="#9fb2ca" font-size="11">See both AI attempts</text>
+      <text x="16" y="94" fill="#9fb2ca" font-size="11">side by side honestly.</text>
+    </g>
+    <path d="M 984 90 L 1000 90" stroke="#5b7aa3" stroke-width="2"/>
+
+    <!-- Step 6 -->
+    <g transform="translate(1008, 30)">
+      <rect width="164" height="120" rx="12" fill="#1b2d47" stroke="#6d9ce0"/>
+      <text x="16" y="28" fill="#b1ceff" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06</text>
+      <text x="16" y="56" fill="#ffffff" font-size="16" font-weight="600">Save</text>
+      <text x="16" y="78" fill="#c7d8ee" font-size="11">Store plans, briefs,</text>
+      <text x="16" y="94" fill="#c7d8ee" font-size="11">notes &amp; projects.</text>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/spatium-banner.svg" alt="Spatium — Describe your home. Explore it in 2D and 3D." width="100%" />
+</p>
+
 # Spatium
 
 **Describe your home. AI creates a floor plan you can explore.**
@@ -10,14 +14,9 @@ It also lets you compare two AI modes side by side: **AI without drawing rules**
 
 ## How it works
 
-```text
-1. Describe   →  "One bedroom, one bathroom and one hall."
-2. Generate   →  AI drafts a 15 × 9 floor-plan layout (with or without drawing rules)
-3. Check      →  Every wall, door, entrance, and room count is verified automatically
-4. Explore    →  Valid plans open in interactive 2D and 3D views; invalid ones show the exact issue
-5. Compare    →  View both AI attempts side by side with clear pass/fail badges
-6. Save       →  Keep your projects, briefs, notes, and verified plans in your private account
-```
+<p align="center">
+  <img src="docs/assets/spatium-flow.svg" alt="Spatium 6-step workflow: Describe, Generate, Check, Explore, Compare, Save" width="100%" />
+</p>
 
 > **Important honesty rule:** Spatium never hides or silently "fixes" broken AI outputs. If a room is unreachable or a wall is broken, the viewer blocks the 3D render and highlights the exact coordinate so anyone can see why.
 
