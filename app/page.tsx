@@ -32,7 +32,7 @@ export default function Home() {
         <div className="home-visual min-w-0" aria-label="Interactive sample floor plan">
           <div className="home-visual-head mb-3 flex items-center justify-between gap-3">
             <span className="eyebrow">Try a sample</span>
-            <span className="status-dot">Interactive preview</span>
+            <span className="text-xs text-[var(--muted)]">Interactive preview</span>
           </div>
           <PlanPrototype />
         </div>
