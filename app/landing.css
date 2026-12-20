@@ -1,31 +1,300 @@
-.atelier,.sample-sheet {max-width:1360px;margin:auto}
-.atelier {display:grid;grid-template-columns: .86fr 1.14fr;align-items:center;gap:5%;padding:clamp(42px,6vw,96px) 0}
-.atelier h1 {font-size:clamp(36px,4.4vw,62px);line-height:1.06;letter-spacing:-.04em;margin:18px 0;font-weight:500;max-width:18ch}
-.atelier h1+p {color:#bac7d6;max-width:44ch;line-height:1.6;font-size:17px}
-.atelier form {background:#151e2b;border:1px solid #3a4c62;padding:16px;border-radius:18px;margin-top:24px}
-.atelier form:focus-within {border-color:#aacaff}
-.atelier textarea {background:none;width:100%;resize:vertical;font:inherit;outline:none}
-.atelier form div,.atelier figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
-.atelier .example-brief-row {justify-content:flex-start;gap:6px;margin:10px 0 12px}
-.atelier .example-chip {border:1px solid #3a4c62;background:#101824;color:#d6e2f1;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:500;cursor:pointer}
-.atelier .example-chip:hover {border-color:#aacaff;background:#1b293b;color:#fff}
-.atelier .atelier-actions button {border-radius:10px;background:#b1ceff;color:#102033;padding:12px 16px;font-weight:600;cursor:pointer}
-.atelier .atelier-actions button:hover {background:white}
+.atelier,
+.sample-sheet {
+  max-width: 1360px;
+  margin: auto;
+}
+
+.atelier {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(44px, 6.5vw, 96px) 0;
+}
+
+.atelier::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8vw;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(84, 138, 224, 0.14), transparent 46%),
+    linear-gradient(to right, rgba(166, 198, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(166, 198, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.atelier h1 {
+  font-size: clamp(38px, 4.4vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 18px 0 16px;
+  font-weight: 550;
+  max-width: 18ch;
+  color: #f6f8fc;
+}
+
+.atelier h1 + p {
+  color: #b4c2d4;
+  max-width: 44ch;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+.atelier form {
+  background: rgba(18, 26, 38, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(130, 162, 209, 0.28);
+  padding: 16px;
+  border-radius: 18px;
+  margin-top: 26px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.atelier form:focus-within {
+  border-color: #a6c6ff;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(166, 198, 255, 0.14);
+}
+
+.atelier textarea {
+  background: none;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  outline: none;
+  color: #f4f6fa;
+  line-height: 1.55;
+}
+
+.atelier textarea::placeholder {
+  color: #7d8fa8;
+}
+
+.atelier form div,
+.atelier figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.atelier .example-brief-row {
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.atelier .example-chip {
+  border: 1px solid rgba(130, 162, 209, 0.28);
+  background: rgba(12, 18, 28, 0.78);
+  color: #d3e0f1;
+  border-radius: 999px;
+  padding: 6px 11px;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.atelier .example-chip:hover {
+  border-color: #a6c6ff;
+  background: #1a293f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.atelier .atelier-actions a {
+  color: #a9bdd6;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.atelier .atelier-actions a:hover {
+  color: #ffffff;
+}
+
+.atelier .atelier-actions button {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #c3daff 0%, #9ec2ff 100%);
+  border: 1px solid #d4e5ff;
+  color: #0e1c2f;
+  padding: 11px 18px;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(77, 131, 215, 0.28);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.atelier .atelier-actions button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(77, 131, 215, 0.36);
+}
+
+.atelier figure,
+.workspace .variant-canvas {
+  background-color: #f6f5f0;
+  background-image: radial-gradient(rgba(65, 96, 134, 0.16) 0.9px, transparent 1px);
+  background-size: 16px 16px;
+  color: #24364c;
+}
+
+.atelier figure {
+  position: relative;
+  border-radius: 22px;
+  padding: 20px;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 32px 76px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(166, 198, 255, 0.18);
+  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 280ms ease;
+}
+
+.atelier figcaption {
+  font-weight: 620;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #22354e;
+  margin-bottom: 10px;
+}
+
+.atelier figcaption button {
+  border: 1px solid #c5cdd8;
+  padding: 7px 14px;
+  min-height: 36px;
+  background: #ffffff;
+  color: #21354e;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 560;
+  box-shadow: 0 1px 2px rgba(24, 38, 58, 0.08);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.atelier figcaption button:hover {
+  background: #eef3fc;
+  border-color: #88a7d8;
+  transform: translateY(-1px);
+}
+
+.atelier figure svg {
+  width: 100%;
+  height: auto;
+}
+
+.sample-sheet {
+  padding: clamp(44px, 6vw, 72px) 0;
+  border-top: 1px solid rgba(130, 162, 209, 0.16);
+}
+
+.sample-sheet h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+
+.home-values article {
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(24, 34, 49, 0.9), rgba(17, 25, 36, 0.95));
+  border: 1px solid rgba(130, 162, 209, 0.18);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.home-values article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(166, 198, 255, 0.42);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* Smooth scroll-linked depth motion (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .atelier figure {
+      animation: hero-depth linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .sample-sheet {
+      animation: sheet-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .home-values article {
+      animation: card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+  }
+}
+
+@keyframes hero-depth {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(28px) scale(0.955);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sheet-zoom {
+  from {
+    transform: translateY(24px) scale(0.97);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    transform: translateY(20px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 850px) {
+  .atelier {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+  .atelier figure,
+  .atelier form {
+    padding: 14px;
+  }
+  .atelier form div {
+    font-size: 12px;
+  }
+  .atelier .atelier-actions button {
+    padding: 11px 14px;
+  }
+  .atelier h1 {
+    margin: 14px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .atelier *,.sample-sheet * {transition:none !important;animation:none !important}
+  .atelier *,
+  .sample-sheet *,
+  .home-values * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
-.atelier figure,.workspace .variant-canvas {background-color:#f6f5f0;background-image:radial-gradient(#41608624 .8px,transparent .9px);background-size:16px 16px;color:#24364c}
-.atelier figure {border-radius:20px;padding:20px;min-width:0;box-shadow:0 22px 64px #0003}
-.atelier figcaption {font-weight:600}
-.atelier figcaption button {border:1px solid #b8c2cb;padding:8px 14px;background:white;border-radius:8px}
-.atelier figure svg {width:100%;height:auto}
-.sample-sheet h2 {font-size:clamp(28px,3vw,44px);margin-bottom:24px}
-.sample-sheet {padding:48px 0;border-top:1px solid #293747}
-@media(max-width:850px){
- .atelier {grid-template-columns:100%;gap:26px}
- .atelier figure,.atelier form {padding:12px}
- .atelier form div {font-size:12px}
- .atelier form button {padding:12px 10px}
- .atelier h1 {margin:15px 0}
-}
-.atelier figcaption button {color:#21354e}
