@@ -91,7 +91,7 @@ export function NewsInsights() {
         {infinite ? "Use pagination" : "Enable infinite scroll"}
       </button>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="news-editorial-grid">
         {articles.map((article, index) => (
           <article
             key={`${article.url}-${index}`}
@@ -133,7 +133,7 @@ export function NewsInsights() {
       {error && <p className="py-4 text-red-600">{error}</p>}
 
       {!infinite && (
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="news-pagination">
           <button
             disabled={page === 1 || loading}
             onClick={() => goToPage(page - 1)}
@@ -144,7 +144,7 @@ export function NewsInsights() {
 
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
             <button
-              key={n}
+              key={n} aria-current={page === n ? "page" : undefined}
               disabled={loading}
               onClick={() => goToPage(n)}
               className={`border px-3 py-2 ${
