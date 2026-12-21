@@ -184,6 +184,11 @@ export default function Research() {
             Open floor plan studio &rarr;
           </Link>
         </footer>
+
+        <div className="sp-academic-credit">
+          <p>Built as a semester project &middot; Fall 2026</p>
+          <small>Department of Computer Science, University of Gujrat</small>
+        </div>
       </div>
     </main>
   );
