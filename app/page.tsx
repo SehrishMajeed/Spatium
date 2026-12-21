@@ -1,3 +1,4 @@
+import { NewsInsights } from "@/components/NewsInsights";
 import { HomeBrief } from "@/components/HomeBrief";
 import "./landing.css";
 import { SiteNav } from "@/components/SiteNav";
@@ -35,6 +36,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <NewsInsights />
       <footer className="home-footer mx-auto flex max-w-[1400px] justify-between gap-4 border-t border-[var(--line)] py-6 text-[10px] uppercase tracking-[.14em] text-[var(--muted)]">
         <span>SPATIUM · SINGLE-STOREY RESIDENTIAL PILOT</span>
         <span>Built for honest evaluation</span>
