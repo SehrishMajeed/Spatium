@@ -84,3 +84,14 @@ it.each(["", "  \n "])("retains empty output %j as a failure without a substitut
   const saved = JSON.parse(vi.mocked(writeFile).mock.calls[0][1] as string);
   expect(saved).toMatchObject({ id: body.id, grid, brief, validation: null, concept: null });
 });
+
+it("directs a hosted Studio user to local inference while rejecting cross-site requests", async () => {
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("SPATIUM_ALLOW_PROD_GENERATION", "0");
+  const offline = await POST(request("{}"));
+  expect(offline.status).toBe(403);
+  expect((await offline.json()).error).toContain("http://localhost:3000/studio");
+  const denied = await POST(request("{}", { "sec-fetch-site": "cross-site" }));
+  expect(denied.status).toBe(403);
+  expect((await denied.json()).error).toBe("Submit the brief from Studio.");
+});

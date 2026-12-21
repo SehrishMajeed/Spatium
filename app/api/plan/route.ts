@@ -56,23 +56,16 @@ function isProductionGenerationConfigured(): boolean {
   );
 }
 
-function isAuthorizedStudioRequest(request: Request): boolean {
-  const hasStudioHeaders =
-    request.headers.get("x-spatium-client") === "studio" &&
-    request.headers.get("sec-fetch-site") !== "cross-site";
-  if (!hasStudioHeaders) return false;
-  if (process.env.NODE_ENV === "development") return true;
-  return isProductionGenerationConfigured();
-}
-
 export async function POST(request: Request) {
-  if (!isAuthorizedStudioRequest(request)) {
-    return Response.json(
-      { error: "Generation is not enabled in this environment." },
-      { status: 403 },
-    );
+  if (request.headers.get("x-spatium-client") !== "studio" ||
+      request.headers.get("sec-fetch-site") === "cross-site") {
+    return Response.json({ error: "Submit the brief from Studio." }, { status: 403 });
   }
-
+  if (process.env.NODE_ENV !== "development" && !isProductionGenerationConfigured()) {
+    return Response.json({
+      error: "Hosted AI is offline. On the demonstration computer, open http://localhost:3000/studio to generate a plan.",
+    }, { status: 403 });
+  }
   let user: Awaited<ReturnType<typeof requireUser>>;
   try {
     user = await requireUser();
