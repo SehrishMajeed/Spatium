@@ -183,7 +183,7 @@ export function Workspace({ ownerId }: { ownerId: string }) {
           // The studio can still accept a manual brief.
         }
         if (pending) setActive("");
-        setBrief(pending || previous?.prompt || "");
+        setBrief((typed) => typed || pending || previous?.prompt || "");
         setReady(true);
       }
     }
