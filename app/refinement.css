@@ -795,3 +795,25 @@ html {
   }
 }
 
+
+/* Distribute remaining news cards across the final row */
+main .news-editorial-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+main .news-editorial-grid > * {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: none;
+}
+
+main .news-editorial-grid > :last-child:nth-child(3n + 1) {
+  flex-grow: 1;
+}
+
+main .news-editorial-grid > :only-child {
+  flex-basis: 100%;
+}
+

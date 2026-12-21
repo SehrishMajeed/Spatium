@@ -27,7 +27,7 @@ export function NewsInsights() {
     })
       .then(async (response) => {
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error);
+        if (!response.ok) throw new Error(data.error || "Unable to load news. Please try again.");
         return data;
       })
       .then((data) => {
@@ -88,7 +88,7 @@ export function NewsInsights() {
           setInfinite(!infinite);
         }}
       >
-        {infinite ? "Use pagination" : "Enable infinite scroll"}
+        {infinite ? "Switch to page view" : "Switch to continuous scroll"}
       </button>
 
       <div className="news-editorial-grid">
