@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/BrandMark";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -38,8 +39,7 @@ async function Content({ page }: Props) {
     <main className={page === "studio" ? "product-workspace" : styles.shell}>
       {page !== "studio" && <nav className="flex-wrap gap-4 py-4">
         <Link className="brand" href="/">
-          <i />
-          Spatium
+          <BrandMark size={26} /> Spatium
         </Link>
         <div className="flex flex-wrap items-center gap-4">
           <Link href="/dashboard">Dashboard</Link>

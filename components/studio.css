@@ -106,3 +106,139 @@ main.product-workspace {
  .workspace .workspace-input form {gap:6px}
  .workspace .canvas-toolbar {padding:10px}
 }
+
+/* Unified architectural workspace */
+
+main.product-workspace {
+  --blueprint: #2563eb;
+  --line: #dce4ef;
+  --ink: #0f172a;
+  --muted: #64748b;
+}
+
+.workspace .project-bar {
+  padding: 16px 24px;
+  gap: 16px;
+  border-bottom: 1px solid #dce4ef;
+}
+
+.workspace .studio-logo {
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.workspace .workspace-input,
+.workspace .workspace-inspector {
+  padding: 24px 20px;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.workspace .workspace-input textarea {
+  width: 100%;
+  min-height: 112px;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.workspace .mode-field {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace .mode-field select {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace .workspace-input button.primary,
+.workspace .workspace-empty button.primary,
+.workspace .project-bar-actions > button:first-of-type {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+  border-radius: 9px;
+  box-shadow: 0 3px 8px #2563eb20;
+}
+
+.workspace .workspace-input button.primary:hover:not(:disabled),
+.workspace .workspace-empty button.primary:hover:not(:disabled),
+.workspace .project-bar-actions > button:first-of-type:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.workspace .workspace-main {
+  min-width: 0;
+  background:
+    radial-gradient(#d4dce7 .8px, transparent 1px)
+    0 0 / 20px 20px,
+    #f8fafc;
+}
+
+.workspace .workspace-empty {
+  padding: 32px 20px;
+}
+
+.workspace .workspace-empty h1 {
+  color: #0f172a;
+  letter-spacing: -.04em;
+}
+
+.workspace .project-bar-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (min-width: 1280px) {
+  .workspace .workspace-layout {
+    grid-template-columns:
+      minmax(300px, 22%)
+      minmax(0, 1fr)
+      minmax(260px, 21%);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1279px) {
+  .product-workspace .workspace {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .workspace .workspace-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+
+  .workspace .workspace-inspector {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid #dce4ef;
+  }
+
+  .workspace .workspace-layout > * {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 720px) {
+  .workspace .project-bar {
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .workspace .workspace-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace .workspace-input form,
+  .workspace .workspace-input .sidebar-section {
+    padding: 18px;
+  }
+
+  .workspace .project-bar-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+

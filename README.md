@@ -112,10 +112,23 @@ docs/           Master spec, architecture, decisions, and progress logs
 
 - **Conceptual single-storey plans only** — not CAD, structural engineering, or building-code certification.
 - **No paid AI API key required** for local mode (`llama.cpp` runs on your own machine).
-- **Remaining deployment/research items**: external hosting (Vercel, MongoDB Atlas, VPS), running the frozen `30 × 3 × 2 = 180` paired benchmark, and checking final compliance against the teacher's original `AWD Projects.docx` rubric.
+- **Remaining deployment/research items**: VPS hosting for remote n8n and AI inference, running the frozen `30 × 3 × 2 = 180` paired benchmark, and checking final compliance against the teacher's original `AWD Projects.docx` rubric.
 
 ---
 
 ## Research inspiration
 
 Inspired by Kaede Shiohara and Toshihiko Yamasaki, *Unified Vector Floorplan Generation via Markup Representation* (IEEE/CVF CVPR 2026). Spatium is an independent educational adaptation, not a reproduction of their trained model or grammar.
+
+
+## Deployment
+
+- Frontend and full-stack application: https://spatium-tan.vercel.app
+- Cloud database: MongoDB Atlas
+- AI inference: local llama.cpp
+- Workflow automation: local n8n
+- News integration: NewsAPI with previous/next, numbered pagination and infinite scrolling
+- Remote AI inference: pending VPS configuration
+
+Spatium is a functional educational and research prototype.
+Generated plans are conceptual and are not certified construction drawings.
