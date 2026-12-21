@@ -1,38 +1,30 @@
-import type { SVGProps } from "react";
-
-interface BrandMarkProps extends SVGProps<SVGSVGElement> {
+﻿type BrandMarkProps = {
   size?: number;
-}
+  className?: string;
+};
 
-/**
- * Crisp monochrome geometric brand mark: an architectural outer perimeter with
- * a single entrance threshold and interior partition walls, legible down to 16×16.
- */
-export function BrandMark({ size = 28, className, ...props }: BrandMarkProps) {
+export function BrandMark({
+  size = 28,
+  className,
+}: BrandMarkProps) {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 32 32"
       width={size}
       height={size}
+      viewBox="0 0 32 32"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={2.75}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      aria-hidden="true"
       className={className}
-      {...props}
+      aria-hidden="true"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      {/* Outer perimeter with single entrance threshold at bottom-left */}
-      <path d="M5 27H4V5h24v22H14" />
-      {/* Interior vertical partition wall */}
-      <path d="M17 5v11" />
-      {/* Interior horizontal partition wall */}
-      <path d="M4 16h7" />
-      <path d="M21 16h7" />
-      {/* Lower room divider stub */}
-      <path d="M17 21v6" />
+      <path d="M3 14 16 3l13 11" />
+      <path d="M6 12v17h20V12" />
+      <path d="M16 14v6m0 5v4" />
+      <path d="M6 20h5m5 0h10" />
+      <path d="M16 25a5 5 0 0 0-5-5" />
     </svg>
   );
 }

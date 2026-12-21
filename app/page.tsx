@@ -5,9 +5,10 @@ import { SiteNav } from "@/components/SiteNav";
 import { PlanPrototype } from "@/components/prototype/PlanPrototype";
 
 const valueProps = [
-  ["Describe", "Write the rooms and relationships you want in plain language."],
-  ["Validate", "Check walls, doors and access to each room."],
-  ["Compare", "See how adding drawing rules changes the AI layout."],
+  ["Describe", "Tell us what rooms you need."],
+  ["Generate", "Turn your brief into AI layouts."],
+  ["Validate", "Check walls, doors and connectivity."],
+  ["Explore", "Inspect and compare plans in 2D and 3D."],
 ] as const;
 
 export default function Home() {
@@ -24,9 +25,9 @@ export default function Home() {
       <section className="home-values mx-auto grid max-w-[1400px] gap-8 border-t border-[var(--line)] py-16 lg:grid-cols-[.8fr_1.2fr]" aria-labelledby="value-title">
         <div>
           <p className="eyebrow">How it works</p>
-          <h2 id="value-title">From brief to checked plan.</h2>
+          <h2 id="value-title">Your idea. Your space.</h2>
         </div>
-        <div className="value-grid grid gap-4 sm:grid-cols-3">
+        <div className="value-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {valueProps.map(([title, description], index) => (
             <article key={title} className="border border-[var(--line)] bg-[color:var(--sheet)] p-5">
               <span className="value-index font-mono text-xs text-[var(--blue)]">0{index + 1}</span>

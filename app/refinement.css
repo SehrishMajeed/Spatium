@@ -271,3 +271,144 @@ button:disabled {
   }
 }
 
+
+/* SPATIUM — FINAL EXPERIENCE REFINEMENT */
+
+:root {
+  --sp-primary: #315b91;
+  --sp-primary-hover: #244773;
+  --sp-accent: #a9c7f5;
+  --sp-motion: 200ms;
+}
+
+/* Connected workflow */
+
+.home-values {
+  display: block;
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.home-values > div:first-child {
+  margin-bottom: 28px;
+}
+
+.home-values h2 {
+  max-width: 24ch;
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.value-grid article {
+  position: relative;
+  padding: 24px;
+  min-height: 180px;
+  border-radius: 14px;
+  transition: transform 200ms ease,
+              border-color 200ms ease;
+}
+
+.value-grid article h3 {
+  margin-top: 22px;
+}
+
+.value-grid article p {
+  max-width: 28ch;
+}
+
+.value-index {
+  color: var(--sp-accent);
+  background: #a9c7f512;
+}
+
+.value-grid article:hover {
+  transform: translateY(-4px);
+  border-color: #a9c7f5;
+}
+
+/* Editorial layout */
+
+.sp-news-card {
+  min-width: 0;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.sp-news-card h3 {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.sp-news-card .sp-news-image {
+  aspect-ratio: 16 / 10;
+}
+
+div:has(> .sp-news-card) {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.sp-news-card a {
+  color: var(--sp-accent);
+}
+
+/* Pagination */
+
+button[aria-current="page"],
+button[aria-pressed="true"] {
+  border-color: var(--sp-accent);
+  box-shadow: inset 0 0 0 1px var(--sp-accent);
+}
+
+button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+/* Brand */
+
+a:has(> svg):has(> span) {
+  text-decoration: none;
+}
+
+/* Footer */
+
+.home-footer {
+  padding-block: 28px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .value-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .value-grid article {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-grid article:hover,
+  .sp-news-card:hover,
+  button:active {
+    transform: none;
+  }
+}
+
