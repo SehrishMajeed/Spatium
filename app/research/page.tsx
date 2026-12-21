@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 
 export const metadata = {
@@ -53,9 +53,9 @@ const workflow = [
 ];
 
 const checks = [
-  ["01", "Correct structure", "Are the drawing symbols and grid dimensions valid?"],
+  ["01", "Drawing rules", "Are the drawing symbols and grid dimensions valid?"],
   ["02", "Connected rooms", "Can every room be reached through a doorway?"],
-  ["03", "Your requirements", "Does the layout contain the requested rooms?"],
+  ["03", "Requested rooms", "Does the layout contain the requested rooms?"],
 ];
 
 export default function Research() {
@@ -68,10 +68,9 @@ export default function Research() {
         <header className="sp-research-hero">
           <div>
             <p className="eyebrow">Research & development</p>
-            <h1>Can AI design a home that actually works?</h1>
+            <h1>Can every room in your home be reached?</h1>
             <p>
-              Generating a floor plan is only the beginning.
-              Spatium checks whether its rooms actually connect.
+              AI draws the floor plan. Spatium checks whether its rooms connect.
             </p>
             <Link className="action" href="/studio">
               Try the experiment &rarr;
@@ -101,7 +100,7 @@ export default function Research() {
 
         <section>
           <p className="eyebrow">Why validation matters</p>
-          <h2>Looking right is not enough.</h2>
+          <h2>Spot the difference.</h2>
 
           <div className="research-comparison">
             <article>
@@ -126,7 +125,7 @@ export default function Research() {
 
         <section>
           <p className="eyebrow">Independent verification</p>
-          <h2>Three checks before trusting a plan.</h2>
+          <h2>What we check.</h2>
 
           <div className="research-checks">
             {checks.map(([number, title, description]) => (
@@ -180,7 +179,7 @@ export default function Research() {
         </section>
 
         <footer className="research-end">
-          <h2>Explore what AI can design.</h2>
+          <h2>Design your own space.</h2>
           <Link className="action" href="/studio">
             Open floor plan studio &rarr;
           </Link>

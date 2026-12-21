@@ -1067,3 +1067,43 @@ main .news-editorial-grid > .sp-news-card {
   }
 }
 
+
+/* Shared public-page composition */
+
+.sp-research,
+.home-values,
+.sample-sheet,
+main > section:has(.news-editorial-grid) {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+  box-sizing: border-box;
+}
+
+.sp-research-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+}
+
+.sp-research-hero h1 {
+  font-size: clamp(32px, 3.6vw, 54px);
+  max-width: 22ch;
+}
+
+.sp-research .research-comparison article {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.research-plan {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .sp-research-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
