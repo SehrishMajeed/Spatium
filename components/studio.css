@@ -242,3 +242,60 @@ main.product-workspace {
   }
 }
 
+
+/* Final architectural color alignment */
+
+main.product-workspace {
+  --blueprint: #315b91;
+  --selection: #a9c7f5;
+}
+
+.workspace .workspace-input button.primary,
+.workspace .workspace-empty button.primary,
+.workspace .project-bar-actions > button:first-of-type {
+  background: #315b91;
+  border-color: #315b91;
+  color: #fff;
+  box-shadow: 0 3px 10px #315b9120;
+}
+
+.workspace .workspace-input button.primary:hover:not(:disabled),
+.workspace .workspace-empty button.primary:hover:not(:disabled),
+.workspace .project-bar-actions > button:first-of-type:hover:not(:disabled) {
+  background: #244773;
+  border-color: #244773;
+}
+
+.workspace .requirements span {
+  background: #edf3fa;
+  color: #315b91;
+}
+
+.workspace .workspace-input textarea {
+  min-height: 90px;
+  height: 100px;
+}
+
+.workspace .workspace-input {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d9e3 transparent;
+}
+
+.workspace .workspace-main {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d9e3 transparent;
+}
+
+.workspace .workspace-input button.primary {
+  min-height: 46px;
+  flex-shrink: 0;
+}
+
+.workspace .mode-field {
+  margin-block: 10px;
+}
+
+.workspace .requirements {
+  margin-block: 8px;
+}
+

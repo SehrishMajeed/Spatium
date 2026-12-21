@@ -34,7 +34,7 @@ export function HomeBrief() {
     <section className="atelier" aria-labelledby="home-title">
       <div>
         <p className="eyebrow">AI floor plan studio</p>
-        <h1 id="home-title">Describe your home. AI creates a floor plan you can explore.</h1>
+        <h1 id="home-title">From words to floor plans.</h1>
         <p>
           Compare AI layouts side by side, check walls, doors, and room connections,
           and inspect valid single-storey plans in 2D and 3D.

@@ -66,10 +66,10 @@ async function Content({ page }: Props) {
               <h1>Welcome, {user.name.split(" ")[0]}</h1>
               <div className={styles.banner}>
                 <div>
-                  <h2>Start a floor plan</h2>
-                  <p>Describe the rooms you want or try a sample home.</p>
+                  <h2>Create your next floor plan</h2>
+                  <p>Turn your ideas into interactive 2D and 3D layouts.</p>
                   <Link className="action" href="/studio">
-                    Open studio →
+                    Create floor plan →
                   </Link>
                 </div>
                 <svg
@@ -96,10 +96,10 @@ async function Content({ page }: Props) {
                     <p>
                       {
                         [
-                          "Organize home ideas",
-                          "Review saved copies",
-                          "Collect room requests",
-                          "Keep design feedback",
+                          "Manage your projects",
+                          "Explore saved layouts",
+                          "Manage design requirements",
+                          "Capture design feedback",
                         ][i]
                       }{" "}
                       →
