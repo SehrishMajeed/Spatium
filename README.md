@@ -1,134 +1,259 @@
 <p align="center">
-  <img src="docs/assets/spatium-banner.svg" alt="Spatium — Describe your home. Explore it in 2D and 3D." width="100%" />
+  <img src="docs/assets/spatium-banner.svg" alt="Spatium" width="100%" />
 </p>
+
+<div align="center">
 
 # Spatium
 
-**Describe your home. AI creates a floor plan you can explore.**
+### From ideas to floor plans.
 
-Spatium turns a plain-English description of a single-storey home into a structured floor plan, automatically checks whether walls, doors, and rooms actually connect, and lets you explore valid layouts in **2D** and **3D**.
+AI-powered residential floor plan generation, spatial validation and interactive visualization.
 
-It also lets you compare two AI modes side by side: **AI without drawing rules** vs. **AI with drawing rules**.
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel)
+![AI](https://img.shields.io/badge/AI-Constrained_Generation-315B91?style=flat-square)
+
+[Live Demo](https://spatium-tan.vercel.app) ·
+[Studio](https://spatium-tan.vercel.app/studio) ·
+[Research](https://spatium-tan.vercel.app/research)
+
+</div>
 
 ---
 
-## How it works
+## Overview
+
+Spatium transforms natural language descriptions into structured residential floor plans.
+
+A convincing AI-generated drawing can still contain broken walls, inaccessible rooms or incorrect room counts. Spatium combines language model inference with independent spatial validation to identify these problems before visualization.
+
+## How It Works
 
 <p align="center">
-  <img src="docs/assets/spatium-flow.svg" alt="Spatium 6-step workflow: Describe, Generate, Check, Explore, Compare, Save" width="100%" />
+  <img src="docs/assets/spatium-flow.svg" alt="Spatium generation and validation workflow" width="100%" />
 </p>
 
-> **Important honesty rule:** Spatium never hides or silently "fixes" broken AI outputs. If a room is unreachable or a wall is broken, the viewer blocks the 3D render and highlights the exact coordinate so anyone can see why.
 
----
 
-## What's built right now
+## Product Capabilities
 
-- **Homepage (`/`)**: Clear hero, clickable example briefs, and a live 2D/3D sample floor-plan preview.
-- **Studio (`/studio`)**: Write a brief, run **AI with drawing rules** vs. **AI without drawing rules**, inspect findings, retry, edit a copy, compare results visually, or load built-in example plans offline.
-- **Accounts & Workspace CRUD**: Sign up / sign in (`/register`, `/login`), private dashboard (`/dashboard`), and editable collections for **Projects**, **Saved Plans**, **Briefs**, and **Notes**.
-- **Research View (`/research`)**: Explains the methodology, evaluation axes (syntax, spatial validity, room counts), and rendering gate.
-- **Automation Transport (n8n-ready)**: Next.js `/api/plan` supports both direct local `llama.cpp` inference and protected n8n webhook transport (`SPATIUM_N8N_ENABLED=1`).
-- **Deterministic Validation Engine**: Framework-independent `15 × 9` Unicode parser, spatial/connectivity/door-junction validator, and natural-language room-brief extractor (`lib/spatial/`).
+| Feature | Description |
+| --- | --- |
+| AI Design Studio | Generate layouts from natural language briefs |
+| Comparative Generation | Compare unrestricted and grammar-constrained AI |
+| Spatial Validation | Check walls, entrances, doors and room connectivity |
+| Interactive Visualization | Explore checked layouts in 2D and isometric 3D |
+| Design Workspace | Manage projects, saved plans, briefs and notes |
+| Authentication | Validated registration, login and protected records |
+| Industry Insights | Architecture news with pagination and infinite scrolling |
+| Research | Explore the experimental methodology and validation criteria |
 
----
+## Research
 
-## Tech stack
+**Can language models generate structurally consistent and spatially connected floor plans?**
+
+Spatium investigates two approaches using paired inference settings.
+
+```mermaid
+flowchart TD
+    A["Same design brief"] --> B["Unconstrained generation"]
+    A --> C["Grammar-constrained generation"]
+    B --> D["Independent validation"]
+    C --> D
+    D --> E["Syntax"]
+    D --> F["Spatial connectivity"]
+    D --> G["Room requirements"]
+
+    style A fill:#20354f,color:#ffffff
+    style B fill:#754b38,color:#ffffff
+    style C fill:#315b91,color:#ffffff
+    style D fill:#285c50,color:#ffffff
+    style E fill:#20354f,color:#ffffff
+    style F fill:#20354f,color:#ffffff
+    style G fill:#20354f,color:#ffffff
+```
+
+| Evaluation | Method |
+| --- | --- |
+| Syntax | Canonical 15 x 9 grid and permitted symbols |
+| Spatial validity | Reciprocal walls and enclosed rooms |
+| Accessibility | Boundary entrance and reachable rooms |
+| Requirements | Requested versus detected room counts |
+
+Grammar constraints restrict output structure but do not guarantee spatial validity. Independent verification remains essential.
+
+Invalid outputs are preserved for inspection rather than silently corrected.
+
+### Academic Foundation
+
+Inspired by Kaede Shiohara and Toshihiko Yamasaki, *Unified Vector Floorplan Generation via Markup Representation* (IEEE/CVF CVPR 2026).
+
+Spatium is an independent educational adaptation, not a reproduction of the original trained model or grammar.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U["User"] --> F["Next.js application"]
+    F --> A["REST API layer"]
+
+    A --> S["Authentication"]
+    A --> M["MongoDB Atlas"]
+    A --> N["NewsAPI"]
+
+    A --> W["n8n workflow"]
+    A --> L["llama.cpp inference"]
+    W --> L
+
+    L --> V["Independent spatial validator"]
+    V --> R["2D / 3D visualization"]
+    V --> M
+
+    style F fill:#20354f,color:#ffffff
+    style A fill:#315b91,color:#ffffff
+    style W fill:#943e59,color:#ffffff
+    style L fill:#315b91,color:#ffffff
+    style V fill:#285c50,color:#ffffff
+    style M fill:#285c50,color:#ffffff
+    style R fill:#20354f,color:#ffffff
+```
+
+## Technology Stack
 
 | Layer | Technology |
 | --- | --- |
-| Frontend & Full-Stack | **Next.js 16.4.6** (App Router), **React 19.3.0**, **TypeScript 5**, **Tailwind CSS 4.3.3** |
-| Visualization | Custom **SVG 2D architectural plan** & **Isometric 3D cutaway** renderers (`FloorPlanSvg`, `RoomModel`) |
-| AI Inference | Local **`llama.cpp`** server (`Qwen2.5-1.5B-Instruct` GGUF) + **GBNF** grammar constraints |
-| Workflow Automation | **n8n** protected webhook transport (optional, configured via env vars) |
-| Database & Auth | **MongoDB** (user accounts, sessions, projects, plans, briefs, notes) + local immutable JSON evidence mirror |
-| Testing & Tooling | **Vitest 4.1.12**, **ESLint**, **pnpm 11.17.0** |
+| Application | Next.js 16.4.6, React 19.3.0, TypeScript |
+| Interface | Tailwind CSS, custom CSS |
+| Visualization | SVG architectural plans and isometric 3D |
+| AI Model | Qwen2.5-1.5B-Instruct GGUF |
+| Inference | llama.cpp |
+| Constrained Decoding | GBNF |
+| Automation | n8n |
+| Database | MongoDB Atlas |
+| Authentication | JWT, session cookies and password hashing |
+| Testing | Vitest, TypeScript, ESLint |
+| Deployment | Vercel |
+| Package Manager | pnpm |
 
----
+## Engineering Highlights
 
-## Quick start (local)
+- Independent deterministic validation of AI-generated layouts.
+- Grammar-constrained and unrestricted inference comparison.
+- Direct inference and authenticated n8n workflow transport.
+- Protected, user-owned database records.
+- Persistent generation evidence and validation findings.
+- Responsive interface with interactive architectural visualization.
+- Separation of hosted application and local inference infrastructure.
 
-### 1. Install dependencies
-
-```powershell
-pnpm install
-```
-
-### 2. Optional environment variables
-
-Copy `.env.example` to `.env.local` if you want to connect MongoDB, a custom local AI server, or n8n:
-
-```env
-# Optional: local llama.cpp server (no paid API key required)
-LLAMA_CPP_URL=http://127.0.0.1:8087/completion
-
-# Optional: MongoDB connection for accounts & saved plans
-MONGODB_URI=mongodb://127.0.0.1:27017/spatium
-
-# Optional: protected n8n workflow transport
-SPATIUM_N8N_ENABLED=0
-SPATIUM_N8N_BASE_URL=http://127.0.0.1:5678
-SPATIUM_N8N_KEY=
-```
-
-### 3. Run the app
-
-```powershell
-pnpm dev
-```
-
-Open `http://localhost:3000`. Even without a running AI server, you can explore the interactive 2D/3D sample on the homepage and test the built-in fixtures inside Studio.
-
----
-
-## Verification commands
-
-```powershell
-pnpm vitest run    # Run unit & route regression tests
-pnpm tsc --noEmit  # Full TypeScript typecheck
-pnpm eslint .      # Lint the codebase
-pnpm build         # Production build (webpack builder)
-```
-
----
-
-## Project structure
+## Project Structure
 
 ```text
-app/            Pages (/, /studio, /dashboard, /research, /login, /register) & API routes
-components/     BrandMark, HomeBrief, Workspace UI, and 2D/3D SVG renderers
-lib/spatial/    Canonical 15×9 parser, spatial validator, and room-brief extractor
-lib/ai/         Local llama.cpp & protected n8n inference client
-lib/auth/       Session cookies, password hashing, and auth helpers
-lib/database/   MongoDB & immutable local generation storage
-grammars/       GBNF decoding grammars (pilot.gbnf, pilot-topology-dev.gbnf)
-tests/          Vitest regression and integration test suites
-docs/           Master spec, architecture, decisions, and progress logs
+app/            Application pages and REST APIs
+components/     Interface and visualization components
+lib/spatial/    Parsing and spatial validation
+lib/ai/         AI inference and workflow transport
+lib/auth/       Authentication and session management
+lib/database/   Database and generation persistence
+grammars/       GBNF decoding grammars
+automation/     Workflow configuration
+scripts/        Local development utilities
+tests/          Automated regression tests
+docs/           Architecture and research documentation
 ```
 
+## Getting Started
+
+### Installation
+
+```powershell
+git clone https://github.com/SehrishMajeed/Spatium.git
+cd Spatium
+npx pnpm install
+```
+
+### Environment Configuration
+
+Copy `.env.example` to `.env.local` and configure the services you intend to use.
+
+| Variable | Purpose |
+| --- | --- |
+| MONGODB_URI | MongoDB connection |
+| MONGODB_DB | Application database |
+| SESSION_SECRET | Session authentication |
+| NEWS_API_KEY | Architecture news integration |
+| LLAMA_CPP_URL | Local inference endpoint |
+| SPATIUM_N8N_ENABLED | Enable workflow transport |
+| SPATIUM_N8N_BASE_URL | n8n endpoint |
+| SPATIUM_N8N_KEY | Protected workflow authentication |
+
+Keep credentials and environment files outside version control.
+
+### Run the Application
+
+```powershell
+npx pnpm dev
+```
+
+Open `http://localhost:3000`.
+
+Built-in floor plan samples can be explored without a running inference server.
+
+### Local AI and Automation
+
+Start the following services in separate PowerShell terminals:
+
+```powershell
+powershell -File scripts/start-model.ps1
+powershell -File scripts/start-n8n.ps1
+```
+
+Configure the workflow credentials and environment variables before enabling n8n transport.
+
+## Verification
+
+```powershell
+npx pnpm exec tsc --noEmit
+npx pnpm test
+npx pnpm lint
+npx pnpm build
+```
+
+The test suite covers application logic, spatial validation and regression cases. Live inference and workflow tests require their corresponding services.
+
+## Deployment Status
+
+| Service | Status |
+| --- | --- |
+| Web Application | Deployed on Vercel |
+| Cloud Database | MongoDB Atlas |
+| Local AI Inference | Demonstrated |
+| Local n8n Automation | Demonstrated |
+| Remote AI Inference | Pending hosted infrastructure |
+| Research Benchmark | Pending comprehensive evaluation |
+
+News availability depends on API configuration and provider plan restrictions.
+
+## Scope
+
+Spatium is a conceptual single-storey residential planning prototype. It is not professional CAD software, structural engineering software or building-code certification.
+
+Future work includes larger-scale experimental evaluation, improved spatial reasoning and secure hosted inference.
+
 ---
 
-## Scope & honest limitations
+<div align="center">
 
-- **Conceptual single-storey plans only** — not CAD, structural engineering, or building-code certification.
-- **No paid AI API key required** for local mode (`llama.cpp` runs on your own machine).
-- **Remaining deployment/research items**: VPS hosting for remote n8n and AI inference, running the frozen `30 × 3 × 2 = 180` paired benchmark, and checking final compliance against the teacher's original `AWD Projects.docx` rubric.
+### Spatium
 
----
+*Exploring artificial intelligence through spatial design.*
 
-## Research inspiration
+Developed as a semester project · Fall 2026
 
-Inspired by Kaede Shiohara and Toshihiko Yamasaki, *Unified Vector Floorplan Generation via Markup Representation* (IEEE/CVF CVPR 2026). Spatium is an independent educational adaptation, not a reproduction of their trained model or grammar.
+Department of Computer Science  
+University of Gujrat
 
-
-## Deployment
-
-- Frontend and full-stack application: https://spatium-tan.vercel.app
-- Cloud database: MongoDB Atlas
-- AI inference: local llama.cpp
-- Workflow automation: local n8n
-- News integration: NewsAPI with previous/next, numbered pagination and infinite scrolling
-- Remote AI inference: pending VPS configuration
-
-Spatium is a functional educational and research prototype.
-Generated plans are conceptual and are not certified construction drawings.
+</div>
