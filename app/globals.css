@@ -145,3 +145,134 @@ main::before,main::after{display:none}
 @keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes stage-rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}@keyframes panel-reveal{from{opacity:0}to{opacity:1}}@keyframes float-scene{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:900px){.comparison-grid{grid-template-columns:1fr}.spatial-preview{grid-template-columns:1fr;min-height:0}.spatial-copy h2{max-width:12ch}.isometric-scene{min-height:420px}.method-line i{display:none}.method-line{justify-content:space-between;flex-wrap:wrap}.studio-heading{grid-template-columns:1fr}.studio-heading>div{grid-row:auto}.studio-heading .prototype-label{justify-self:start}.studio-description{grid-row:2}}
 @media(max-width:620px){main{padding-inline:16px}.product-hero{padding-top:52px}.product-hero h1{font-size:clamp(3rem,14vw,4.3rem)}.prompt-demo{grid-template-columns:auto 1fr;padding:14px}.prompt-demo>a{grid-column:1/-1;text-align:center}.result-stage-bar{align-items:flex-start;flex-direction:column}.brief-strip{grid-template-columns:1fr}.brief-strip>span{display:none}.comparison-grid{gap:8px;background:#0d131b}.outcome-card{padding:16px}.raw-preview,.plan-preview{min-height:250px}.outcome-card>footer{grid-template-columns:1fr}.outcome-card>footer p{text-align:left}.spatial-preview{padding:25px 18px}.isometric-scene{min-height:300px}.iso-plan,.iso-shadow{width:88%}.method-line{gap:13px}.method-line a{width:100%;margin:10px 0 0}.hero-proof{gap:8px 15px}.studio-heading h1{font-size:42px}.workbench .sheet-heading{display:block}}
+
+/* Final interaction system */
+
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 350ms;
+  --brand-accent: #a9c7f5;
+}
+
+/* Navigation */
+
+nav a {
+  position: relative;
+  text-decoration: none;
+  transition: color var(--motion-fast) ease;
+}
+
+nav a:hover {
+  color: var(--brand-accent);
+  text-decoration: none;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: var(--brand-accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 220ms ease;
+}
+
+nav a:hover::after,
+nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Accessible interaction feedback */
+
+button,
+.action,
+.example-chip {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+button:hover:not(:disabled),
+.action:hover {
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled),
+.action:active {
+  transform: scale(.98);
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #86aaf0;
+  outline-offset: 4px;
+}
+
+/* Architectural brand highlight */
+
+header a svg,
+nav a svg {
+  transition: filter 250ms ease, transform 250ms ease;
+}
+
+header a:hover svg,
+nav a:hover svg {
+  filter: drop-shadow(0 0 6px #a9c7f570);
+  transform: scale(1.06);
+}
+
+/* Scroll-driven reveal */
+
+@supports (animation-timeline: view()) {
+  .home-values,
+  .sample-sheet,
+  .news-editorial-grid > article,
+  .research-experience section {
+    animation: spatium-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@keyframes spatium-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spatium-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.atelier h1 {
+  animation: spatium-enter 650ms ease both;
+}
+
+.atelier figure {
+  animation: spatium-enter 750ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
