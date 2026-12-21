@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type Article = {
   title: string;
   description: string | null;
+  urlToImage?: string | null;
   url: string;
   source: { name: string };
 };
@@ -12,6 +13,7 @@ type Article = {
 export function NewsInsights() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(10);
   const [infinite, setInfinite] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -29,6 +31,7 @@ export function NewsInsights() {
         return data;
       })
       .then((data) => {
+        setTotalPages(Math.max(1, Math.min(10, Math.ceil(data.totalResults / 10))));
         setArticles((previous) =>
           infinite && page > 1
             ? [...previous, ...data.articles]
@@ -53,19 +56,19 @@ export function NewsInsights() {
   }
 
   useEffect(() => {
-    if (!infinite || loading || error || page >= 10) return;
+    if (!infinite || loading || error || page >= totalPages) return;
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setLoading(true);
-        setPage((previous) => Math.min(previous + 1, 10));
+        setPage((previous) => Math.min(previous + 1, totalPages));
       }
     });
 
     if (sentinel.current) observer.observe(sentinel.current);
 
     return () => observer.disconnect();
-  }, [infinite, loading, error, page]);
+  }, [infinite, loading, error, page, totalPages]);
 
   return (
     <section className="mx-auto max-w-[1400px] border-t border-[var(--line)] px-6 py-16">
@@ -92,13 +95,21 @@ export function NewsInsights() {
         {articles.map((article, index) => (
           <article
             key={`${article.url}-${index}`}
-            className="border border-[var(--line)] bg-[color:var(--sheet)] p-5"
+            className="sp-news-card border border-[var(--line)] bg-[color:var(--sheet)] p-5"
           >
             <p className="text-xs text-[var(--muted)]">
               {article.source.name}
             </p>
 
-            <h3 className="my-3 text-lg font-medium">
+            {article.urlToImage && (
+  <div
+    className="sp-news-image"
+    role="img"
+    aria-label={article.title}
+    style={{ backgroundImage: `url("${article.urlToImage}")` }}
+  />
+)}
+<h3 className="my-3 text-lg font-medium">
               {article.title}
             </h3>
 
@@ -131,7 +142,7 @@ export function NewsInsights() {
             Previous
           </button>
 
-          {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
             <button
               key={n}
               disabled={loading}
@@ -145,7 +156,7 @@ export function NewsInsights() {
           ))}
 
           <button
-            disabled={page === 10 || loading}
+            disabled={page >= totalPages || loading}
             onClick={() => goToPage(page + 1)}
             className="border px-4 py-2 disabled:opacity-40"
           >
