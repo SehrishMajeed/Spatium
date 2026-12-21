@@ -1,15 +1,61 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 
 export const metadata = {
   title: "Research | Spatium",
-  description: "Evaluating the reliability of AI-generated floor plans.",
+  description: "Exploring the reliability of AI-generated floor plans.",
 };
 
+function PlanDiagram({ connected }: { connected: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 320 190"
+      className="research-plan"
+      role="img"
+      aria-label={connected ? "Illustration of connected rooms" : "Illustration of an inaccessible bedroom"}
+    >
+      <rect x="20" y="20" width="280" height="150" rx="3"
+        fill="#1b2b3d" stroke="#a9c7f5" strokeWidth="3" />
+
+      <path d="M160 20V65 M160 95V170 M20 95H65 M95 95H160"
+        stroke="#a9c7f5" strokeWidth="3" fill="none" />
+
+      <path
+        d={connected ? "M160 95H215 M245 95H300" : "M160 95H300"}
+        stroke={connected ? "#a9c7f5" : "#e5a47d"}
+        strokeWidth="3"
+        fill="none"
+      />
+
+      <rect x="163" y="98" width="134" height="69"
+        fill={connected ? "#83c9b014" : "#e5a47d18"} />
+
+      <g fill="#dbe8fa" fontSize="12" textAnchor="middle">
+        <text x="90" y="60">Living</text>
+        <text x="90" y="138">Kitchen</text>
+        <text x="230" y="60">Hall</text>
+        <text x="230" y="128">Bedroom</text>
+      </g>
+
+      <text x="230" y="148" fontSize="10" textAnchor="middle"
+        fill={connected ? "#83c9b0" : "#e5a47d"}>
+        {connected ? "Doorway available" : "No doorway"}
+      </text>
+    </svg>
+  );
+}
+
+const workflow = [
+  ["01", "Describe", "Tell us what rooms you need."],
+  ["02", "Generate", "AI creates a proposed layout."],
+  ["03", "Validate", "Check walls, doors and room access."],
+  ["04", "Explore", "Inspect the checked plan in 2D and 3D."],
+];
+
 const checks = [
-  ["01", "Syntax", "15 x 9", "Grid dimensions and permitted symbols."],
-  ["02", "Connectivity", "Access", "Walls, doorways and reachable rooms."],
-  ["03", "Requirements", "Match", "Requested versus detected room counts."],
+  ["01", "Correct structure", "Are the drawing symbols and grid dimensions valid?"],
+  ["02", "Connected rooms", "Can every room be reached through a doorway?"],
+  ["03", "Your requirements", "Does the layout contain the requested rooms?"],
 ];
 
 export default function Research() {
@@ -17,69 +63,76 @@ export default function Research() {
     <main>
       <SiteNav current="Research" />
 
-      <div className="research-experience">
-        <header className="research-heading">
-          <p className="eyebrow">Research & development</p>
-          <h1>Beyond generation.<br />Built for validation.</h1>
-          <p>
-            AI generates the layout.
-            Spatial logic checks whether it works.
-          </p>
-          <Link className="action" href="/studio">
-            Explore the experiment &rarr;
-          </Link>
+      <div className="research-experience sp-research">
+
+        <header className="sp-research-hero">
+          <div>
+            <p className="eyebrow">Research & development</p>
+            <h1>Can AI design a home that actually works?</h1>
+            <p>
+              Generating a floor plan is only the beginning.
+              Spatium checks whether its rooms actually connect.
+            </p>
+            <Link className="action" href="/studio">
+              Try the experiment &rarr;
+            </Link>
+          </div>
+
+          <div className="sp-research-visual">
+            <PlanDiagram connected={true} />
+            <small>Illustration of connected spaces</small>
+          </div>
         </header>
 
-        <section className="research-pipeline">
-          {["Design brief", "AI generation", "Spatial validation", "2D / 3D"].map((item, i) => (
-            <div key={item}>
-              <small>0{i + 1}</small>
-              <strong>{item}</strong>
-            </div>
-          ))}
+        <section>
+          <p className="eyebrow">The workflow</p>
+          <h2>From idea to floor plan.</h2>
+
+          <div className="research-pipeline">
+            {workflow.map(([number, title, description]) => (
+              <div key={number}>
+                <small>{number}</small>
+                <strong>{title}</strong>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section>
-          <p className="eyebrow">The experiment</p>
-          <h2>One brief. Two approaches.</h2>
+          <p className="eyebrow">Why validation matters</p>
+          <h2>Looking right is not enough.</h2>
 
           <div className="research-comparison">
             <article>
-              <span className="research-tag">Baseline</span>
-              <h3>Unconstrained AI</h3>
-              <div className="research-grid-demo">
-                <span /><span /><span /><span />
-                <span /><span className="broken" /><span /><span />
-                <span /><span /><span className="broken" /><span />
-              </div>
-              <p>Free token generation without grammar restrictions.</p>
+              <span className="research-tag">Example problem</span>
+              <h3>A room without access</h3>
+              <PlanDiagram connected={false} />
+              <p>A drawing can look complete while containing an inaccessible room.</p>
             </article>
 
             <article>
-              <span className="research-tag">Experimental</span>
-              <h3>Grammar-constrained AI</h3>
-              <div className="research-grid-demo constrained">
-                {Array.from({ length: 12 }, (_, i) => <span key={i} />)}
-              </div>
-              <p>Structured output with decoding-time grammar constraints.</p>
+              <span className="research-tag">Desired outcome</span>
+              <h3>A connected layout</h3>
+              <PlanDiagram connected={true} />
+              <p>Independent checks help identify whether the required connections exist.</p>
             </article>
           </div>
 
           <small className="research-caption">
-            Illustrative diagrams, not measured experimental results.
+            Illustrative examples, not measured AI outputs.
           </small>
         </section>
 
         <section>
           <p className="eyebrow">Independent verification</p>
-          <h2>What makes a layout valid?</h2>
+          <h2>Three checks before trusting a plan.</h2>
 
           <div className="research-checks">
-            {checks.map(([number, title, metric, description]) => (
+            {checks.map(([number, title, description]) => (
               <article key={number}>
                 <small>{number}</small>
                 <h3>{title}</h3>
-                <strong>{metric}</strong>
                 <p>{description}</p>
               </article>
             ))}
@@ -87,43 +140,47 @@ export default function Research() {
         </section>
 
         <section className="research-methodology">
-          <h2>Explore the methodology</h2>
+          <p className="eyebrow">Behind the technology</p>
+          <h2>Explore the research.</h2>
 
           <details>
-            <summary>Experimental methodology</summary>
+            <summary>What are we comparing?</summary>
             <p>
-              Both approaches use the same model, prompt format,
-              temperature, token budget and paired seed. The constrained
-              approach uses a GBNF grammar for the canonical 15 x 9 grid.
+              We compare unrestricted AI generation against grammar-constrained
+              generation using the same model, prompt format, temperature,
+              token budget and paired seed. The constrained approach uses
+              GBNF grammar for a 15 x 9 grid.
             </p>
           </details>
 
           <details>
-            <summary>Why independent validation matters</summary>
+            <summary>Why are additional checks necessary?</summary>
             <p>
-              Valid syntax does not guarantee valid spatial geometry.
-              Spatium checks reciprocal walls, enclosed rooms,
-              exactly one boundary entrance and doorway accessibility.
-              Rendering is blocked when syntax or spatial checks fail.
+              Correct drawing symbols do not guarantee connected rooms.
+              Spatium checks reciprocal walls, enclosed rooms, a single
+              boundary entrance and doorway accessibility. Rendering is
+              blocked when syntax or spatial checks fail.
             </p>
           </details>
 
           <details>
-            <summary>Academic foundation and limitations</summary>
+            <summary>Research paper and project limitations</summary>
             <p>
               Inspired by Unified Vector Floorplan Generation via
               Markup Representation (Shiohara and Yamasaki,
               IEEE/CVF CVPR 2026).
-              Spatium does not claim exact reproduction of the
-              original trained model or FML grammar.
-              It is a conceptual single-storey residential prototype,
-              not CAD software or building-code certification.
+            </p>
+            <p>
+              Spatium explores related ideas independently. It does not
+              reproduce the original trained model or FML grammar.
+              It is a conceptual residential research prototype,
+              not professional CAD or building-code certification.
             </p>
           </details>
         </section>
 
         <footer className="research-end">
-          <h2>See the difference yourself.</h2>
+          <h2>Explore what AI can design.</h2>
           <Link className="action" href="/studio">
             Open floor plan studio &rarr;
           </Link>

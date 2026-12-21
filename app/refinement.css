@@ -817,3 +817,253 @@ main .news-editorial-grid > :only-child {
   flex-basis: 100%;
 }
 
+
+main .news-editorial-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+
+main .news-editorial-grid > .sp-news-card {
+  flex: 0 0 calc((100% - 40px) / 3) !important;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.sp-news-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+}
+
+.sp-news-card h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-news-card > p:last-of-type {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-news-card > a {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  main .news-editorial-grid > .sp-news-card {
+    flex-basis: calc((100% - 20px) / 2) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  main .news-editorial-grid > .sp-news-card {
+    flex-basis: 100% !important;
+  }
+}
+
+
+/* Spatium: final visual system */
+
+.sp-research {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.sp-research-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: 36px;
+}
+
+.sp-research-hero h1 {
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  margin: 16px 0;
+  max-width: 19ch;
+}
+
+.sp-research-hero p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 48ch;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.sp-research-visual {
+  background: #151e29;
+  border: 1px solid #293747;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 32px);
+  text-align: center;
+}
+
+.research-plan {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-block: 16px;
+}
+
+.sp-research .research-pipeline {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sp-research .research-pipeline > div {
+  min-height: 160px;
+}
+
+.sp-research .research-pipeline p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.sp-research .research-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sp-research .research-checks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sp-research .research-methodology details {
+  border: 1px solid #293747;
+  border-radius: 12px;
+  background: #151e29;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.sp-research .research-methodology summary {
+  color: #c4dcff;
+  cursor: pointer;
+}
+
+.sp-research .research-methodology details[open] {
+  border-color: #6683a8;
+}
+
+/* Brand emphasis */
+
+.brand svg,
+a[aria-label="Spatium home"] svg {
+  transition: transform 250ms ease, filter 250ms ease;
+}
+
+.brand:hover svg,
+a[aria-label="Spatium home"]:hover svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 8px #a9c7f540);
+}
+
+/* Consistent news cards */
+
+main .news-editorial-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+
+main .news-editorial-grid > .sp-news-card {
+  flex: 0 0 calc((100% - 40px) / 3) !important;
+  height: auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+
+.sp-news-card h3 {
+  line-height: 1.45;
+  min-height: 4.35em;
+}
+
+.sp-news-card > p:last-of-type {
+  line-height: 1.6;
+  min-height: 4.8em;
+}
+
+.sp-news-card .sp-news-image {
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+}
+
+/* Calm, progressive scroll reveals */
+
+@keyframes spatium-reveal {
+  from {
+    opacity: .15;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-values h2,
+    .value-grid article,
+    .sp-news-card,
+    .sp-research section h2,
+    .research-pipeline > div,
+    .research-comparison article,
+    .research-checks article,
+    .research-methodology details,
+    .research-end {
+      animation: spatium-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* Responsive composition */
+
+@media (max-width: 1000px) {
+  .sp-research-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-research .research-pipeline,
+  .sp-research .research-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .news-editorial-grid > .sp-news-card {
+    flex-basis: calc((100% - 20px) / 2) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-research .research-pipeline,
+  .sp-research .research-comparison,
+  .sp-research .research-checks {
+    grid-template-columns: 1fr;
+  }
+
+  main .news-editorial-grid > .sp-news-card {
+    flex-basis: 100% !important;
+  }
+}
+

@@ -11,20 +11,21 @@ export function BrandMark({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 36 36"
       fill="none"
       className={className}
       aria-hidden="true"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      style={{ flexShrink: 0 }}
     >
-      <path d="M3 14 16 3l13 11" />
-      <path d="M6 12v17h20V12" />
-      <path d="M16 14v6m0 5v4" />
-      <path d="M6 20h5m5 0h10" />
-      <path d="M16 25a5 5 0 0 0-5-5" />
+      <rect width="36" height="36" rx="9" fill="#20354f" />
+      <g stroke="#c4dcff" strokeWidth="1.9"
+        strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 16 18 6l12 10" />
+        <path d="M9 14v15h18V14" />
+        <path d="M18 15v6m0 5v3" />
+        <path d="M9 21h5m4 0h9" />
+        <path d="M18 26a5 5 0 0 0-5-5" />
+      </g>
     </svg>
   );
 }
