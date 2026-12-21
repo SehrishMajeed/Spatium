@@ -635,3 +635,163 @@ a:has(> svg):has(> span) {
   }
 }
 
+
+/* Final Spatium experience */
+
+:root {
+  --sp-accent: #a9c7f5;
+  --sp-surface: #151e29;
+  --sp-border: #293747;
+  --sp-radius: 14px;
+  --sp-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Research hierarchy */
+
+.research-heading {
+  padding-block: 24px;
+  max-width: 100%;
+}
+
+.research-heading h1 {
+  width: 100%;
+  max-width: none;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.research-heading p:not(.eyebrow) {
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.research-experience section {
+  margin-block: clamp(32px, 4vw, 56px);
+}
+
+/* Connected workflow */
+
+.research-pipeline > div {
+  position: relative;
+  padding: 20px;
+}
+
+@media (min-width: 1000px) {
+  .research-pipeline > div:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -16px;
+    top: 42%;
+    color: var(--sp-accent);
+    z-index: 2;
+  }
+}
+
+/* Methodology accordion */
+
+.research-methodology details {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  transition: border-color 200ms ease;
+}
+
+.research-methodology details:hover,
+.research-methodology details[open] {
+  border-color: #6683a8;
+}
+
+.research-methodology summary {
+  cursor: pointer;
+  color: var(--sp-accent);
+}
+
+.research-methodology details p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Consistent architectural branding */
+
+header a svg,
+nav a svg {
+  color: var(--sp-accent);
+  flex-shrink: 0;
+  transition: transform 250ms var(--sp-ease),
+              filter 250ms var(--sp-ease);
+}
+
+header a:hover svg,
+nav a:hover svg {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 5px #a9c7f550);
+}
+
+/* Intentional interaction feedback */
+
+.action,
+button:not(:disabled),
+.value-grid article,
+.sp-news-card {
+  transition:
+    transform 220ms var(--sp-ease),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+button:not(:disabled),
+.action,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .action:hover,
+  button:not(:disabled):hover {
+    box-shadow: 0 4px 16px #a9c7f51a;
+  }
+
+  .value-grid article:hover,
+  .sp-news-card:hover {
+    transform: translateY(-4px);
+    border-color: #7698c5;
+  }
+}
+
+/* Smooth navigation indicator */
+
+nav a::after {
+  transition: transform 250ms var(--sp-ease);
+}
+
+/* Subtle scrollbar */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #53677e transparent;
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  button,
+  nav a,
+  .value-grid article,
+  .sp-news-card,
+  .research-experience * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
