@@ -80,7 +80,7 @@ function toGenerationSummary(record: Document): GenerationSummary | null {
 }
 
 /**
- * Ensures indexes exist on the optional MongoDB generations collection.
+ * Ensures indexes exist on the MongoDB generations collection.
  */
 export async function ensureGenerationIndexes(uri: string): Promise<void> {
   if (!globalThis.__spatiumMongoIndexPromise) {
@@ -89,6 +89,7 @@ export async function ensureGenerationIndexes(uri: string): Promise<void> {
       const collection = client
         .db(getMongoDatabaseName())
         .collection("generations");
+
       await Promise.all([
         collection.createIndex({ id: 1 }, { unique: true }),
         collection.createIndex({ createdAt: -1 }),
@@ -99,66 +100,90 @@ export async function ensureGenerationIndexes(uri: string): Promise<void> {
       throw error;
     });
   }
+
   await globalThis.__spatiumMongoIndexPromise;
 }
 
 /**
- * Persists an immutable generation attempt to local disk (write-exclusive) and,
- * when MONGODB_URI is configured, mirrors it to MongoDB without blocking local capture.
+ * Preserves local research evidence during development.
+ * Production saves directly to MongoDB.
  */
 export async function persistGenerationAttempt(
   attempt: GenerationAttemptRecord,
 ): Promise<{ storageWarning?: string }> {
-  await mkdir(LOCAL_GENERATIONS_DIR, { recursive: true });
-  await writeFile(
-    `${LOCAL_GENERATIONS_DIR}/${attempt.id}.json`,
-    JSON.stringify(attempt),
-    { flag: "wx" },
-  );
-
+  const isProduction = process.env.NODE_ENV === "production";
   const mongoUri = process.env.MONGODB_URI?.trim();
+
+  if (!isProduction) {
+    await mkdir(LOCAL_GENERATIONS_DIR, { recursive: true });
+    await writeFile(
+      `${LOCAL_GENERATIONS_DIR}/${attempt.id}.json`,
+      JSON.stringify(attempt),
+      { flag: "wx" },
+    );
+  }
+
   if (!mongoUri) {
+    if (isProduction) {
+      throw new Error("MongoDB is required in production.");
+    }
     return {};
   }
 
   try {
     await ensureGenerationIndexes(mongoUri);
     const client = await getMongoClient(mongoUri);
+
     await client
       .db(getMongoDatabaseName())
       .collection("generations")
       .insertOne({ ...attempt });
+
     return {};
-  } catch {
+  } catch (error) {
+    if (isProduction) throw error;
+
     console.error("MongoDB generation insert failed", attempt.id);
     return { storageWarning: "Saved locally. MongoDB sync failed." };
   }
 }
 
 /**
- * Lists recent immutable generation summaries from MongoDB when configured,
- * falling back to the local evidence store if the mirror is unavailable.
+ * Lists recent immutable generation summaries from MongoDB.
+ * Local development can fall back to the local evidence store.
  */
-export async function listRecentGenerations(ownerId: string, limit = 20): Promise<GenerationSummary[]> {
+export async function listRecentGenerations(
+  ownerId: string,
+  limit = 20,
+): Promise<GenerationSummary[]> {
   const boundedLimit = Math.min(Math.max(1, limit), 40);
   const mongoUri = process.env.MONGODB_URI?.trim();
+  const isProduction = process.env.NODE_ENV === "production";
 
   if (mongoUri) {
     try {
       const client = await getMongoClient(mongoUri);
+
       const documents = await client
         .db(getMongoDatabaseName())
         .collection("generations")
-        .find({ownerId}, { projection: { _id: 0 } })
+        .find({ ownerId }, { projection: { _id: 0 } })
         .sort({ createdAt: -1 })
         .limit(boundedLimit)
         .toArray();
+
       return documents
         .map(toGenerationSummary)
         .filter((record): record is GenerationSummary => record !== null);
-    } catch {
+    } catch (error) {
+      if (isProduction) throw error;
+
       console.error("MongoDB generation history read failed; using local evidence.");
     }
+  }
+
+  if (isProduction) {
+    throw new Error("MongoDB is required in production.");
   }
 
   try {
@@ -168,10 +193,17 @@ export async function listRecentGenerations(ownerId: string, limit = 20): Promis
 
     for (const fileName of jsonFiles) {
       try {
-        const raw = await readFile(path.join(LOCAL_GENERATIONS_DIR, fileName), "utf8");
+        const raw = await readFile(
+          path.join(LOCAL_GENERATIONS_DIR, fileName),
+          "utf8",
+        );
+
         const parsed = JSON.parse(raw) as Document;
+
         if (parsed.ownerId !== ownerId) continue;
+
         const record = toGenerationSummary(parsed);
+
         if (record) records.push(record);
       } catch {
         // Skip malformed local JSON files without crashing listing.
@@ -186,13 +218,17 @@ export async function listRecentGenerations(ownerId: string, limit = 20): Promis
   }
 }
 
-export async function getMongoMirrorStatus(): Promise<"online" | "offline" | "disabled"> {
+export async function getMongoMirrorStatus(): Promise<
+  "online" | "offline" | "disabled"
+> {
   const mongoUri = process.env.MONGODB_URI?.trim();
+
   if (!mongoUri) return "disabled";
 
   try {
     const client = await getMongoClient(mongoUri);
     await client.db(getMongoDatabaseName()).command({ ping: 1 });
+
     return "online";
   } catch {
     return "offline";

@@ -1,3 +1,18 @@
+vi.mock("mongodb", () => ({
+  MongoClient: class {
+    async connect() {
+      return this;
+    }
+    db() {
+      return {
+        collection: () => ({
+          createIndex: vi.fn().mockResolvedValue("index"),
+          insertOne: vi.fn().mockResolvedValue({ acknowledged: true }),
+        }),
+      };
+    }
+  },
+}));
 vi.mock("@/lib/auth/session", () => ({requireUser: async () => ({_id:"test-owner"})}));
 import { afterEach, expect, it, vi } from "vitest";
 import { validPilotPlan } from "@/data/sample-plans";
@@ -47,7 +62,7 @@ it("uses SPATIUM_N8N_BASE_URL when workflow transport is enabled", async () => {
   vi.stubEnv("SPATIUM_N8N_ENABLED", "1");
   vi.stubEnv("SPATIUM_N8N_BASE_URL", "https://n8n.example.internal/");
   vi.stubEnv("SPATIUM_N8N_KEY", "test-only");
-  vi.stubEnv("MONGODB_URI", "");
+  vi.stubEnv("MONGODB_URI", "mongodb://localhost:27017/test");
   const fetcher = vi.fn().mockResolvedValue(Response.json({ content: validPilotPlan }));
   vi.stubGlobal("fetch", fetcher);
   const response = await POST(request(JSON.stringify({ brief: "one bedroom", mode: "normal" })));
@@ -57,7 +72,7 @@ it("uses SPATIUM_N8N_BASE_URL when workflow transport is enabled", async () => {
 
 it.each(["", "  \n "])("retains empty output %j as a failure without a substitute", async (grid) => {
   vi.stubEnv("NODE_ENV", "development");
-  vi.stubEnv("MONGODB_URI", "");
+  vi.stubEnv("MONGODB_URI", "mongodb://localhost:27017/test");
   vi.stubEnv("SPATIUM_N8N_ENABLED", "1");
   vi.stubEnv("SPATIUM_N8N_KEY", "test-only");
   vi.stubGlobal("fetch", async () => Response.json({ content: grid }));
