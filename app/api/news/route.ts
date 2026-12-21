@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const response = await fetch(
-      `https://newsapi.org/v2/everything?q=architecture&pageSize=10&page=${page}`,
+      `https://newsapi.org/v2/everything?q=%22building%20design%22%20OR%20%22residential%20architecture%22%20OR%20%22interior%20design%22&language=en&pageSize=10&page=${page}`,
       {
         headers: { "X-Api-Key": key },
         cache: "no-store",
