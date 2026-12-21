@@ -1,0 +1,117 @@
+﻿/* Spatium — shared product refinement */
+
+:root {
+  --sp-primary: #2563eb;
+  --sp-primary-hover: #1d4ed8;
+  --sp-navy: #0f172a;
+  --sp-border: #dbe3ed;
+  --sp-surface: #f8fafc;
+  --sp-radius: 10px;
+  --sp-motion: 180ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button,
+[role="button"],
+a,
+input,
+textarea,
+select {
+  transition:
+    background-color var(--sp-motion) ease,
+    border-color var(--sp-motion) ease,
+    box-shadow var(--sp-motion) ease,
+    opacity var(--sp-motion) ease,
+    transform var(--sp-motion) ease;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--sp-primary);
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img, video, canvas {
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+aside {
+  min-width: 0;
+}
+
+::selection {
+  background: #2563eb;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
