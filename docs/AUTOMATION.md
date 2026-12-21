@@ -27,3 +27,19 @@ These checks retain synthetic generation records deliberately. The CRUD verifier
 ## Fresh instance
 
 Import automation/spatium.json using the n8n CLI import:workflow command on a fresh local instance. Create or bind an HTTP Header Auth credential named Spatium local header with header X-Spatium-Key. Match its random secret to SPATIUM_N8N_KEY in .env.local and set SPATIUM_N8N_ENABLED=1. Publish both workflows. Restart the local services and verify both endpoints before the demo. Never commit a populated credential or expose the editor publicly. With the flag off, requests go directly to the local model. An enabled workflow never silently falls back.
+
+## Submission checkout on port 3000
+
+When the model already exists in another checkout, set SPATIUM_LOCAL_AI_DIR to its .local-ai directory before running scripts/start-model.ps1. That directory must contain runtime/llama-server.exe, its runtime libraries and qwen.gguf. For the current classroom machine use the sibling Desktop/Spatium checkout. Open the development site using localhost:3000. The verifier uses loopback and accepts a numeric port override.
+
+```powershell
+$env:SPATIUM_LOCAL_AI_DIR = (Resolve-Path ../../Spatium/.local-ai).Path
+./scripts/start-model.ps1
+# In a second terminal, only if n8n is offline
+./scripts/start-n8n.ps1
+# In a third terminal
+pnpm dev --port 3000
+# In a fourth terminal
+$env:SPATIUM_TEST_PORT = '3000'
+node --env-file=.env.local scripts/verify-mongo.mjs --atlas-demo --studio-smoke
+```

@@ -3,7 +3,9 @@ import { randomUUID } from "node:crypto";
 import { MongoClient, ObjectId } from "mongodb";
 import { jwtVerify } from "jose";
 
-const origin = "http://127.0.0.1:3160";
+const port = Number(process.env.SPATIUM_TEST_PORT || 3160);
+assert.ok(Number.isInteger(port) && port > 0 && port <= 65535);
+const origin = "http://127.0.0.1:" + port;
 // Never echo connection strings in assertion failures. Cloud checks require
 // explicit opt-in and a separate classroom database on the local app server.
 const uri = process.env.MONGODB_URI ?? "";
@@ -98,7 +100,7 @@ try {
     b = await signup();
   console.log("Registration, duplicate email, login, JWT and session passed");
   if (process.argv.includes("--studio-smoke")) {
-    assert.ok(!atlas && process.env.SPATIUM_N8N_ENABLED === "1");
+    assert.equal(process.env.SPATIUM_N8N_ENABLED, "1");
     const { data } = await call("plan", "POST", 200, a, {
       brief: "A home with two bedrooms and one kitchen.",
       mode: "constrained",

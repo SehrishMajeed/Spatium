@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-$ai = Join-Path $PSScriptRoot "../.local-ai"
+$ai = if ($env:SPATIUM_LOCAL_AI_DIR) { $env:SPATIUM_LOCAL_AI_DIR } else { Join-Path $PSScriptRoot "../.local-ai" }
 $server = Join-Path $ai "runtime/llama-server.exe"
 $model = Join-Path $ai "qwen.gguf"
 if (Get-NetTCPConnection -LocalPort 8087 -State Listen -ErrorAction SilentlyContinue) {

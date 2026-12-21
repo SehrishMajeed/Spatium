@@ -163,3 +163,9 @@
 
 ## Studio workspace review
 Verified paired generation, room-count draft, 2D, isometric and raw controls at desktop and phone widths. See docs/screens/studio-*.jpg. pnpm test passed 31 with two skipped. Lint, typecheck and build passed. Single-mode UI runs remain unverified.
+
+### Submission runtime verification, 21 December 2026
+
+The submission checkout used an existing CPU runtime and full GGUF from the adjacent checkout. The portable Node 22 n8n instance was already running. An unauthenticated Studio webhook call returned 403. The authenticated Studio API returned a grid in 5302 ms, persisted it in Atlas and restricted its history to the owner. The grid passed syntax and failed spatial validation. Direct and workflow live tests passed independently. The default suite passed 44 tests with two opt-in tests skipped. TypeScript and the production build passed. ESLint reported four warnings in the modernize tooling and zero errors.
+
+The two-account Atlas verifier passed registration validation, password hash storage, duplicate prevention, login receipt verification, all four CRUD tables, ownership, pagination and session revocation. Browser checks verified the handcrafted sample in 2D and 3D and all three news navigation modes. Vercel returned live articles and rejected anonymous private API access. Browser registration, dashboard login, project CRUD and logout passed on Vercel. Hosted inference remains offline.
