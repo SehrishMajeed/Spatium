@@ -6,6 +6,7 @@ import { formatAttemptKindLabel } from "@/components/workspace/generation-result
 import type { Attempt, CanonicalFixtureId } from "@/types/workspace";
 
 interface AttemptSidebarProps {
+  conceptOnly?: boolean;
   mode: string;
   onMode: (value: string) => void;
   brief: string;
@@ -46,7 +47,7 @@ const FIXTURE_BUTTONS: { id: CanonicalFixtureId; label: string }[] = [
 ];
 
 export function AttemptSidebar({
-  mode, onMode, brief,
+  conceptOnly = false, mode, onMode, brief,
   onBriefChange,
   onGenerate,
   onLoadFixture,
@@ -104,22 +105,22 @@ export function AttemptSidebar({
         </div>}
         {extracted?.status === "unsupported_count" && (
           <p className="requirements-note" role="status">
-            {extracted.totalRooms} rooms requested. The pilot draft supports up to {extracted.maxRooms}; AI generation will still run with your full brief.
+            {extracted.totalRooms} rooms requested. The pilot draft supports up to {extracted.maxRooms}; {conceptOnly ? "Reduce the room count to continue." : "AI generation will still run with your full brief."}
           </p>
         )}
-        <label className="mode-field">AI mode
+        {conceptOnly ? <p className="requirements-note">Algorithmic design mode. Live AI comparison is available in the local research environment.</p> : <label className="mode-field">AI mode
           <select disabled={busy} value={mode} onChange={event => onMode(event.target.value)}>
             <option value="both">Compare both</option>
             <option value="normal">AI without drawing rules</option>
             <option value="constrained">AI with drawing rules</option>
           </select>
-        </label>
+        </label>}
         <button
           type="submit"
           className="primary"
           disabled={!ready || busy || !brief.trim()}
         >
-          {busy ? "Drawing…" : mode === "both" ? "✦ Generate plans" : "✦ Generate plan"}
+          {busy ? "Drawing…" : conceptOnly ? "Generate floor plan" : mode === "both" ? "✦ Generate plans" : "✦ Generate plan"}
         </button>
       </form>
 

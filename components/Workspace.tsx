@@ -239,6 +239,39 @@ export function Workspace({ ownerId }: { ownerId: string }) {
     }
   }
 
+  function generateConcept() {
+    if (busy || !brief.trim()) return;
+
+    const concept = roomListConcept(brief);
+
+    if (!concept) {
+      setStatus("Enter a supported room list of up to five rooms.");
+      return;
+    }
+
+    const checked = validateFloorPlan(concept.grid, concept.counts);
+
+    if (!checked.spatialValid || checked.requirementsMet === false) {
+      setStatus("Unable to create a valid room layout.");
+      return;
+    }
+
+    const item: Attempt = {
+      id: crypto.randomUUID(),
+      prompt: brief,
+      source: concept.grid,
+      kind: "Room-list concept",
+      time: new Date().toISOString(),
+    };
+
+    setItems(old => [item, ...old].slice(0, MAX_STORED_ATTEMPTS));
+    setActive(item.id);
+    setCompare("");
+    setSelected("");
+    setView("spatial");
+    setStatus("Algorithmic floor plan created. No AI inference used.");
+  }
+
   async function generate() {
     if (busy || !brief.trim()) return;
     setBusy(true);
@@ -442,12 +475,12 @@ export function Workspace({ ownerId }: { ownerId: string }) {
       </p>
 
       <div className="workspace-layout" aria-busy={busy}>
-        <AttemptSidebar
+        <AttemptSidebar conceptOnly={process.env.NEXT_PUBLIC_SPATIUM_CONCEPT_ONLY === "1"}
           mode={modeChoice}
           onMode={setModeChoice}
           brief={brief}
           onBriefChange={setBrief}
-          onGenerate={() => void generate()}
+          onGenerate={() => process.env.NEXT_PUBLIC_SPATIUM_CONCEPT_ONLY === "1" ? generateConcept() : void generate()}
           onLoadFixture={loadFixture}
           onSelectAttempt={(item) => {
             setStatus("");
@@ -474,7 +507,7 @@ export function Workspace({ ownerId }: { ownerId: string }) {
           selectedCell={selected}
           onSelectCell={setSelected}
           onLoadValidExample={() => loadFixture("valid")}
-          onRetryGeneration={() => void generate()}
+          onRetryGeneration={() => process.env.NEXT_PUBLIC_SPATIUM_CONCEPT_ONLY === "1" ? generateConcept() : void generate()}
           onEditCopy={(item) => {
             setBrief(item.prompt);
             setStatus(
