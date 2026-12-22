@@ -1,6 +1,6 @@
 import type { RoomLabel } from "@/types/floor-plan";
 
-export const MAX_CONCEPT_ROOMS = 4;
+export const MAX_CONCEPT_ROOMS = 8;
 
 export type RoomBriefStatus =
   | "supported"
@@ -102,7 +102,7 @@ const FILLER_WORDS = new Set([
 /**
  * Extracts structured room counts and modifiers from a natural-language brief.
  * Bare "room" is intentionally not mapped to a bedroom.
- * Requests exceeding maxRooms (4) return status "unsupported_count" rather than
+ * Requests exceeding maxRooms (8) return status "unsupported_count" rather than
  * silently failing or altering the requested counts.
  */
 export function extractRoomBrief(brief: string): ExtractedRoomBrief {
@@ -169,7 +169,7 @@ export function extractRoomBrief(brief: string): ExtractedRoomBrief {
       maxRooms: MAX_CONCEPT_ROOMS,
       openPlan,
       small,
-      reason: `Requested ${totalRooms} rooms, which exceeds the ${MAX_CONCEPT_ROOMS}-room pilot draft limit.`,
+      reason: `Requested ${totalRooms} rooms, which exceeds the ${MAX_CONCEPT_ROOMS}-room layout capacity.`,
       unrecognizedTokens: [],
     };
   }
@@ -188,40 +188,108 @@ export function extractRoomBrief(brief: string): ExtractedRoomBrief {
 
 /**
  * Builds a deterministic 15×9 fallback room-list draft only for supported
- * briefs within the 4-room pilot ceiling (excluding open-plan requests whose
+ * briefs within the 8-room capacity (excluding open-plan requests whose
  * shared partitions are not modeled by the simple row divider).
  */
 export function roomListConcept(brief: string) {
   const request = extractRoomBrief(brief);
-  if (request.status !== "supported" || request.openPlan || request.totalRooms > MAX_CONCEPT_ROOMS) {
-    return null;
-  }
 
-  const rooms = (Object.entries(request.counts) as [RoomLabel, number][]).flatMap(
-    ([label, count]) => Array<RoomLabel>(count).fill(label),
+  if (
+    request.status !== "supported" ||
+    request.openPlan ||
+    request.totalRooms > MAX_CONCEPT_ROOMS
+  ) return null;
+
+  const rooms = (
+    Object.entries(request.counts) as [RoomLabel, number][]
+  ).flatMap(([label, count]) =>
+    Array<RoomLabel>(count).fill(label)
   );
-  const total = rooms.length;
-  const grid = Array.from({ length: 9 }, () => Array<string>(15).fill(" "));
 
-  for (let i = 0; i < total; i++) {
-    const left = Math.round((i * 14) / total);
-    const right = Math.round(((i + 1) * 14) / total);
-    for (let x = left + 1; x < right; x++) {
-      grid[0][x] = "─";
-      grid[8][x] = "─";
+  const grid = Array.from(
+    { length: 9 },
+    () => Array<string>(15).fill(" ")
+  );
+
+  const walls = Array.from(
+    { length: 9 },
+    () => Array<boolean>(15).fill(false)
+  );
+
+  const doors: [number, number][] = [];
+
+  const rows = rooms.length <= 4 ? 1 : 2;
+  const topCount = Math.ceil(rooms.length / rows);
+  let index = 0;
+
+  for (let row = 0; row < rows; row++) {
+    const count = row === 0
+      ? topCount
+      : rooms.length - topCount;
+
+    const top = Math.round(row * 8 / rows);
+    const bottom = Math.round((row + 1) * 8 / rows);
+
+    for (let i = 0; i < count; i++) {
+      const left = Math.round(i * 14 / count);
+      const right = Math.round((i + 1) * 14 / count);
+
+      for (let x = left; x <= right; x++) {
+        walls[top][x] = true;
+        walls[bottom][x] = true;
+      }
+
+      for (let y = top; y <= bottom; y++) {
+        walls[y][left] = true;
+        walls[y][right] = true;
+      }
+
+      const center = Math.floor((left + right) / 2);
+
+      grid[Math.floor((top + bottom) / 2)][center] =
+        rooms[index++];
+
+      if (i > 0) {
+        doors.push([top + 1, left]);
+      }
+
+      if (row === 0 && i === 0) {
+        doors.push([0, center]);
+      }
     }
-    grid[0][left] = left === 0 ? "┌" : "┬";
-    grid[0][right] = right === 14 ? "┐" : "┬";
-    grid[8][left] = left === 0 ? "└" : "┴";
-    grid[8][right] = right === 14 ? "┘" : "┴";
-    for (let y = 1; y < 8; y++) {
-      grid[y][left] = "│";
-      grid[y][right] = "│";
-    }
-    grid[3][Math.floor((left + right) / 2)] = rooms[i];
-    if (i > 0) grid[5][left] = "D";
-    if (i === 0) grid[8][Math.floor((left + right) / 2)] = "D";
   }
 
-  return { grid: grid.map((row) => row.join("")).join("\n"), counts: request.counts };
+  if (rows === 2) {
+    doors.push([4, 1]);
+  }
+
+  const symbols: Record<number, string> = {
+    3: "└", 5: "│", 6: "┌",
+    7: "├", 9: "┘", 10: "─",
+    11: "┴", 12: "┐", 13: "┤",
+    14: "┬", 15: "┼"
+  };
+
+  for (let y = 0; y < 9; y++) {
+    for (let x = 0; x < 15; x++) {
+      if (!walls[y][x]) continue;
+
+      const mask =
+        (walls[y - 1]?.[x] ? 1 : 0) |
+        (walls[y]?.[x + 1] ? 2 : 0) |
+        (walls[y + 1]?.[x] ? 4 : 0) |
+        (walls[y]?.[x - 1] ? 8 : 0);
+
+      grid[y][x] = symbols[mask] ?? " ";
+    }
+  }
+
+  for (const [y, x] of doors) {
+    grid[y][x] = "D";
+  }
+
+  return {
+    grid: grid.map(row => row.join("")).join("\n"),
+    counts: request.counts
+  };
 }

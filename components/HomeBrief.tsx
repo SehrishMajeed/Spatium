@@ -19,7 +19,7 @@ const EXAMPLE_BRIEFS = [
     brief: "A small home with one bedroom, an open kitchen and a living area.",
   },
   {
-    label: "5-room brief (pilot limit)",
+    label: "Five-room home",
     brief: "Two bedrooms, a kitchen, a bathroom and a living room.",
   },
 ] as const;

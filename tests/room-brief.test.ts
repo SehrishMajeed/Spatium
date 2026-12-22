@@ -22,18 +22,18 @@ it("parses hall synonym as living room", () => {
     status: "supported",
     counts: { B: 1, K: 0, L: 1, T: 1 },
     totalRooms: 3,
-    maxRooms: 4,
+    maxRooms: 8,
     openPlan: false,
   });
 });
 
-it("returns unsupported_count for five-room briefs without silently altering counts", () => {
-  const brief = "Two bedrooms, a kitchen, a bathroom and a living room.";
+it("returns unsupported_count for nine-room briefs without silently altering counts", () => {
+  const brief = "Six bedrooms, a kitchen, a bathroom and a living room.";
   expect(extractRoomBrief(brief)).toMatchObject({
     status: "unsupported_count",
-    totalRooms: 5,
-    maxRooms: 4,
-    counts: { B: 2, K: 1, L: 1, T: 1 },
+    totalRooms: 9,
+    maxRooms: 8,
+    counts: { B: 6, K: 1, L: 1, T: 1 },
   });
   expect(roomListConcept(brief)).toBeNull();
 });
@@ -63,4 +63,33 @@ it("handles washroom, kitchenette, lounge, parlor, and relaxed punctuation", () 
 it("leaves briefs with additional design constraints to the model", () => {
   expect(roomListConcept("two bedrooms with east-facing windows")).toBeNull();
   expect(extractRoomBrief("two bedrooms with east-facing windows").status).toBe("unrecognized");
+});
+
+
+it.each([
+  "one bedroom",
+  "one bedroom and one bathroom",
+  "one bedroom, one bathroom and one hall",
+  "one bedroom, one kitchen, one bathroom and one hall",
+  "two bedrooms, one kitchen, one bathroom and one hall",
+  "three bedrooms, one kitchen, one bathroom and one hall",
+  "three bedrooms, one kitchen, two bathrooms and one hall",
+  "four bedrooms, one kitchen, two bathrooms and one hall",
+])("generates a valid layout for %s", (brief) => {
+  const request = extractRoomBrief(brief);
+  expect(request.status).toBe("supported");
+
+  const concept = roomListConcept(brief);
+  expect(concept).not.toBeNull();
+
+  const report = validateFloorPlan(
+    concept!.grid,
+    request.counts
+  );
+
+  expect(report).toMatchObject({
+    syntaxValid: true,
+    spatialValid: true,
+    requirementsMet: true,
+  });
 });

@@ -31,7 +31,7 @@ const PRESET_BRIEFS = [
     brief: "A small home with one bedroom, an open kitchen and a living area.",
   },
   {
-    label: "5 rooms (pilot limit)",
+    label: "Five rooms",
     brief: "Two bedrooms, a kitchen, a bathroom and a living room.",
   },
   {
@@ -105,10 +105,10 @@ export function AttemptSidebar({
         </div>}
         {extracted?.status === "unsupported_count" && (
           <p className="requirements-note" role="status">
-            {extracted.totalRooms} rooms requested. The pilot draft supports up to {extracted.maxRooms}; {conceptOnly ? "Reduce the room count to continue." : "AI generation will still run with your full brief."}
+            {extracted.totalRooms} rooms requested. The layout engine supports up to {extracted.maxRooms}; {conceptOnly ? "Reduce the room count to continue." : "AI generation will still run with your full brief."}
           </p>
         )}
-        {conceptOnly ? <p className="requirements-note">Algorithmic design mode. Live AI comparison is available in the local research environment.</p> : <label className="mode-field">AI mode
+        {conceptOnly ? <p className="requirements-note">Procedural design mode</p> : <label className="mode-field">AI mode
           <select disabled={busy} value={mode} onChange={event => onMode(event.target.value)}>
             <option value="both">Compare both</option>
             <option value="normal">AI without drawing rules</option>

@@ -257,3 +257,21 @@ Department of Computer Science
 University of Gujrat
 
 </div>
+
+## Procedural Layout Engine
+
+The public deployment supports input-driven residential
+floor plan generation for supported briefs containing
+one to eight rooms.
+
+- Multi-row spatial partitioning
+- Independent syntax and connectivity validation
+- Room-count verification
+- Interactive 2D and 3D visualization
+- No external AI service required for procedural generation
+
+The local research environment additionally supports
+Qwen, llama.cpp, n8n and grammar-constrained generation.
+
+Layouts are conceptual designs, not construction-ready
+architectural drawings.

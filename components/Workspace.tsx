@@ -245,7 +245,7 @@ export function Workspace({ ownerId }: { ownerId: string }) {
     const concept = roomListConcept(brief);
 
     if (!concept) {
-      setStatus("Enter a supported room list of up to five rooms.");
+      setStatus("Enter a supported layout with up to eight rooms.");
       return;
     }
 
@@ -269,7 +269,7 @@ export function Workspace({ ownerId }: { ownerId: string }) {
     setCompare("");
     setSelected("");
     setView("spatial");
-    setStatus("Algorithmic floor plan created. No AI inference used.");
+    setStatus("Floor plan generated successfully.");
   }
 
   async function generate() {
