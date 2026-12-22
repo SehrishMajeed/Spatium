@@ -171,3 +171,7 @@ The submission checkout used an existing CPU runtime and full GGUF from the adja
 The two-account Atlas verifier passed registration validation, password hash storage, duplicate prevention, login receipt verification, all four CRUD tables, ownership, pagination and session revocation. Browser checks verified the handcrafted sample in 2D and 3D and all three news navigation modes. Vercel returned live articles and rejected anonymous private API access. Browser registration, dashboard login, project CRUD and logout passed on Vercel. Hosted inference remains offline.
 
 The browser demo exposed a startup race: history restoration overwrote text entered while the request was pending. Studio now preserves the typed brief. A repeated local browser submission received HTTP 200 with a real grid and a matching Atlas generation record. Browser logout passed.
+
+## 2026-12-22 — Backend reliability repair
+
+Owner authorized an audit of the submission checkout. Added a recoverable page error boundary, global account Mongo connection reuse and bounded pools, generation failed-client cleanup, NewsAPI timeout, and unprovisioned Linux service templates. See BACKEND_RELIABILITY.md for exact evidence and outstanding gates. Unit tests 45 passed/2 skipped; lint passed with four existing tooling warnings; build and typecheck passed. Dedicated Atlas demo integration passed authentication, four-resource CRUD/isolation, pagination and revocation. Initial workflow smoke failed and evidence was preserved. Production remains offline; no deployment or purchase performed.

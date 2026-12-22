@@ -1,0 +1,20 @@
+[Unit]
+Description=Spatium llama.cpp inference
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=spatium
+Group=spatium
+WorkingDirectory=/opt/spatium
+ExecStart=/opt/spatium/runtime/llama-server --model /opt/spatium/models/qwen.gguf --host 127.0.0.1 --port 8087 --ctx-size 2048 --parallel 1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

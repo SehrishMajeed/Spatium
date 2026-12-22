@@ -1,0 +1,17 @@
+# Replace with an owned DNS name pointing at the VPS before starting Caddy.
+ai.example.com {
+    @generation path /webhook/spatium-studio /webhook/spatium-benchmark
+    handle @generation {
+        request_body {
+            max_size 32KB
+        }
+        reverse_proxy 127.0.0.1:5678 {
+            transport http {
+                response_header_timeout 95s
+            }
+        }
+    }
+    handle {
+        respond "Not found" 404
+    }
+}

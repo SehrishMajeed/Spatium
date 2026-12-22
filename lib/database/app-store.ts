@@ -1,11 +1,13 @@
 import { MongoClient, ObjectId } from "mongodb";
 
-let connection: Promise<MongoClient> | undefined;
+declare global {
+  var __spatiumAccountConnection: Promise<MongoClient> | undefined;
+}
 
 async function connect() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("Configure MONGODB_URI for accounts.");
-  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 4000 });
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 4000, connectTimeoutMS: 4000, maxPoolSize: 10, maxIdleTimeMS: 60000, waitQueueTimeoutMS: 5000 });
   try {
     await client.connect();
     const db = client.db(process.env.MONGODB_DB || "spatium");
@@ -27,11 +29,11 @@ async function connect() {
 }
 
 export async function database() {
-  connection ??= connect().catch((error) => {
-    connection = undefined;
+  globalThis.__spatiumAccountConnection ??= connect().catch((error) => {
+    globalThis.__spatiumAccountConnection = undefined;
     throw error;
   });
-  return (await connection).db(process.env.MONGODB_DB || "spatium");
+  return (await globalThis.__spatiumAccountConnection).db(process.env.MONGODB_DB || "spatium");
 }
 
 export async function account(id: string) {

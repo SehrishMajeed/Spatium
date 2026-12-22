@@ -40,8 +40,9 @@ declare global {
 
 async function getMongoClient(uri: string): Promise<MongoClient> {
   if (!globalThis.__spatiumMongoClient || globalThis.__spatiumMongoClient.uri !== uri) {
-    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
-    const promise = client.connect().catch((err) => {
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000, connectTimeoutMS: 5000, maxPoolSize: 10, maxIdleTimeMS: 60000, waitQueueTimeoutMS: 5000 });
+    const promise = client.connect().catch(async (err) => {
+      await client.close();
       globalThis.__spatiumMongoClient = undefined;
       throw err;
     });

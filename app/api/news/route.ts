@@ -25,6 +25,8 @@ export async function GET(request: NextRequest) {
       {
         headers: { "X-Api-Key": key },
         cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+        redirect: "error",
       }
     );
 

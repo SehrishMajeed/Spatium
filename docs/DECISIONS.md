@@ -123,3 +123,7 @@ Keep the pending description in tab session storage until Studio consumes it. Ge
 Studio defaults to paired generation. Single-mode exploration does not change benchmark orchestration. Request times measure browser round trips. Zoom stays beside each drawing for independent comparison.
 
 Reuse the classroom model directory via SPATIUM_LOCAL_AI_DIR when a second checkout lacks its runtime. Keep the original model settings, private webhook and loopback listeners. The Atlas Studio smoke check is restricted to the explicit demo database and synthetic accounts.
+
+## 2026-12-22 — Persistent backend proposal
+
+Keep research settings and current UI unchanged. Use bounded database pools and a recoverable error boundary without treating database failures as anonymous sessions. Prepare systemd/Caddy templates for existing llama.cpp/n8n on a permanent VPS; keep editor and inference private. Hosting and Atlas static-egress choice remain pending owner approval. No permanent unrestricted Atlas allowlist, Quick Tunnel replacement, external deployment or spending was performed. See BACKEND_RELIABILITY.md.
