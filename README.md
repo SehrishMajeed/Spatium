@@ -8,7 +8,7 @@
 
 ### From ideas to floor plans.
 
-AI-powered residential floor plan generation, spatial validation and interactive visualization.
+Constraint-aware residential floor plan generation, spatial validation and interactive visualization.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -27,7 +27,7 @@ AI-powered residential floor plan generation, spatial validation and interactive
 
 ## Overview
 
-Spatium transforms natural language descriptions into structured residential floor plans.
+Spatium transforms natural-language design briefs into interactive residential floor plans. The public Studio uses a procedural spatial engine supporting one to eight rooms, while the local research environment explores grammar-constrained AI generation.
 
 A convincing AI-generated drawing can still contain broken walls, inaccessible rooms or incorrect room counts. Spatium combines language model inference with independent spatial validation to identify these problems before visualization.
 
@@ -43,8 +43,8 @@ A convincing AI-generated drawing can still contain broken walls, inaccessible r
 
 | Feature | Description |
 | --- | --- |
-| AI Design Studio | Generate layouts from natural language briefs |
-| Comparative Generation | Compare unrestricted and grammar-constrained AI |
+| Design Studio | Generate validated layouts for supported room requirements |
+| AI Research | Compare unrestricted and grammar-constrained inference locally |
 | Spatial Validation | Check walls, entrances, doors and room connectivity |
 | Interactive Visualization | Explore checked layouts in 2D and isometric 3D |
 | Design Workspace | Manage projects, saved plans, briefs and notes |
@@ -105,6 +105,8 @@ flowchart TD
     A --> M["MongoDB Atlas"]
     A --> N["NewsAPI"]
 
+    F --> P["Procedural layout engine"]
+    P --> V
     A --> W["n8n workflow"]
     A --> L["llama.cpp inference"]
     W --> L
@@ -138,16 +140,6 @@ flowchart TD
 | Testing | Vitest, TypeScript, ESLint |
 | Deployment | Vercel |
 | Package Manager | pnpm |
-
-## Engineering Highlights
-
-- Independent deterministic validation of AI-generated layouts.
-- Grammar-constrained and unrestricted inference comparison.
-- Direct inference and authenticated n8n workflow transport.
-- Protected, user-owned database records.
-- Persistent generation evidence and validation findings.
-- Responsive interface with interactive architectural visualization.
-- Separation of hosted application and local inference infrastructure.
 
 ## Project Structure
 
@@ -232,8 +224,8 @@ The test suite covers application logic, spatial validation and regression cases
 | Cloud Database | MongoDB Atlas |
 | Local AI Inference | Demonstrated |
 | Local n8n Automation | Demonstrated |
-| Remote AI Inference | Pending hosted infrastructure |
-| Research Benchmark | Pending comprehensive evaluation |
+| Public Layout Generation | Procedural engine |
+| AI Research Runtime | Local environment |
 
 News availability depends on API configuration and provider plan restrictions.
 
@@ -241,7 +233,6 @@ News availability depends on API configuration and provider plan restrictions.
 
 Spatium is a conceptual single-storey residential planning prototype. It is not professional CAD software, structural engineering software or building-code certification.
 
-Future work includes larger-scale experimental evaluation, improved spatial reasoning and secure hosted inference.
 
 ---
 
@@ -257,21 +248,3 @@ Department of Computer Science
 University of Gujrat
 
 </div>
-
-## Procedural Layout Engine
-
-The public deployment supports input-driven residential
-floor plan generation for supported briefs containing
-one to eight rooms.
-
-- Multi-row spatial partitioning
-- Independent syntax and connectivity validation
-- Room-count verification
-- Interactive 2D and 3D visualization
-- No external AI service required for procedural generation
-
-The local research environment additionally supports
-Qwen, llama.cpp, n8n and grammar-constrained generation.
-
-Layouts are conceptual designs, not construction-ready
-architectural drawings.
