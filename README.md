@@ -4,8 +4,10 @@
 
 <div align="center">
 
-# Spatium
-
+<h1 align="center">
+  <img src="docs/assets/spatium-logo.svg" width="36" alt="Spatium logo" />
+  Spatium
+</h1>
 ### From ideas to floor plans.
 
 A spatial design platform combining procedural floor plan generation, independent validation and experimental AI inference.
@@ -38,6 +40,23 @@ Spatium brings together three complementary capabilities:
 - **AI experimentation:** Local comparison of unconstrained and grammar-constrained language model inference.
 
 The public Studio provides an interactive design experience, while the local research environment investigates the reliability of AI-generated spatial representations.
+
+## Product Showcase
+
+Explore the platform through its live interface.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/homepage.png" alt="Spatium homepage" width="100%" />
+      <br /><b>Product Experience</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/research.png" alt="Spatium research interface" width="100%" />
+      <br /><b>AI Research</b>
+    </td>
+  </tr>
+</table>
 
 ## How It Works
 
@@ -129,6 +148,16 @@ flowchart TD
     style M fill:#285c50,color:#ffffff
     style R fill:#20354f,color:#ffffff
 ```
+
+## Engineering Decisions
+
+| Design decision | Rationale |
+|---|---|
+| Procedural spatial engine | Generates supported layouts without requiring hosted LLM inference. |
+| Independent validation | Separates structural correctness from generation. |
+| Grammar-constrained decoding | Restricts the structure of experimental LLM outputs. |
+| Local model inference | Enables controlled experimentation with generation settings. |
+| Workflow orchestration | Separates inference workflows from application logic. |
 
 ## Technology Stack
 
