@@ -19,14 +19,15 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-it("keeps generation history limited to the local development studio", async () => {
+it("allows owner-scoped generation history in production and development", async () => {
   vi.stubEnv("NODE_ENV", "production");
   const denied = await getGenerations(
     new Request("http://localhost/api/generations", {
       headers: { "x-spatium-client": "studio" },
     }),
   );
-  expect(denied.status).toBe(403);
+  expect(denied.status).toBe(200);
+  expect(listRecentGenerations).toHaveBeenCalledWith("test-owner", 20);
 
   vi.stubEnv("NODE_ENV", "development");
   vi.mocked(listRecentGenerations).mockResolvedValue([]);
@@ -53,4 +54,13 @@ it("reports measured local service status without exposing credentials", async (
     inference: "online",
     storage: "mongodb-online",
   });
+});
+
+it("returns a recoverable history error when MongoDB is unavailable", async () => {
+  vi.mocked(listRecentGenerations).mockRejectedValueOnce(new Error("private database details"));
+  const result = await getGenerations(new Request("http://localhost/api/generations", {
+    headers: { "x-spatium-client": "studio" },
+  }));
+  expect(result.status).toBe(503);
+  expect(await result.text()).not.toContain("private database details");
 });

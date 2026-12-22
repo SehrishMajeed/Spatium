@@ -127,3 +127,5 @@ Reuse the classroom model directory via SPATIUM_LOCAL_AI_DIR when a second check
 ## 2026-12-22 — Persistent backend proposal
 
 Keep research settings and current UI unchanged. Use bounded database pools and a recoverable error boundary without treating database failures as anonymous sessions. Prepare systemd/Caddy templates for existing llama.cpp/n8n on a permanent VPS; keep editor and inference private. Hosting and Atlas static-egress choice remain pending owner approval. No permanent unrestricted Atlas allowlist, Quick Tunnel replacement, external deployment or spending was performed. See BACKEND_RELIABILITY.md.
+
+Owner follow-up: no personal spending, paid services or purchases. Evaluate free resources only; Oracle Always Free is conditional on access/capacity/card verification, not an approved signup. Production history should require an authenticated owner, not development mode or working inference.

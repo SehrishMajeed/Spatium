@@ -51,6 +51,7 @@ async function readBoundedJsonBody(request: Request): Promise<BodyReadResult> {
 function isProductionGenerationConfigured(): boolean {
   return (
     process.env.SPATIUM_ALLOW_PROD_GENERATION === "1" &&
+    process.env.SPATIUM_N8N_ENABLED === "1" &&
     Boolean(process.env.SPATIUM_N8N_BASE_URL?.trim()) &&
     Boolean(process.env.SPATIUM_N8N_KEY?.trim())
   );
@@ -71,8 +72,8 @@ export async function POST(request: Request) {
     user = await requireUser();
   } catch {
     return Response.json(
-      { error: "Authentication check failed. Sign in again and retry." },
-      { status: 500 },
+      { error: "Account service temporarily unavailable. Please try again shortly." },
+      { status: 503 },
     );
   }
 
@@ -168,7 +169,7 @@ export async function POST(request: Request) {
             ? "Could not save this attempt. Check the storage configuration."
             : "Could not complete floor plan generation. Check the model server or workflow configuration.",
       },
-      { status: 500 },
+      { status: 503 },
     );
   } finally {
     activeGeneration = false;

@@ -37,11 +37,11 @@ it("reports online inference and MongoDB when both services are reachable", asyn
   expect(body.storage).toBe("mongodb-online");
 });
 
-it("guards /api/generations outside development or without studio header", async () => {
+it("guards /api/generations against cross-site requests or missing studio header", async () => {
   vi.stubEnv("NODE_ENV", "production");
   const prodRes = await getGenerations(
     new Request("http://localhost/api/generations", {
-      headers: { "x-spatium-client": "studio" },
+      headers: { "x-spatium-client": "studio", "sec-fetch-site": "cross-site" },
     }),
   );
   expect(prodRes.status).toBe(403);
