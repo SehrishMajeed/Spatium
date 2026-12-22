@@ -29,13 +29,13 @@ A spatial design platform combining procedural floor plan generation, independen
 
 ## Overview
 
-Spatium turns natural-language residential design requirements into interactive floor plans.
+Spatium transforms supported residential room requirements into interactive, validated floor plans.
 
 The platform addresses a fundamental challenge in generative systems: visually convincing outputs are not necessarily structurally valid.
 
 Spatium brings together three complementary capabilities:
 
-- **Spatial generation:** Procedural layouts supporting one to eight rooms.
+- **Spatial generation:** Procedural layouts supporting one to eight rooms across supported residential room types.
 - **Independent validation:** Structural consistency, room connectivity and requirement matching.
 - **AI experimentation:** Local comparison of unconstrained and grammar-constrained language model inference.
 
