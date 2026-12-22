@@ -8,7 +8,7 @@
 
 ### From ideas to floor plans.
 
-Constraint-aware residential floor plan generation, spatial validation and interactive visualization.
+A spatial design platform combining procedural floor plan generation, independent validation and experimental AI inference.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -27,9 +27,17 @@ Constraint-aware residential floor plan generation, spatial validation and inter
 
 ## Overview
 
-Spatium transforms natural-language design briefs into interactive residential floor plans. The public Studio uses a procedural spatial engine supporting one to eight rooms, while the local research environment explores grammar-constrained AI generation.
+Spatium turns natural-language residential design requirements into interactive floor plans.
 
-A convincing AI-generated drawing can still contain broken walls, inaccessible rooms or incorrect room counts. Spatium combines language model inference with independent spatial validation to identify these problems before visualization.
+The platform addresses a fundamental challenge in generative systems: visually convincing outputs are not necessarily structurally valid.
+
+Spatium brings together three complementary capabilities:
+
+- **Spatial generation:** Procedural layouts supporting one to eight rooms.
+- **Independent validation:** Structural consistency, room connectivity and requirement matching.
+- **AI experimentation:** Local comparison of unconstrained and grammar-constrained language model inference.
+
+The public Studio provides an interactive design experience, while the local research environment investigates the reliability of AI-generated spatial representations.
 
 ## How It Works
 
@@ -37,9 +45,7 @@ A convincing AI-generated drawing can still contain broken walls, inaccessible r
   <img src="docs/assets/spatium-flow.svg" alt="Spatium generation and validation workflow" width="100%" />
 </p>
 
-
-
-## Product Capabilities
+## Platform Capabilities
 
 | Feature | Description |
 | --- | --- |
@@ -216,7 +222,7 @@ npx pnpm build
 
 The test suite covers application logic, spatial validation and regression cases. Live inference and workflow tests require their corresponding services.
 
-## Deployment Status
+## Deployment and Availability
 
 | Service | Status |
 | --- | --- |
@@ -232,7 +238,6 @@ News availability depends on API configuration and provider plan restrictions.
 ## Scope
 
 Spatium is a conceptual single-storey residential planning prototype. It is not professional CAD software, structural engineering software or building-code certification.
-
 
 ---
 
