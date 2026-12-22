@@ -19,8 +19,8 @@ A spatial design platform combining procedural floor plan generation, independen
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel)
 ![AI](https://img.shields.io/badge/AI-Constrained_Generation-315B91?style=flat-square)
 
-[Live Demo](https://spatium-tan.vercel.app) ·
-[Studio](https://spatium-tan.vercel.app/studio) ·
+[Live Demo](https://spatium-tan.vercel.app) Â·
+[Studio](https://spatium-tan.vercel.app/studio) Â·
 [Research](https://spatium-tan.vercel.app/research)
 
 </div>
@@ -57,6 +57,12 @@ Explore the platform through its live interface.
     </td>
   </tr>
 </table>
+
+### Design Studio
+
+<p align="center">
+  <img src="docs/assets/screenshots/studio-2d.png" alt="Spatium Studio displaying a validated residential floor plan" width="100%" />
+</p>
 
 ## How It Works
 
@@ -276,7 +282,7 @@ Spatium is a conceptual single-storey residential planning prototype. It is not 
 
 *Exploring artificial intelligence through spatial design.*
 
-Developed as a semester project · Fall 2026
+Developed as a semester project Â· Fall 2026
 
 Department of Computer Science  
 University of Gujrat
