@@ -81,7 +81,6 @@ Explore the platform through its live interface.
 | Design Workspace | Manage projects, saved plans, briefs and notes |
 | Authentication | Validated registration, login and protected records |
 | Industry Insights | Architecture news with pagination and infinite scrolling |
-| Research | Explore the experimental methodology and validation criteria |
 
 ## Research
 

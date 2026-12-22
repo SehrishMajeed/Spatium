@@ -212,7 +212,7 @@ export function PlanCanvas({
         </header>
 
         {item.kind === "Room-list concept" && (
-          <p className="panel-note">Deterministic room-list draft · Original AI output remains in history.</p>
+          <p className="panel-note">Procedural layout generated from your room requirements.</p>
         )}
 
         {view !== "raw" && geometryBlocked && (
